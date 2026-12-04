@@ -185,10 +185,18 @@ export function AppShell({ portal, user, permissions, badges = {}, unread, topba
   );
 }
 
+type SearchGroup = { title: string; rows: { href: string; title: string; sub: string }[] };
+
 function GlobalSearch() {
   const router = useRouter();
+  const pathname = usePathname();
   const [q, setQ] = React.useState("");
+  const [open, setOpen] = React.useState(false);
+  const [groups, setGroups] = React.useState<SearchGroup[] | null>(null);
+  const [loading, setLoading] = React.useState(false);
+  const [failed, setFailed] = React.useState(false);
   const ref = React.useRef<HTMLInputElement>(null);
+  const box = React.useRef<HTMLFormElement>(null);
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -196,28 +204,77 @@ function GlobalSearch() {
         ref.current?.focus();
       }
     };
+    const onClick = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClick);
+    return () => { window.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onClick); };
   }, []);
+  React.useEffect(() => setOpen(false), [pathname]);
+
+  // Results as you type, a moment after the last keystroke; stale requests are cancelled.
+  const term = q.trim();
+  React.useEffect(() => {
+    if (term.length < 2) { setGroups(null); setLoading(false); return; }
+    const ctrl = new AbortController();
+    setLoading(true);
+    const t = setTimeout(() => {
+      fetch(`/api/search?q=${encodeURIComponent(term)}`, { signal: ctrl.signal, cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+        .then((d: { groups: SearchGroup[] }) => { setGroups(d.groups); setFailed(false); setLoading(false); })
+        .catch((e: unknown) => { if ((e as Error).name !== "AbortError") { setFailed(true); setLoading(false); } });
+    }, 250);
+    return () => { clearTimeout(t); ctrl.abort(); };
+  }, [term]);
+
+  const go = (href: string) => { setOpen(false); setQ(""); router.push(href); };
   return (
     <form
+      ref={box}
       role="search"
       className="relative w-full max-w-md"
       onSubmit={(e) => {
         e.preventDefault();
-        if (q.trim()) router.push(`/admin/search?q=${encodeURIComponent(q.trim())}`);
+        if (term) go(`/admin/search?q=${encodeURIComponent(term)}`);
       }}
     >
       <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
       <input
         ref={ref}
         value={q}
-        onChange={(e) => setQ(e.target.value)}
+        onChange={(e) => { setQ(e.target.value); setOpen(true); }}
+        onFocus={() => setOpen(true)}
+        onKeyDown={(e) => { if (e.key === "Escape") { setOpen(false); ref.current?.blur(); } }}
         placeholder="Search customers, invoices, manifests, jobs…"
         aria-label="Global search"
-        className="h-9 w-full rounded-md border border-transparent bg-subtle pl-8 pr-14 text-sm placeholder:text-muted-foreground focus:border-input focus:bg-surface focus:outline-none focus:ring-2 focus:ring-ring"
+        enterKeyHint="search"
+        className="h-9 w-full rounded-md border border-transparent bg-subtle pl-8 pr-14 text-[16px] placeholder:text-muted-foreground focus:border-input focus:bg-surface focus:outline-none focus:ring-2 focus:ring-ring sm:text-sm"
       />
       <kbd className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border bg-surface px-1.5 text-[11px] text-muted-foreground sm:block">⌘K</kbd>
+      {open && term.length >= 2 && (
+        <div className="fixed inset-x-2 top-14 z-50 max-h-[70vh] overflow-y-auto rounded-lg border bg-surface shadow-lg sm:absolute sm:inset-x-0 sm:top-full sm:mt-1">
+          {loading && !groups && <p className="px-4 py-3 text-[13px] text-muted-foreground">Searching…</p>}
+          {failed && !loading && <p className="px-4 py-3 text-[13px] text-danger">Search didn&apos;t load. Check your connection and try again.</p>}
+          {groups && groups.length === 0 && !loading && <p className="px-4 py-3 text-[13px] text-muted-foreground">No matches for “{term}”.</p>}
+          {groups?.map((g) => (
+            <div key={g.title} className="border-b last:border-b-0">
+              <p className="px-4 pb-1 pt-2.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{g.title}</p>
+              <ul>
+                {g.rows.map((r) => (
+                  <li key={r.href}>
+                    <Link href={r.href} onClick={(e) => { e.preventDefault(); go(r.href); }} className="block px-4 py-2 hover:bg-subtle">
+                      <span className="block truncate text-[14px] font-medium">{r.title}</span>
+                      {r.sub && <span className="block truncate text-[12px] text-muted-foreground">{r.sub}</span>}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          {groups && groups.length > 0 && (
+            <button type="submit" className="block w-full border-t px-4 py-2.5 text-left text-[13px] font-medium text-brand hover:bg-subtle">See all results for “{term}”</button>
+          )}
+        </div>
+      )}
     </form>
   );
 }
