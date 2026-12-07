@@ -42,6 +42,9 @@ const schema = z.object({
   TWILIO_FROM_NUMBER: z.string().optional(),
   /** Messaging Service SID (MG…) linked to the approved A2P campaign. Preferred over a bare From number. */
   TWILIO_MESSAGING_SERVICE_SID: z.string().optional(),
+  /** Quo (formerly OpenPhone): API key from Workspace Settings → API, and the Quo number texts come from. Used instead of Twilio when set. */
+  QUO_API_KEY: z.string().optional(),
+  QUO_FROM_NUMBER: z.string().optional(),
 
   NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: z.string().optional(),
 
@@ -104,7 +107,9 @@ export const integrations = {
   },
   email: () => Boolean(env().RESEND_API_KEY && env().EMAIL_FROM),
   leadsInbound: () => Boolean(env().RESEND_API_KEY && env().RESEND_INBOUND_WEBHOOK_SECRET),
-  sms: () => Boolean(env().TWILIO_ACCOUNT_SID && env().TWILIO_AUTH_TOKEN && (env().TWILIO_MESSAGING_SERVICE_SID || env().TWILIO_FROM_NUMBER)),
+  sms: () => integrations.quo() || integrations.twilio(),
+  quo: () => Boolean(env().QUO_API_KEY && env().QUO_FROM_NUMBER),
+  twilio: () => Boolean(env().TWILIO_ACCOUNT_SID && env().TWILIO_AUTH_TOKEN && (env().TWILIO_MESSAGING_SERVICE_SID || env().TWILIO_FROM_NUMBER)),
   s3: () => env().STORAGE_DRIVER === "s3" && Boolean(env().S3_BUCKET),
   maps: () => Boolean(env().NEXT_PUBLIC_GOOGLE_MAPS_API_KEY),
 };
