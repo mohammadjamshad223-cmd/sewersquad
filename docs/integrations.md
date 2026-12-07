@@ -8,7 +8,7 @@ explicit **"not configured"** state; it never pretends to work. Current state is
 |---|---|---|---|
 | Stripe (card, ACH) | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_ENABLE_ACH`, `STRIPE_LIVE_APPROVED` | **Not configured.** Code paths covered by integration tests that use signed, synthetic webhook payloads. **Not run against Stripe's test API.** | Pay buttons hidden, customers see "pay by check or phone". Staff can still record manual payments. |
 | Email (Resend) | `RESEND_API_KEY`, `EMAIL_FROM` | **Not configured. Not exercised against Resend.** | Notifications stay in-app. Delivery records are marked `SKIPPED` with a reason. When staff invite someone, the one-time invitation link is shown to them (with a copy button) to hand over. Self-service "Forgot password" requires email. Without it, staff can use **Send reset link** or **Resend invite** on any user, which shows the one-time link with a copy button. |
-| SMS (Twilio) | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER` | **Not configured.** | SMS preferences remain, and sends are recorded as `SKIPPED`. |
+| SMS (Quo or Twilio) | `QUO_API_KEY`, `QUO_FROM_NUMBER` (or `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER`) | **Not configured.** | SMS preferences remain, and sends are recorded as `SKIPPED`. |
 | Object storage (S3 / R2 / MinIO) | `STORAGE_DRIVER=s3`, `S3_*` | **Not exercised against a real bucket.** Local driver tested. | Development uses `./storage`. Production refuses to start file operations on local storage unless `ALLOW_LOCAL_STORAGE=true`. |
 | Maps (Google) | `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | Implemented: dispatch stop map, location pin, automatic address → coordinates. Tested with an invalid key only (loads, fails cleanly); **not yet verified with a real key.** | Dispatch "map" is a schematic plot from stored lat/lng. Navigation links open Google/Apple Maps (no key needed). |
 | Brand assets | `public/brand/*`, `src/config/brand.ts` | **Done.** Official logo, navy `#002957` and green `#65AA27`. | — |
@@ -50,7 +50,12 @@ Stripe IDs, amounts, brand and last-4 as returned by Stripe.
 
 ## SMS (Twilio)
 
-Set `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_MESSAGING_SERVICE_SID` (the `MG…` Messaging
+**Quo (preferred when set).** Set `QUO_API_KEY` (Quo → Settings → API, created by a workspace owner or
+admin) and `QUO_FROM_NUMBER` (your Quo number in +1 format, or its `PN…` ID). Texts go out from that
+number and replies land in your Quo inbox. Quo only sends to US numbers once Carrier registration
+(Quo → Settings → Trust center) is approved. Uses API version `2026-03-30`.
+
+**Twilio.** Set `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_MESSAGING_SERVICE_SID` (the `MG…` Messaging
 Service attached to your approved A2P campaign). `TWILIO_FROM_NUMBER` (e.g. `+17135550100`) works instead of a
 Messaging Service but is not recommended for A2P.
 
