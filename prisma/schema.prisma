@@ -66,6 +66,7 @@ model User {
   notifications           Notification[]
   notificationPreferences NotificationPreference[]
   accountRepFor           Organization[]           @relation("AccountRep")
+  apiKeys                 ApiKey[]
   auditLogs               AuditLog[]
 
   @@index([kind, status])
@@ -1949,4 +1950,24 @@ model Expense {
   @@index([category, date])
   @@index([organizationId])
   @@index([paidFrom, reimbursedAt])
+}
+
+enum ApiKeyAccess {
+  READ
+  WRITE
+}
+
+/// Keys for the agent API (/api/v1). Only a SHA-256 hash is kept; the key is shown once.
+/// A key acts as the staff member who created it, limited to what its access level allows.
+model ApiKey {
+  id          String       @id @default(uuid()) @db.Uuid
+  name        String
+  prefix      String
+  keyHash     String       @unique
+  access      ApiKeyAccess
+  createdById String       @db.Uuid
+  createdBy   User         @relation(fields: [createdById], references: [id])
+  createdAt   DateTime     @default(now())
+  lastUsedAt  DateTime?
+  revokedAt   DateTime?
 }

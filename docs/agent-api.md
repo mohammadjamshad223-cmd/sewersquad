@@ -1,7 +1,8 @@
-# Sewer Squad Agent API (read-only)
+# Sewer Squad Agent API
 
-A small JSON API so AI agents and reporting tools can read business data. It is **GET only**:
-nothing can be created, changed or deleted through it.
+A small JSON API so AI agents and reporting tools can read business data and add or change
+customers, locations, contacts, jobs and leads. Invoices and payments are read-only, and nothing
+can be deleted. A machine-readable description is at `/api/v1/openapi.json` (no key needed).
 
 **Base URL:** `https://portal.sewersquadservices.com/api/v1`
 
@@ -13,9 +14,15 @@ Every request needs this header:
 Authorization: Bearer <API_KEY>
 ```
 
-The key is the `AGENT_API_KEY` environment variable (set it in Vercel → Settings → Environment
-Variables, at least 32 random characters, then redeploy). A missing, wrong or malformed key is
-rejected with `401`. If `AGENT_API_KEY` is not set, every request is rejected.
+Keys are made in **Settings → Integrations → API keys for AI agents**, as **Read only** or
+**Read & write**. The key is shown once; only a hash is stored. A key acts as the staff member who
+made it (the audit log names them), never with more than their permissions, and stops working
+when it is revoked or that person is deactivated. A Read & write key can use
+`customers.write`, `jobs.write`, `plans.write` and `support.manage` (leads), nothing else.
+
+The older `AGENT_API_KEY` environment variable still works as a read-only key (32+ characters).
+
+A missing, wrong or revoked key gets `401`; a read-only key on a write endpoint gets `403`.
 
 ## Limits
 
@@ -71,6 +78,32 @@ several invoices), `customer`, `amount`, `refunded`, `date`, `method` (`card`, `
 `cash`, `other`), `status`, `reference`.
 `status=paid` = settled payments, `unpaid` = pending or failed. Payments can't be overdue, so
 `status=overdue` returns nothing.
+
+## Write endpoints (Read & write key)
+
+Send JSON with `Content-Type: application/json`. Field names are snake_case and choices are
+lowercase. Unknown fields are refused with `400`, so typos never half-save. Responses are
+`{ "data": ... }`; errors are `{ "error", "message" }`.
+
+| Endpoint | What it does |
+|---|---|
+| `POST /customers` | Add a customer: `name` (required), `type` (`restaurant`, `hotel`, …), `email`, `phone`, `website`, `notes`, `billing` (`consolidated`/`per_location`), optional `location` and `contact` (below). A customer with the same name gets `409` naming the existing id unless `"allow_duplicate": true`. Returns the customer as `GET /customers` shows it. |
+| `PATCH /customers/{id}` | Change `name`, `type`, `email`, `phone`, `website`, `notes`. Send only what changes. |
+| `POST /customers/{id}/locations` | Add a service address: `address_line1`, `city`, `zip` (required), `name`, `address_line2`, `state` (default `TX`), `site_contact_name/phone/email`, `access_instructions`, `window_start`/`window_end` (`HH:MM`), `manifest_fee` (`none`, `standard`, `city_of_houston`, `waived`), `traps: [{type, capacity_gallons, placement}]`. |
+| `POST /customers/{id}/contacts` | Add a contact: `name` (required), `title`, `email`, `phone`, `location_id`, `primary`, `receives_invoices`, `receives_reminders`, `sms_opt_in` + `sms_opt_in_source` (how they agreed). |
+| `POST /jobs` | Schedule service: `location_id`, `service_type` (`grease_trap_pumping`, …), `date` (required); `type` `one_time` (default), `recurring` (needs `interval_days` and a trap at the location) or `emergency`; `pricing` (`flat_rate`/`per_gallon`), `price` in dollars, `window_start`/`window_end`, `estimated_gallons`, `priority`, `instructions` (driver), `internal_notes`. |
+| `POST /jobs/{id}/reschedule` | `date`, `reason` (required), `window_start`, `window_end`. |
+| `POST /jobs/{id}/cancel` | `reason` (required). |
+| `POST /leads` | `name`, `company`, `email`, `phone`, `source` (`phone`, `website`, `referral`, `email`, `other`), `message`. |
+
+```bash
+curl -s -X POST https://portal.sewersquadservices.com/api/v1/customers \
+  -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
+  -d '{"name":"Taco Town","phone":"713-555-0100",
+       "location":{"address_line1":"500 Main St","city":"Houston","zip":"77002",
+                   "traps":[{"type":"grease_trap","capacity_gallons":1000}]},
+       "contact":{"name":"Maria Lopez","email":"maria@tacotown.test"}}'
+```
 
 ## Example
 
