@@ -124,6 +124,19 @@ const _testText = formAction(z.object({ to: z.string().trim().min(7, "Enter a mo
 });
 export async function sendTestTextAction(p: ActionResult, fd: FormData) { return _testText(p, fd); }
 
+const _trackiSignIn = formAction(z.object({ username: z.string().trim().min(3, "Enter your Tracki email."), password: z.string().min(1, "Enter your Tracki password.") }), async ({ username, password }) => {
+  const actor = await assertStaff("settings.write");
+  const { signInTracki } = await import("@/server/integrations/tracki");
+  try {
+    await signInTracki(username, password, actor.userId);
+  } catch (err) {
+    throw badRequest(err instanceof Error ? err.message : "Tracki didn't connect.");
+  }
+  await audit(prisma, { actorId: actor.userId, action: "integration.tracki_connected", entityType: "Integration", entityId: "tracki" });
+  return { ok: true, message: "Tracki connected. Your truck will show on the maps." };
+});
+export async function signInTrackiAction(p: ActionResult, fd: FormData) { return _trackiSignIn(p, fd); }
+
 const _trackiDisconnect = formAction(z.object({}), async () => {
   const actor = await assertStaff("settings.write");
   const { disconnectTracki } = await import("@/server/integrations/tracki");

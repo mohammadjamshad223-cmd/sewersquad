@@ -4,7 +4,7 @@ process.env.TRACKI_CLIENT_ID = "client-1";
 process.env.TRACKI_CLIENT_SECRET = "secret-1";
 
 const { prisma, resetDb, seedRbac, staff, org, job, today } = await import("./helpers");
-const { connectTracki, pollTracki, truckPositions } = await import("@/server/integrations/tracki");
+const { connectTracki, pollTracki, signInTracki, truckPositions } = await import("@/server/integrations/tracki");
 const { customerTruckForJob } = await import("@/server/services/truck-tracking");
 const { addDays } = await import("@/lib/dates");
 
@@ -72,6 +72,26 @@ describe("Tracki truck tracking", () => {
     queue = [json({ message: "Unauthorized" }, 401)];
     await pollTracki(true);
     const row = await prisma.companySetting.findUniqueOrThrow({ where: { key: "integration.tracki" } });
-    expect((row.value as { error: string }).error).toMatch(/Reconnect Tracki/);
+    expect((row.value as { error: string }).error).toMatch(/Sign in to Tracki again/);
+  });
+
+  it("signs in with the Tracki email and password, gets a code with that session and keeps no password", async () => {
+    const login = new Response(JSON.stringify({}), { status: 200, headers: [["Set-Cookie", "JSESSIONID=sess-1; Path=/; HttpOnly"], ["Set-Cookie", "AWSALBAPP-1=_remove_; Path=/"]] });
+    const auth = new Response(null, { status: 302, headers: { Location: "https://portal.example/api/tracki/callback?code=code-9" } });
+    queue = [json({ message: "Invalid username or password" }, 401), login, auth, json({ access_token: "at-9", refresh_token: "rt-9", expires_in: "3600" }), json({ account_id: 77 }), json(fix(29.9, -95.2))];
+    await signInTracki("owner@example.com", "hunter2-secret", admin.userId);
+    expect(JSON.parse(String(calls[0]!.init?.body))).toMatchObject({ whitelabel: "TRACKI", username: "owner@example.com" });
+    expect(JSON.parse(String(calls[1]!.init?.body))).toMatchObject({ whitelabel: "TRACKIMO" });
+    expect(calls[2]!.url).toMatch(/^https:\/\/app\.trackimo\.com\/api\/v4\/oauth2\/auth\?.*client_id=client-1/);
+    expect(calls[2]!.init?.headers).toMatchObject({ Cookie: "JSESSIONID=sess-1" });
+    expect(JSON.parse(String(calls[3]!.init?.body))).toMatchObject({ code: "code-9" });
+    expect(await prisma.vehicle.findUniqueOrThrow({ where: { id: truckId } })).toMatchObject({ lastLat: 29.9 });
+    const stored = await prisma.companySetting.findUniqueOrThrow({ where: { key: "integration.tracki" } });
+    expect(JSON.stringify(stored.value)).not.toContain("hunter2");
+  });
+
+  it("says plainly when the Tracki password is wrong", async () => {
+    queue = [401, 401, 401, 401].map(() => json({ message: "Invalid username or password" }, 401));
+    await expect(signInTracki("owner@example.com", "nope", admin.userId)).rejects.toThrow(/email or password is wrong/);
   });
 });
