@@ -1,11 +1,10 @@
-import { CheckCircle2, MapPin, XCircle } from "lucide-react";
+import { CheckCircle2, XCircle } from "lucide-react";
 import { prisma } from "@/server/db";
 import { integrations } from "@/server/env";
 import { pollTracki, trackiRedirectUri, trackiStatus } from "@/server/integrations/tracki";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { formatInstant } from "@/lib/dates";
-import { TrackiDisconnect, TrackiLinkForm } from "./tracki-forms";
+import { TrackiDisconnect, TrackiLinkForm, TrackiSignInForm } from "./tracki-forms";
 
 /** Settings → Integrations: connect the Tracki account and see which truck each tracker is in. */
 export async function TrackiCard({ canWrite, result, tz }: { canWrite: boolean; result?: string; tz: string }) {
@@ -24,20 +23,25 @@ export async function TrackiCard({ canWrite, result, tz }: { canWrite: boolean; 
             <li>Sign in at <strong>plus.trackimo.com</strong> with your Tracki account and open <strong>plus.trackimo.com/developer</strong>.</li>
             <li>Create an App. Set its <strong>Redirect URL</strong> to <code className="break-all">{trackiRedirectUri()}</code></li>
             <li>In Vercel → Settings → Environment Variables (Production), add <code>TRACKI_CLIENT_ID</code> and <code>TRACKI_CLIENT_SECRET</code> from that app, then Redeploy.</li>
-            <li>Come back here and tap <strong>Connect Tracki</strong>.</li>
+            <li>Come back here and sign in with your Tracki email and password.</li>
           </ol>
         ) : !status.connected ? (
-          <div className="flex flex-wrap items-center gap-3">
-            {canWrite && <Button asChild><a href="/api/tracki/connect"><MapPin /> Connect Tracki</a></Button>}
-            <p className="text-muted-foreground">You&apos;ll sign in to Tracki and allow the portal to read your trackers&apos; locations.</p>
+          <div className="space-y-3">
+            <p className="text-muted-foreground">Sign in with the email and password you use in the Tracki app. You only do this once: the portal sends them to Tracki to get access and does not keep your password.</p>
+            {canWrite && <TrackiSignInForm />}
           </div>
         ) : (
           <>
             <p className="flex flex-wrap items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-success" /> Connected {formatInstant(new Date(status.connectedAt), tz)}.
-              {canWrite && <><Button asChild size="sm" variant="secondary"><a href="/api/tracki/connect">Reconnect</a></Button><TrackiDisconnect /></>}
+              {canWrite && <TrackiDisconnect />}
             </p>
-            {status.error && <p className="text-danger">Last update failed: {status.error}</p>}
+            {status.error && (
+              <div className="space-y-3">
+                <p className="text-danger">Last update failed: {status.error}</p>
+                {canWrite && <TrackiSignInForm reconnect />}
+              </div>
+            )}
             <ul className="divide-y rounded-md border">
               {vehicles.map((v) => (
                 <li key={v.id} className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5">

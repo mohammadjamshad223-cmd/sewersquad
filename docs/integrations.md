@@ -107,7 +107,7 @@ The platform deliberately leaves these blank rather than inventing them:
 1. Sign in at plus.trackimo.com with the Tracki account that owns the tracker, open
    plus.trackimo.com/developer and create an App with Redirect URL `<APP_URL>/api/tracki/callback`.
 2. Set `TRACKI_CLIENT_ID` and `TRACKI_CLIENT_SECRET` from that app and redeploy.
-3. Settings → Integrations → **Connect Tracki** and allow access. Tokens are stored encrypted.
+3. Settings → Integrations → sign in with the Tracki email and password. Tracki no longer shows an "Allow" page, so the portal signs in once (password sent to Tracki only, never stored), gets an authorization code from `/api/v4/oauth2/auth` with that session, and keeps the tokens encrypted.
 
 With one tracker and one truck they link automatically; otherwise enter the tracker's device ID per
 truck on the same card. Positions come from `GET /api/v4/accounts/{account_id}/locations`, fetched

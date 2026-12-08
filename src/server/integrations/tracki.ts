@@ -5,8 +5,9 @@ import { decryptString, encryptString } from "../crypto";
 import { logger } from "../logger";
 
 /**
- * Tracki (Trackimo) GPS tracker in the service truck. The owner connects their Tracki account once
- * (OAuth); the portal then reads the trackers' latest positions, at most every POLL_MS, and keeps
+ * Tracki (Trackimo) GPS tracker in the service truck. The owner signs in to Tracki once from
+ * Settings (the password is used for that one sign-in and never stored); the portal keeps the
+ * resulting OAuth tokens, renews them itself, and reads the trackers' latest positions, at most every POLL_MS, and keeps
  * them on the matching Vehicle. API reference: https://app.trackimo.com/api/v3/api-docs
  */
 const BASE = "https://app.trackimo.com";
@@ -41,6 +42,39 @@ async function tokenRequest(path: string, body: Record<string, string>): Promise
 }
 
 const expiry = (t: TokenResponse) => Date.now() + Math.max(60, Number(t.expires_in) || 3600) * 1000;
+
+const WHITELABELS = ["TRACKI", "TRACKIMO", "TRACKI_PLUS", "MYTRACKI"] as const;
+const cookiesOf = (res: Response) => res.headers.getSetCookie().map((c) => c.split(";")[0]!).filter((c) => !c.endsWith("=_remove_"));
+
+/**
+ * Tracki has no "Allow" page any more: an authorization code is issued only to a signed-in session.
+ * So sign in with the owner's Tracki email and password (sent to Tracki only, never stored), ask
+ * for a code with that session, and swap it for tokens like the redirect flow would.
+ */
+export async function signInTracki(username: string, password: string, actorId: string) {
+  const e = env();
+  let cookies: string[] | null = null;
+  for (const whitelabel of WHITELABELS) {
+    const res = await fetch(`${BASE}/api/internal/v2/user/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ username, password, whitelabel, remember_me: true, client_id: e.TRACKI_CLIENT_ID }),
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (res.ok) { cookies = cookiesOf(res); break; }
+    const text = await res.text();
+    if (res.status !== 401) throw new Error(`Tracki sign-in failed (${res.status}): ${text.slice(0, 200)}`);
+  }
+  if (!cookies) throw Object.assign(new Error("Tracki says that email or password is wrong. Use the same ones you use in the Tracki app."), { userFacing: true });
+  const q = new URLSearchParams({ response_type: "code", client_id: e.TRACKI_CLIENT_ID!, redirect_uri: trackiRedirectUri(), scope: SCOPE });
+  const res = await fetch(`${BASE}/api/v4/oauth2/auth?${q}`, { headers: { Cookie: cookies.join("; "), Accept: "application/json" }, redirect: "manual", signal: AbortSignal.timeout(15_000) });
+  const text = await res.text();
+  const fromUrl = (u: string | null) => { try { return u ? new URL(u, BASE).searchParams.get("code") : null; } catch { return null; } };
+  let code = fromUrl(res.headers.get("location"));
+  if (!code) { try { const b = JSON.parse(text) as { code?: string }; code = b.code ?? null; } catch { code = fromUrl(text.trim()); } }
+  if (!code) throw new Error(`Tracki signed in but didn't give the portal access (${res.status}): ${text.slice(0, 200)}. Check the Client ID and Redirect URL in your Tracki developer app.`);
+  await connectTracki(code, actorId);
+}
 
 /** OAuth callback: swap the code for tokens and remember which Tracki account they belong to. */
 export async function connectTracki(code: string, actorId: string) {
@@ -105,7 +139,7 @@ export async function pollTracki(force = false) {
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     logger.warn("tracki.poll_failed", { error: message });
-    await save({ ...s, error: (err as { status?: number }).status === 401 ? "Tracki signed the portal out. Reconnect Tracki in Settings → Integrations." : message });
+    await save({ ...s, error: (err as { status?: number }).status === 401 ? "Tracki signed the portal out. Sign in to Tracki again in Settings → Integrations." : message });
   }
 }
 
