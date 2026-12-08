@@ -257,3 +257,38 @@ export async function listPayments(q: ApiQuery): Promise<Page<unknown>> {
   };
 }
 
+
+// ── Lead lists ───────────────────────────────────────────────────────────────
+
+/** Lead (call) lists, newest first, with each business and what happened when we called. */
+export async function listLeadLists(q: ApiQuery): Promise<Page<unknown>> {
+  const created = await instantRange(q.tz, q.from, q.to);
+  const where: Prisma.CallListWhereInput = { ...(created ? { createdAt: created } : {}) };
+  const [rows, total] = await Promise.all([
+    prisma.callList.findMany({ where, orderBy: { createdAt: "desc" }, skip: skip(q), take: q.limit, include: { entries: { orderBy: { sortOrder: "asc" }, include: { calls: { orderBy: { calledAt: "desc" }, take: 1, select: { note: true } } } } } }),
+    prisma.callList.count({ where }),
+  ]);
+  return {
+    total,
+    data: rows.map((l) => ({
+      id: l.id,
+      name: l.name,
+      created_at: l.createdAt.toISOString(),
+      archived: Boolean(l.archivedAt),
+      businesses: l.entries.map((e) => ({
+        id: e.id,
+        name: e.businessName,
+        contact_name: e.contactName,
+        phone: e.phone,
+        email: e.email,
+        address: e.address,
+        outcome: e.outcome.toLowerCase(),
+        calls: e.attempts,
+        last_called_at: e.lastCalledAt?.toISOString() ?? null,
+        last_note: e.calls[0]?.note ?? null,
+        call_back_on: day(e.followUpOn),
+        lead_id: e.leadId,
+      })),
+    })),
+  };
+}

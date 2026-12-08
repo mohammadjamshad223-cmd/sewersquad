@@ -6,6 +6,7 @@ import type { Actor } from "../auth/session";
 import { assetSchema, contactSchema, createAsset, createLocation, createOrganization, locationSchema, organizationSchema, updateOrganization, upsertContact } from "../services/customers";
 import { cancelJob, jobSchema, rescheduleJob, scheduleService } from "../services/jobs";
 import { createLead, leadSchema } from "../services/leads";
+import { addBusinesses, createCallList } from "../services/call-lists";
 import { companyTimeZone } from "../services/settings";
 import { isDateKey, todayKey } from "@/lib/dates";
 import { listCustomers } from "./resources";
@@ -245,4 +246,28 @@ export async function apiCancelJob(actor: Actor, b: z.infer<typeof cancelInput>,
 export async function apiCreateLead(actor: Actor, b: z.infer<typeof leadInput>) {
   const lead = await createLead(actor, parse(leadSchema, { ...b, source: b.source ?? "other" }));
   return { status: 201, data: { id: lead.id, number: lead.leadNumber, status: lead.status.toLowerCase() } };
+}
+
+const businessInput = z.object({
+  name: str(200).min(1),
+  contact_name: str(200).optional(),
+  phone: str(40).optional(),
+  email: str(200).optional(),
+  address: str(300).optional(),
+  website: str(300).optional(),
+  notes: str(2000).optional(),
+}).strict();
+const toBusiness = (b: z.infer<typeof businessInput>) => ({ businessName: b.name, contactName: b.contact_name, phone: b.phone, email: b.email, address: b.address, website: b.website, notes: b.notes });
+
+export const leadListInput = z.object({ name: str(120).min(2), notes: str(2000).optional(), businesses: z.array(businessInput).min(1).max(500) }).strict();
+export const leadListAddInput = z.object({ businesses: z.array(businessInput).min(1).max(500) }).strict();
+
+export async function apiCreateLeadList(actor: Actor, b: z.infer<typeof leadListInput>) {
+  const r = await createCallList(actor, { name: b.name, notes: b.notes, businesses: b.businesses.map(toBusiness) }, "api");
+  return { status: 201, data: { id: r.id, added: r.added, skipped_duplicates: r.skipped } };
+}
+
+export async function apiAddToLeadList(actor: Actor, b: z.infer<typeof leadListAddInput>, id: string) {
+  const r = await addBusinesses(actor, id, b.businesses.map(toBusiness));
+  return { status: 201, data: { id, added: r.added, skipped_duplicates: r.skipped } };
 }

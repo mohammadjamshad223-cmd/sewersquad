@@ -1,7 +1,7 @@
 import "server-only";
 import { Prisma } from "@prisma/client";
 import { prisma } from "../db";
-import { addDays, addMonths, dateFromKey, startOfMonthKey, todayKey, type DateKey } from "@/lib/dates";
+import { addDays, addMonths, compareKeys, dateFromKey, startOfMonthKey, todayKey, type DateKey } from "@/lib/dates";
 import { agingBucket } from "@/domain/invoice-math";
 import { SERVICE_TYPE_LABEL } from "@/lib/status";
 import { companyTimeZone } from "./settings";
@@ -21,11 +21,15 @@ export async function adminKpis() {
   const tz = await companyTimeZone();
   const today = todayKey(tz);
   const mStart = startOfMonthKey(today);
-  const nextM = addMonths(mStart, 1);
   const prevM = addMonths(mStart, -1);
-  const month = await localRange(tz, mStart, nextM);
-  const prev = await localRange(tz, prevM, mStart);
-  const day = await localRange(tz, today, addDays(today, 1));
+  // Month to date (through today) against the same days of last month, so the 8th is compared
+  // with last month's 1st–8th and not with the whole month. Capped at the end of last month.
+  const tomorrow = addDays(today, 1);
+  const daysSoFar = Number(today.slice(8, 10));
+  const prevEnd = compareKeys(addDays(prevM, daysSoFar), mStart) < 0 ? addDays(prevM, daysSoFar) : mStart;
+  const month = await localRange(tz, mStart, tomorrow);
+  const prev = await localRange(tz, prevM, prevEnd);
+  const day = await localRange(tz, today, tomorrow);
 
   const revenue = (from: DateKey, to: DateKey) =>
     prisma.invoice.aggregate({ where: { status: { in: [...REVENUE_INVOICE] }, issueDate: { gte: dateFromKey(from), lt: dateFromKey(to) } }, _sum: { subtotalCents: true, discountCents: true } });
@@ -33,8 +37,8 @@ export async function adminKpis() {
   const gallons = (r: { from: Date; to: Date }) => prisma.serviceAssetRecord.aggregate({ where: { serviceRecord: { finishedAt: { gte: r.from, lt: r.to }, job: { status: { in: ["SUBMITTED", "COMPLETED"] } } } }, _sum: { gallonsPumped: true } });
 
   const [revM, revP, colM, colP, outstanding, overdue, activeCustomers, activeLocations, scheduledToday, completedToday, emergencies, galM, galP] = await Promise.all([
-    revenue(mStart, nextM),
-    revenue(prevM, mStart),
+    revenue(mStart, tomorrow),
+    revenue(prevM, prevEnd),
     collected(month),
     collected(prev),
     prisma.invoice.aggregate({ where: { status: { in: [...OPEN_INVOICE] } }, _sum: { balanceCents: true }, _count: true }),
@@ -51,6 +55,8 @@ export async function adminKpis() {
   const coll = (a: { _sum: { amountCents: number | null; refundedCents: number | null } }) => (a._sum.amountCents ?? 0) - (a._sum.refundedCents ?? 0);
   return {
     today,
+    /** Label for the comparison period, e.g. "Nov 1–8". */
+    compareLabel: ((m: string, last: number) => (last === 1 ? `${m} 1` : `${m} 1–${last}`))(new Date(`${prevM}T12:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" }), Number(addDays(prevEnd, -1).slice(8, 10))),
     revenueMonth: { value: net(revM), previous: net(revP) },
     collectedMonth: { value: coll(colM), previous: coll(colP) },
     outstanding: { value: outstanding._sum.balanceCents ?? 0, count: outstanding._count },

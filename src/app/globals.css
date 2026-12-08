@@ -37,6 +37,56 @@
     --success-soft: 145 60% 95%;
     --info: 213 80% 45%;
     --info-soft: 213 90% 96%;
+
+    /* Chart marks (validated with the dataviz palette checker against each surface). */
+    --chart-1: #58981f;
+    --chart-revenue: #257de0;
+    --chart-profit: #008a17;
+    --chart-grid: #e8eaee;
+    --chart-ink: #52514e;
+    --chart-surface: #ffffff;
+    color-scheme: light;
+  }
+
+  /* Night mode: same roles, own steps. Brand blue is lifted so links read on dark and white
+     button text still clears contrast; surfaces are dark navy-grey rather than pure black. */
+  .dark {
+    --brand: 212 72% 50%;
+    --brand-strong: 212 80% 56%;
+    --brand-soft: 213 40% 17%;
+    --brand-foreground: 0 0% 100%;
+    --accent: 92 55% 48%;
+    --accent-foreground: 212 100% 12%;
+    --accent-strong: 92 55% 58%;
+    --accent-soft: 92 30% 14%;
+
+    --background: 216 26% 7%;
+    --surface: 216 23% 11%;
+    --subtle: 216 20% 15%;
+    --foreground: 210 20% 92%;
+    --muted: 216 20% 15%;
+    --muted-foreground: 215 14% 66%;
+    --border: 216 18% 21%;
+    --input: 216 16% 28%;
+    --ring: 212 85% 62%;
+
+    --danger: 0 68% 52%;
+    --danger-soft: 0 45% 16%;
+    --danger-foreground: 0 0% 100%;
+    --warning: 35 90% 56%;
+    --warning-soft: 35 50% 13%;
+    --success: 150 55% 48%;
+    --success-soft: 150 40% 12%;
+    --info: 212 85% 64%;
+    --info-soft: 212 45% 15%;
+
+    --chart-1: #0aac23;
+    --chart-revenue: #338ced;
+    --chart-profit: #0aac23;
+    --chart-grid: #26303c;
+    --chart-ink: #a3abb6;
+    --chart-surface: #161c24;
+    color-scheme: dark;
   }
 
   * { @apply border-border; }
@@ -51,6 +101,8 @@
 }
 
 @layer components {
+  /* The logo's navy wordmark needs a light plate to stay readable in night mode. */
+  .dark .logo-plate { @apply rounded-md bg-white px-2 py-1; }
   .tabular { font-variant-numeric: tabular-nums; }
   .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:shadow-pop; }
 }

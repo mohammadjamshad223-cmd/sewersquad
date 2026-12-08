@@ -169,8 +169,10 @@ const _disposal = formAction(disposalSchema, async (input, fd) => {
 });
 export async function recordDisposalAdminAction(p: ActionResult, fd: FormData) { return _disposal(p, fd); }
 
-const _facility = formAction(facilitySchema.and(z.object({ facilityId: id.optional().or(z.literal("").transform(() => undefined)) })), async ({ facilityId, ...i }) => {
-  await upsertFacility(await assertStaff(["settings.write", "disposal.write"]), facilityId ?? null, i);
+const _facility = formAction(facilitySchema.and(z.object({ facilityId: id.optional().or(z.literal("").transform(() => undefined)) })), async ({ facilityId, ...i }, fd) => {
+  // Per-waste prices come in as "wasteRate:<waste type>" fields.
+  const wasteRates = Object.fromEntries([...fd.entries()].filter(([k, v]) => k.startsWith("wasteRate:") && typeof v === "string").map(([k, v]) => [k.slice("wasteRate:".length), String(v).trim()]));
+  await upsertFacility(await assertStaff(["settings.write", "disposal.write"]), facilityId ?? null, i, wasteRates);
   return { ok: true, message: "Facility saved." };
 });
 export async function saveFacilityAction(p: ActionResult, fd: FormData) { return _facility(p, fd); }

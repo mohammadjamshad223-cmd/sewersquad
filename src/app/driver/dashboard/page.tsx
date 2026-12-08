@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertTriangle, ClipboardCheck, Droplets, Route } from "lucide-react";
+import { AlertTriangle, ClipboardCheck, Droplets, Recycle, Route } from "lucide-react";
 import { requireDriverPage } from "@/server/authz/guards";
 import { driverDay } from "@/server/services/driver-portal";
 import { prisma } from "@/server/db";
@@ -24,6 +24,7 @@ export default async function DriverDashboard() {
         <p className="text-[14px] text-muted-foreground">{formatDateKey(d.day, "long")}</p>
         <h1 className="text-2xl font-semibold">Hi, {actor.name.split(" ")[0]}</h1>
       </div>
+      <Button asChild size="xl" className="w-full text-[17px] font-bold tracking-wide"><Link href="/driver/disposal"><Recycle /> DUMP</Link></Button>
       <div className="grid grid-cols-3 gap-2 text-center">
         {[
           ["Stops", d.stats.total],
@@ -55,8 +56,8 @@ export default async function DriverDashboard() {
       ) : (
         <div className="rounded-xl border bg-surface p-6 text-center shadow-card">
           <p className="text-[16px] font-semibold">{d.stats.total ? "Route complete" : "No stops assigned today"}</p>
-          <p className="mt-1 text-[14px] text-muted-foreground">{d.stats.total ? "Record your disposal and post-trip inspection before ending the day." : "Dispatch will notify you when jobs are assigned."}</p>
-          {d.stats.total > 0 && <Button asChild size="xl" variant="secondary" className="mt-4 w-full"><Link href="/driver/disposal">Record disposal</Link></Button>}
+          <p className="mt-1 text-[14px] text-muted-foreground">{d.stats.total ? "Record your dump and post-trip inspection before ending the day." : "Dispatch will notify you when jobs are assigned."}</p>
+          {d.stats.total > 0 && <Button asChild size="xl" variant="secondary" className="mt-4 w-full"><Link href="/driver/disposal">Record your dump</Link></Button>}
         </div>
       )}
       <Button asChild variant="secondary" size="xl" className="w-full"><Link href="/driver/route"><Route /> View full route</Link></Button>
