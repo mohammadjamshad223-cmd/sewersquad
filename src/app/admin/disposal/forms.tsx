@@ -6,27 +6,28 @@ import { Checkbox, Input, Select, Textarea } from "@/components/ui/input";
 import { FormDialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Pencil, Plus, RotateCcw, Trash2, XCircle } from "lucide-react";
+import { DumpFields, type DumpFacilityOption } from "@/components/driver/dump-fields";
 import { createDisposalBillAction, recordDisposalAdminAction, saveFacilityAction, setDisposalBillStatusAction } from "@/app/admin/_actions/ops";
 
 type Act = (s: ActionState, fd: FormData) => Promise<ActionState>;
 
-export function AdminDisposalForm({ vehicleId, drivers, facilities, loads, wasteTypes, now }: { vehicleId: string; drivers: { id: string; name: string }[]; facilities: { id: string; name: string }[]; loads: { id: string; jobNumber: string; location: string; gallons: number }[]; wasteTypes: string[]; now: string }) {
+export function AdminDisposalForm({ vehicleId, drivers, facilities, loads, wasteTypes, now }: { vehicleId: string; drivers: { id: string; name: string }[]; facilities: DumpFacilityOption[]; loads: { id: string; jobNumber: string; location: string; gallons: number }[]; wasteTypes: string[]; now: string }) {
   const [sel, setSel] = React.useState(loads.map((l) => l.id));
   const total = loads.filter((l) => sel.includes(l.id)).reduce((s, l) => s + l.gallons, 0);
+  const [gallons, setGallons] = React.useState(total ? String(total) : "");
+  React.useEffect(() => setGallons(total ? String(total) : ""), [total]);
   return (
     <ActionForm action={recordDisposalAdminAction as Act} className="grid gap-4 sm:grid-cols-3" encType="multipart/form-data" resetOnSuccess>
       <input type="hidden" name="vehicleId" value={vehicleId} />
       <Field label="Driver" name="driverId" required><Select>{drivers.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</Select></Field>
-      <Field label="Facility" name="facilityId" required><Select><option value="">Select…</option>{facilities.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}</Select></Field>
       <Field label="Disposed at" name="disposedAt" required><Input type="datetime-local" defaultValue={now} /></Field>
       <fieldset className="space-y-1 sm:col-span-3">
         <legend className="text-[13px] font-medium">Loads ({total.toLocaleString()} gal selected)</legend>
         {loads.length === 0 && <p className="text-[13px] text-muted-foreground">No unallocated loads for this truck in the last 14 days.</p>}
         {loads.map((l) => <label key={l.id} className="flex items-center gap-2 text-sm"><Checkbox name="jobIds[]" value={l.id} checked={sel.includes(l.id)} onChange={(e) => setSel((s) => (e.target.checked ? [...s, l.id] : s.filter((x) => x !== l.id)))} /> {l.jobNumber} · {l.location} · {l.gallons.toLocaleString()} gal</label>)}
       </fieldset>
-      <Field label="Waste type" name="wasteType" required><Select>{wasteTypes.map((w) => <option key={w}>{w}</option>)}</Select></Field>
-      <Field label="Gallons disposed" name="gallons" required><Input inputMode="numeric" defaultValue={total || ""} key={total} /></Field>
-      <Field label="Rate ($/gal)" name="ratePerGallon" hint="Blank = facility default"><Input inputMode="decimal" /></Field>
+      <Field label="Gallons dumped" name="gallons" required><Input inputMode="numeric" value={gallons} onChange={(e) => setGallons(e.target.value)} /></Field>
+      <div className="sm:col-span-3"><DumpFields facilities={facilities} wasteTypes={wasteTypes} gallons={Number(gallons) || 0} /></div>
       <Field label="Opening load" name="openingLoadGallons"><Input inputMode="numeric" defaultValue="0" /></Field>
       <Field label="Closing load" name="closingLoadGallons"><Input inputMode="numeric" defaultValue="0" /></Field>
       <Field label="Ticket #" name="ticketNumber"><Input /></Field>
@@ -40,7 +41,7 @@ export function AdminDisposalForm({ vehicleId, drivers, facilities, loads, waste
   );
 }
 
-export function FacilityDialog({ facility, wasteTypes }: { facility?: { id: string; name: string; addressLine1: string; city: string; state: string; postalCode: string; phone: string | null; permitNumber: string | null; acceptedWasteTypes: string[]; rate: string | null; status: string; notes: string | null; vendorAccountNumber: string | null; remitTo: string | null; billingPhone: string | null }; wasteTypes: string[] }) {
+export function FacilityDialog({ facility, wasteTypes }: { facility?: { id: string; name: string; addressLine1: string; city: string; state: string; postalCode: string; phone: string | null; permitNumber: string | null; acceptedWasteTypes: string[]; rate: string | null; wasteRates?: Record<string, string>; status: string; notes: string | null; vendorAccountNumber: string | null; remitTo: string | null; billingPhone: string | null }; wasteTypes: string[] }) {
   return (
     <FormDialog trigger={<Button size="sm" variant={facility ? "ghost" : "primary"}>{facility ? <Pencil /> : <Plus />}{facility ? "Edit" : "Add facility"}</Button>} title={facility ? "Edit facility" : "Add disposal facility"} size="lg">
       {(close) => (
@@ -54,7 +55,18 @@ export function FacilityDialog({ facility, wasteTypes }: { facility?: { id: stri
           <Field label="Permit #" name="permitNumber"><Input defaultValue={facility?.permitNumber ?? ""} /></Field>
           <Field label="Default rate ($/gal)" name="ratePerGallon"><Input inputMode="decimal" defaultValue={facility?.rate ?? ""} placeholder="0.065" /></Field>
           <Field label="Status" name="status"><Select defaultValue={facility?.status ?? "ACTIVE"}><option value="ACTIVE">Active</option><option value="INACTIVE">Inactive</option></Select></Field>
-          <fieldset className="sm:col-span-2"><legend className="text-[13px] font-medium">Accepted waste types</legend><div className="mt-1 flex flex-wrap gap-3">{wasteTypes.map((w) => <label key={w} className="flex items-center gap-2 text-sm"><Checkbox name="acceptedWasteTypes[]" value={w} defaultChecked={facility?.acceptedWasteTypes.includes(w)} /> {w}</label>)}</div></fieldset>
+          <fieldset className="sm:col-span-2">
+            <legend className="text-[13px] font-medium">Waste types taken here, and the price per gallon for each</legend>
+            <p className="text-[12px] text-muted-foreground">With prices filled in, drivers can only dump those types here and the price fills in for them.</p>
+            <div className="mt-2 grid gap-2 sm:grid-cols-2">
+              {wasteTypes.map((w) => (
+                <div key={w} className="flex items-center gap-2 text-sm">
+                  <label className="flex flex-1 items-center gap-2"><Checkbox name="acceptedWasteTypes[]" value={w} defaultChecked={facility?.acceptedWasteTypes.includes(w)} /> {w}</label>
+                  <Input name={`wasteRate:${w}`} aria-label={`${w} price per gallon`} inputMode="decimal" placeholder="$/gal" defaultValue={facility?.wasteRates?.[w] ?? ""} className="h-8 w-20" />
+                </div>
+              ))}
+            </div>
+          </fieldset>
           <Field label="Our account # with this vendor" name="vendorAccountNumber"><Input defaultValue={facility?.vendorAccountNumber ?? ""} /></Field>
           <Field label="Billing phone" name="billingPhone"><Input defaultValue={facility?.billingPhone ?? ""} /></Field>
           <Field label="Remit payments to" name="remitTo" className="sm:col-span-2"><Textarea rows={2} defaultValue={facility?.remitTo ?? ""} /></Field>

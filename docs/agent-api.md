@@ -72,6 +72,11 @@ Fields: `id`, `name`, `account_number`, `contact_name`, `phone`, `email`, `addre
 `balance`, `active`.
 `status=paid` = nothing owed, `unpaid` = has an open balance, `overdue` = has a past-due invoice.
 
+### `GET /lead-lists`
+Lists newest first (`from`/`to` filter by date added), each with `businesses [...]` and the call
+result: `outcome` (`not_called`, `answered`, `no_answer`, `voicemail`, `call_back`, `interested`,
+`not_interested`, `wrong_number`), `calls`, `last_called_at`, `last_note`, `call_back_on`, `lead_id`.
+
 ### `GET /payments`
 Fields: `id`, `number`, `invoice_id`, `invoices [{id, number, amount}]` (a payment can cover
 several invoices), `customer`, `amount`, `refunded`, `date`, `method` (`card`, `ach`, `check`,
@@ -94,6 +99,8 @@ lowercase. Unknown fields are refused with `400`, so typos never half-save. Resp
 | `POST /jobs` | Schedule service: `location_id`, `service_type` (`grease_trap_pumping`, …), `date` (required); `type` `one_time` (default), `recurring` (needs `interval_days` and a trap at the location) or `emergency`; `pricing` (`flat_rate`/`per_gallon`), `price` in dollars, `window_start`/`window_end`, `estimated_gallons`, `priority`, `instructions` (driver), `internal_notes`. |
 | `POST /jobs/{id}/reschedule` | `date`, `reason` (required), `window_start`, `window_end`. |
 | `POST /jobs/{id}/cancel` | `reason` (required). |
+| `POST /lead-lists` | Add a list of businesses to call: `name`, `notes`, `businesses: [{name, contact_name, phone, email, address, website, notes}]` (up to 500; duplicates by phone or name are skipped). Shows under **Lead Lists ⭐** in the portal. |
+| `POST /lead-lists/{id}/businesses` | Add more businesses to a list. |
 | `POST /leads` | `name`, `company`, `email`, `phone`, `source` (`phone`, `website`, `referral`, `email`, `other`), `message`. |
 
 ```bash

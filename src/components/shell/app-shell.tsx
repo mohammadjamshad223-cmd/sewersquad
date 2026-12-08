@@ -10,6 +10,7 @@ import { brand } from "@/config/brand";
 import { ADMIN_NAV, CUSTOMER_NAV, type NavGroup } from "./nav-config";
 import { Dropdown, DropdownContent, DropdownItem, DropdownLabel, DropdownSeparator, DropdownTrigger } from "@/components/ui/dropdown";
 import { LiveRefresh } from "./live-refresh";
+import { ThemePicker } from "./theme";
 
 type ShellProps = {
   portal: "admin" | "customer";
@@ -80,7 +81,7 @@ export function AppShell({ portal, user, permissions, badges = {}, unread, topba
                       isCollapsed && "justify-center px-0",
                     )}
                   >
-                    <item.icon className="h-[18px] w-[18px] shrink-0" aria-hidden />
+                    <item.icon className={cn("h-[18px] w-[18px] shrink-0", item.iconClassName)} aria-hidden />
                     {!isCollapsed && <span className="flex-1 truncate">{item.label}</span>}
                     {count > 0 && (
                       <span
@@ -109,7 +110,7 @@ export function AppShell({ portal, user, permissions, badges = {}, unread, topba
       <aside className={cn("sticky top-0 hidden h-screen shrink-0 flex-col border-r bg-surface transition-[width] duration-200 lg:flex", collapsed ? "w-[68px]" : "w-60")}>
         <div className={cn("flex h-16 items-center border-b px-4", collapsed && "justify-center px-0")}>
           <Link href={portal === "admin" ? "/admin/dashboard" : "/customer/dashboard"} aria-label={`${brand.name} home`}>
-            {collapsed ? <Image src={brand.markPath} alt="" width={32} height={32} /> : <Image src={brand.logoPath} alt={brand.name} width={brand.logoSize.width} height={brand.logoSize.height} priority className="h-12 w-auto" />}
+            {collapsed ? <Image src={brand.markPath} alt="" width={32} height={32} /> : <Image src={brand.logoPath} alt={brand.name} width={brand.logoSize.width} height={brand.logoSize.height} priority className="logo-plate h-12 w-auto" />}
           </Link>
         </div>
         {nav(collapsed)}
@@ -127,7 +128,7 @@ export function AppShell({ portal, user, permissions, badges = {}, unread, topba
           <div className="absolute inset-0 bg-slate-900/40" onClick={() => setMobileOpen(false)} />
           <aside className="absolute inset-y-0 left-0 flex w-72 flex-col bg-surface shadow-pop">
             <div className="flex h-16 items-center justify-between border-b px-4">
-              <Image src={brand.logoPath} alt={brand.name} width={brand.logoSize.width} height={brand.logoSize.height} className="h-10 w-auto" />
+              <Image src={brand.logoPath} alt={brand.name} width={brand.logoSize.width} height={brand.logoSize.height} className="logo-plate h-10 w-auto" />
               <button onClick={() => setMobileOpen(false)} className="rounded-md p-1.5 hover:bg-subtle" aria-label="Close navigation">
                 <X className="h-5 w-5" />
               </button>
@@ -169,6 +170,8 @@ export function AppShell({ portal, user, permissions, badges = {}, unread, topba
                   <User /> Account &amp; security
                 </Link>
               </DropdownItem>
+              <DropdownSeparator />
+              <ThemePicker className="w-60 px-2 py-1.5" />
               <DropdownSeparator />
               <DropdownItem onSelect={() => void logoutAction()}>
                 <LogOut /> Sign out

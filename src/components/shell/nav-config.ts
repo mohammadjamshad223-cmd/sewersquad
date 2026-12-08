@@ -29,10 +29,12 @@ import {
   Inbox,
   FileSignature,
   NotebookPen,
+  Navigation,
+  Star,
   type LucideIcon,
 } from "lucide-react";
 
-export type NavItem = { href: string; label: string; icon: LucideIcon; permission?: string | string[]; badgeKey?: string };
+export type NavItem = { href: string; label: string; icon: LucideIcon; permission?: string | string[]; badgeKey?: string; iconClassName?: string };
 export type NavGroup = { label?: string; items: NavItem[] };
 
 export const ADMIN_NAV: NavGroup[] = [
@@ -40,6 +42,7 @@ export const ADMIN_NAV: NavGroup[] = [
     items: [
       { href: "/admin/new-customer", label: "New Customer", icon: UserPlus, permission: "customers.write" },
       { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
+      { href: "/admin/truck-location", label: "Truck Location", icon: Navigation, permission: "jobs.read" },
       { href: "/admin/dispatch", label: "Dispatch Board", icon: Route, permission: "jobs.read" },
       { href: "/admin/calendar", label: "Service Calendar", icon: CalendarDays, permission: "jobs.read" },
       // Shown only to staff with field mode on (pseudo-permission added by the admin layout).
@@ -51,6 +54,7 @@ export const ADMIN_NAV: NavGroup[] = [
     items: [
       { href: "/admin/customers", label: "Customers", icon: Building2, permission: "customers.read" },
       { href: "/admin/locations", label: "Service Locations", icon: MapPin, permission: "customers.read" },
+      { href: "/admin/lead-lists", label: "Lead Lists", icon: Star, iconClassName: "fill-warning text-warning", permission: "support.manage" },
       { href: "/admin/leads", label: "Leads & Inquiries", icon: Inbox, permission: "support.manage", badgeKey: "leads" },
       { href: "/admin/support", label: "Portal Messages", icon: LifeBuoy, permission: "support.manage", badgeKey: "support" },
     ],
@@ -114,7 +118,7 @@ export const DRIVER_NAV: NavItem[] = [
 
 export const DRIVER_SECONDARY: NavItem[] = [
   { href: "/driver/history", label: "Service History", icon: History },
-  { href: "/driver/disposal", label: "Disposal", icon: Recycle },
+  { href: "/driver/disposal", label: "Dump", icon: Recycle },
   { href: "/driver/issues", label: "Report Issue", icon: AlertTriangle },
   { href: "/driver/notifications", label: "Notifications", icon: Bell },
 ];

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AlertTriangle, CircleDollarSign, Download, Droplets, FileWarning, Receipt } from "lucide-react";
 import { requireStaffPage, hasPermission } from "@/server/authz/guards";
 import { prisma } from "@/server/db";
-import { fleetReconciliation, unallocatedLoads } from "@/server/services/disposal";
+import { dumpFacilities, facilityRates, fleetReconciliation, unallocatedLoads } from "@/server/services/disposal";
 import { reconcileEvent } from "@/domain/reconciliation";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -58,7 +58,7 @@ export default async function Disposal({ searchParams }: { searchParams: Promise
                   <TD className="text-right tabular-nums">{f.ratePerGallonCents ? formatRateCents(f.ratePerGallonCents.toString(), "gal") : "—"}</TD>
                   <TD className="text-[13px]">{f.acceptedWasteTypes.join(", ") || "—"}</TD>
                   <TD><Badge tone={f.status === "ACTIVE" ? "success" : "neutral"}>{f.status.toLowerCase()}</Badge></TD>
-                  <TD className="text-right">{(canWrite || hasPermission(actor, "settings.write")) && <FacilityDialog wasteTypes={[...WASTE_TYPES]} facility={{ id: f.id, name: f.name, addressLine1: f.addressLine1, city: f.city, state: f.state, postalCode: f.postalCode, phone: f.phone, permitNumber: f.permitNumber, acceptedWasteTypes: f.acceptedWasteTypes, status: f.status, notes: f.notes, vendorAccountNumber: f.vendorAccountNumber, remitTo: f.remitTo, billingPhone: f.billingPhone, rate: f.ratePerGallonCents ? (Number(f.ratePerGallonCents) / 100).toString() : null }} />}</TD>
+                  <TD className="text-right">{(canWrite || hasPermission(actor, "settings.write")) && <FacilityDialog wasteTypes={[...WASTE_TYPES]} facility={{ id: f.id, name: f.name, addressLine1: f.addressLine1, city: f.city, state: f.state, postalCode: f.postalCode, phone: f.phone, permitNumber: f.permitNumber, acceptedWasteTypes: f.acceptedWasteTypes, status: f.status, notes: f.notes, vendorAccountNumber: f.vendorAccountNumber, remitTo: f.remitTo, billingPhone: f.billingPhone, rate: f.ratePerGallonCents ? (Number(f.ratePerGallonCents) / 100).toString() : null, wasteRates: Object.fromEntries(Object.entries(facilityRates(f) ?? {}).map(([k, v]) => [k, String(Number(v) / 100)])) }} />}</TD>
                 </TR>
               ))}
             </TBody>
@@ -69,7 +69,7 @@ export default async function Disposal({ searchParams }: { searchParams: Promise
         <Card>
           <CardHeader title="Record disposal event" action={<div className="flex gap-1">{vehicles.map((v) => <Link key={v.id} href={`/admin/disposal?tab=record&vehicle=${v.id}`} className={`rounded-md border px-2.5 py-1 text-[13px] ${v.id === vehicleId ? "border-brand bg-brand-soft text-brand" : ""}`}>{v.unitNumber}</Link>)}</div>} />
           <CardBody>
-            <AdminDisposalForm vehicleId={vehicleId} drivers={drivers.map((d) => ({ id: d.id, name: d.user.name }))} facilities={facilities.filter((f) => f.status === "ACTIVE").map((f) => ({ id: f.id, name: f.name }))} loads={await unallocatedLoads(vehicleId)} wasteTypes={[...WASTE_TYPES]} now={new Intl.DateTimeFormat("sv-SE", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date()).replace(" ", "T")} />
+            <AdminDisposalForm vehicleId={vehicleId} drivers={drivers.map((d) => ({ id: d.id, name: d.user.name }))} facilities={await dumpFacilities()} loads={await unallocatedLoads(vehicleId)} wasteTypes={[...WASTE_TYPES]} now={new Intl.DateTimeFormat("sv-SE", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date()).replace(" ", "T")} />
           </CardBody>
         </Card>
       )}

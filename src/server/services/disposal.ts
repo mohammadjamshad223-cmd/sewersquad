@@ -31,6 +31,39 @@ export const disposalSchema = z.object({
   jobIds: z.array(z.string().uuid()).default([]),
 });
 
+/** Per-waste prices set on a facility (cents per gallon as strings), or null when it has none. */
+export function facilityRates(f: { ratesByWaste: Prisma.JsonValue | null }): Record<string, string> | null {
+  const r = f.ratesByWaste;
+  if (!r || typeof r !== "object" || Array.isArray(r)) return null;
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(r)) if (typeof v === "string" || typeof v === "number") out[k] = String(v);
+  return Object.keys(out).length ? out : null;
+}
+
+/** The price for this waste type at this facility: its per-waste price, else its single rate. */
+export function facilityRateCents(f: { ratesByWaste: Prisma.JsonValue | null; ratePerGallonCents: Prisma.Decimal | null }, wasteType: string): string | null {
+  return facilityRates(f)?.[wasteType] ?? f.ratePerGallonCents?.toString() ?? null;
+}
+
+/** Facility list for the dump screens: name, address, which waste it takes and at what price. */
+export async function dumpFacilities() {
+  const rows = await prisma.disposalFacility.findMany({ where: { status: "ACTIVE" }, orderBy: { name: "asc" } });
+  return rows.map((f) => {
+    const rates = facilityRates(f);
+    return {
+      id: f.id,
+      name: f.name,
+      address: `${f.addressLine1}, ${f.city}`,
+      preset: Boolean(rates),
+      // Waste types this site takes; empty means any.
+      accepts: rates ? Object.keys(rates) : f.acceptedWasteTypes,
+      /** Dollars per gallon by waste type ("" key = default). */
+      rates: Object.fromEntries([["", f.ratePerGallonCents ? String(Number(f.ratePerGallonCents) / 100) : ""], ...Object.entries(rates ?? {}).map(([k, v]) => [k, String(Number(v) / 100)])]) as Record<string, string>,
+    };
+  });
+}
+export type DumpFacility = Awaited<ReturnType<typeof dumpFacilities>>[number];
+
 /** Jobs on this truck with collected gallons that are not yet allocated to a disposal event. */
 export async function unallocatedLoads(vehicleId: string, driverId?: string) {
   const jobs = await prisma.job.findMany({
@@ -60,7 +93,9 @@ export async function recordDisposal(actor: Actor, input: z.infer<typeof disposa
 
   const facility = await prisma.disposalFacility.findUnique({ where: { id: input.facilityId } });
   if (!facility || facility.status !== "ACTIVE") throw badRequest("Facility not available.");
-  const rate = input.ratePerGallon ? parseDollarRateToCentsString(input.ratePerGallon) : facility.ratePerGallonCents?.toString() ?? null;
+  const rates = facilityRates(facility);
+  if (rates && !(input.wasteType in rates)) throw badRequest(`${facility.name} only takes ${Object.keys(rates).join(", ").toLowerCase()}.`);
+  const rate = input.ratePerGallon ? parseDollarRateToCentsString(input.ratePerGallon) : facilityRateCents(facility, input.wasteType);
   if (rate === null) throw badRequest("Enter the disposal rate per gallon (no default rate is configured for this facility).");
 
   // Allocations: only jobs on this truck that are not yet allocated.
@@ -150,13 +185,22 @@ export const facilitySchema = z.object({
   billingPhone: z.string().trim().max(40).optional(),
 });
 
-export async function upsertFacility(actor: Actor, id: string | null, input: z.infer<typeof facilitySchema>) {
+export async function upsertFacility(actor: Actor, id: string | null, input: z.infer<typeof facilitySchema>, wasteRates: Record<string, string> = {}) {
   if (!hasPermission(actor, "settings.write") && !hasPermission(actor, "disposal.write")) throw forbidden();
   const rate = input.ratePerGallon ? parseDollarRateToCentsString(input.ratePerGallon) : null;
   if (input.ratePerGallon && rate === null) throw badRequest("Enter a rate such as 0.06");
+  // Prices per accepted waste type (dollars in, cents stored). None filled in = no per-waste prices.
+  const byWaste: Record<string, string> = {};
+  for (const w of input.acceptedWasteTypes) {
+    const v = wasteRates[w];
+    if (!v) continue;
+    const c = parseDollarRateToCentsString(v);
+    if (c === null) throw badRequest(`Enter the ${w.toLowerCase()} price like 0.17`);
+    byWaste[w] = c;
+  }
   const { ratePerGallon: _r, ...rest } = input;
   void _r;
-  const data = { ...rest, phone: rest.phone || null, permitNumber: rest.permitNumber || null, notes: rest.notes || null, vendorAccountNumber: rest.vendorAccountNumber || null, remitTo: rest.remitTo || null, billingPhone: rest.billingPhone || null, ratePerGallonCents: rate ? new Prisma.Decimal(rate) : null };
+  const data = { ...rest, phone: rest.phone || null, permitNumber: rest.permitNumber || null, notes: rest.notes || null, vendorAccountNumber: rest.vendorAccountNumber || null, remitTo: rest.remitTo || null, billingPhone: rest.billingPhone || null, ratePerGallonCents: rate ? new Prisma.Decimal(rate) : null, ratesByWaste: Object.keys(byWaste).length ? byWaste : Prisma.DbNull };
   return prisma.$transaction(async (tx) => {
     const f = id ? await tx.disposalFacility.update({ where: { id }, data }) : await tx.disposalFacility.create({ data });
     await audit(tx, { actorId: actor.userId, action: id ? "facility.update" : "facility.create", entityType: "DisposalFacility", entityId: f.id, after: data });

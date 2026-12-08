@@ -1125,6 +1125,9 @@ model DisposalFacility {
   permitNumber        String?
   acceptedWasteTypes  String[]
   ratePerGallonCents  Decimal?        @db.Decimal(14, 4)
+  /// Price per gallon in cents by waste type, e.g. {"Grease trap waste": "17"}. When set, only these
+  /// waste types may be dumped here and the driver's rate is prefilled from it.
+  ratesByWaste        Json?
   status              RecordStatus    @default(ACTIVE)
   notes               String?
   /// Our customer/account number with this vendor, as printed on their invoices.
@@ -1970,4 +1973,72 @@ model ApiKey {
   createdAt   DateTime     @default(now())
   lastUsedAt  DateTime?
   revokedAt   DateTime?
+}
+
+/// What happened the last time we called a business on a call list.
+enum CallOutcome {
+  NOT_CALLED
+  ANSWERED
+  NO_ANSWER
+  VOICEMAIL
+  CALL_BACK
+  INTERESTED
+  NOT_INTERESTED
+  WRONG_NUMBER
+}
+
+/// A list of businesses to cold-call for new work (often added daily by an AI agent).
+model CallList {
+  id          String          @id @default(uuid()) @db.Uuid
+  name        String
+  notes       String?
+  /// "api" when an agent added it, "manual" otherwise.
+  source      String          @default("manual")
+  createdById String?         @db.Uuid
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  archivedAt  DateTime?
+  entries     CallListEntry[]
+
+  @@index([createdAt])
+}
+
+model CallListEntry {
+  id             String         @id @default(uuid()) @db.Uuid
+  listId         String         @db.Uuid
+  list           CallList       @relation(fields: [listId], references: [id], onDelete: Cascade)
+  businessName   String
+  contactName    String?
+  phone          String?
+  email          String?
+  address        String?
+  website        String?
+  /// Why they're on the list, from whoever built it (e.g. "New restaurant, opened Nov").
+  notes          String?
+  outcome        CallOutcome    @default(NOT_CALLED)
+  attempts       Int            @default(0)
+  lastCalledAt   DateTime?
+  lastCalledById String?        @db.Uuid
+  followUpOn     DateTime?      @db.Date
+  /// Set when it was turned into a lead in Leads & inquiries.
+  leadId         String?        @db.Uuid
+  sortOrder      Int            @default(0)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  calls          CallAttempt[]
+
+  @@index([listId, sortOrder])
+  @@index([outcome])
+}
+
+model CallAttempt {
+  id       String        @id @default(uuid()) @db.Uuid
+  entryId  String        @db.Uuid
+  entry    CallListEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  outcome  CallOutcome
+  note     String?
+  actorId  String?       @db.Uuid
+  calledAt DateTime      @default(now())
+
+  @@index([entryId, calledAt])
 }

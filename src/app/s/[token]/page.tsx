@@ -27,7 +27,7 @@ export default async function SharedJob({ params }: { params: Promise<{ token: s
     <main className="min-h-screen bg-subtle">
       <div className="h-1.5 bg-accent" aria-hidden />
       <div className="mx-auto max-w-2xl space-y-5 px-4 py-8">
-        <Image src={brand.logoPath} alt={brand.name} width={brand.logoSize.width} height={brand.logoSize.height} priority className="h-12 w-auto" />
+        <Image src={brand.logoPath} alt={brand.name} width={brand.logoSize.width} height={brand.logoSize.height} priority className="logo-plate h-12 w-auto" />
         <section className="rounded-xl border bg-surface p-5 shadow-card">
           <p className="text-[13px] font-medium uppercase tracking-wide text-accent-strong">Service completed</p>
           <h1 className="mt-1 text-xl font-semibold">{job.location.name}</h1>

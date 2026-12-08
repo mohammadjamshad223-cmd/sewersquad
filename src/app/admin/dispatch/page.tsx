@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { Recycle, Plus } from "lucide-react";
 import { requireStaffPage, hasPermission } from "@/server/authz/guards";
 import { prisma } from "@/server/db";
 import { Button } from "@/components/ui/button";
@@ -85,7 +85,12 @@ export default async function Dispatch() {
       <PageHeader
         title="Dispatch board"
         description={formatDateKey(today, "long")}
-        actions={hasPermission(actor, "customers.write") && hasPermission(actor, "jobs.write") ? <Button asChild size="sm"><Link href="/admin/new-customer"><Plus /> New Customer</Link></Button> : null}
+        actions={
+          <div className="flex gap-2">
+            {hasPermission(actor, "disposal.write") && <Button asChild size="sm" variant="secondary"><Link href="/admin/disposal?tab=record"><Recycle /> DUMP</Link></Button>}
+            {hasPermission(actor, "customers.write") && hasPermission(actor, "jobs.write") && <Button asChild size="sm"><Link href="/admin/new-customer"><Plus /> New Customer</Link></Button>}
+          </div>
+        }
       />
       <DispatchToday
         today={today}

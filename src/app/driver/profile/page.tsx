@@ -1,3 +1,4 @@
+import { ThemePicker } from "@/components/shell/theme";
 import Link from "next/link";
 import { requireDriverPage } from "@/server/authz/guards";
 import { prisma } from "@/server/db";
@@ -17,6 +18,7 @@ export default async function DriverProfile() {
   return (
     <div className="space-y-5">
       <h1 className="text-2xl font-semibold">Profile</h1>
+      <ThemePicker className="rounded-lg border bg-surface p-3" />
       <div className="grid grid-cols-2 gap-2">
         {DRIVER_SECONDARY.map((i) => (
           <Button key={i.href} asChild variant="secondary" size="xl"><Link href={i.href}><i.icon /> {i.label}</Link></Button>

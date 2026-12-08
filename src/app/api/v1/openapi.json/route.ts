@@ -25,6 +25,7 @@ const contact = obj({
   name: s(), title: s(), email: s(), phone: s(), location_id: s("Tie the contact to one location."), primary: bool(), receives_invoices: bool(), receives_reminders: bool(),
   sms_opt_in: bool("Only when the person agreed to texts."), sms_opt_in_source: s("How they agreed, e.g. \"Verbal, on the phone 12/9\". Required with sms_opt_in."),
 }, ["name"]);
+const business = obj({ name: s("Business name"), contact_name: s(), phone: s(), email: s(), address: s(), website: s(), notes: s("Why they're a good prospect.") }, ["name"]);
 const customerFields = { name: s(), type: e(["restaurant_group", "restaurant", "hotel", "hospital", "school", "grocery", "institutional", "other"]), email: s(), phone: s(), website: s(), notes: s() };
 
 const listParams = [
@@ -46,7 +47,7 @@ export async function GET() {
     info: {
       title: "Sewer Squad agent API",
       version: "1.1",
-      description: "Read business data and add or change customers, locations, contacts, jobs and leads. Money is in US dollars. Writes need a \"Read & write\" key from Settings → Integrations. Nothing can be deleted, and invoices and payments are read-only.",
+      description: "Read business data and add or change customers, locations, contacts, jobs, leads and daily lead (call) lists. Money is in US dollars. Writes need a \"Read & write\" key from Settings → Integrations. Nothing can be deleted, and invoices and payments are read-only.",
     },
     servers: [{ url: `${env().APP_URL.replace(/\/$/, "")}/api/v1` }],
     components: { securitySchemes: { key: { type: "http", scheme: "bearer" } } },
@@ -71,6 +72,11 @@ export async function GET() {
       "/jobs/{id}/reschedule": { post: write("Move a visit to another date.", obj({ date, window_start: time, window_end: time, reason: s() }, ["date", "reason"]), idParam) },
       "/jobs/{id}/cancel": { post: write("Cancel a visit.", obj({ reason: s() }, ["reason"]), idParam) },
       "/leads": { post: write("Add a sales lead (at least a name, company, phone or email).", obj({ name: s(), company: s(), email: s(), phone: s(), source: e(["phone", "website", "referral", "email", "other"]), message: s() })) },
+      "/lead-lists": {
+        ...list("List lead (call) lists, newest first, with each business and its call result: not_called, answered, no_answer, voicemail, call_back, interested, not_interested, wrong_number"),
+        post: write("Add today's list of businesses to call. Duplicates (same phone or name) are skipped.", obj({ name: s("e.g. \"Heights restaurants – Dec 9\""), notes: s(), businesses: { type: "array", maxItems: 500, items: business } }, ["name", "businesses"])),
+      },
+      "/lead-lists/{id}/businesses": { post: write("Add more businesses to an existing lead list.", obj({ businesses: { type: "array", maxItems: 500, items: business } }, ["businesses"]), idParam) },
       "/invoices": list("List invoices (read-only)"),
       "/payments": list("List payments (read-only)"),
     },

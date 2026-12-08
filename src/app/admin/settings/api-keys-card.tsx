@@ -11,7 +11,7 @@ export async function ApiKeysCard({ canWrite, tz }: { canWrite: boolean; tz: str
   const base = `${env().APP_URL.replace(/\/$/, "")}/api/v1`;
   return (
     <Card className="mt-6">
-      <CardHeader title="API keys for AI agents" description="Let your AI agents look up and add customers, locations, contacts, jobs and leads. Invoices and payments stay read-only, and nothing can be deleted." />
+      <CardHeader title="API keys for AI agents" description="Let your AI agents look up and add customers, locations, contacts, jobs, leads and daily lead lists. Invoices and payments stay read-only, and nothing can be deleted." />
       <CardBody className="space-y-4 text-[14px]">
         <ul className="space-y-1 text-[13px]">
           <li>API address: <code className="break-all">{base}</code></li>
