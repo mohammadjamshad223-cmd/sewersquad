@@ -96,6 +96,7 @@ export default async function Dispatch() {
         canComplete={hasPermission(actor, "jobs.approve")}
         canReschedule={hasPermission(actor, "jobs.write")}
         mapsConfigured={integrations.maps()}
+        liveTracking={integrations.tracki()}
       />
     </div>
   );

@@ -579,6 +579,13 @@ model Vehicle {
   permitExpiry        DateTime?     @db.Date
   costPerHourCents    Int?
   notes               String?
+  /// Tracki (Trackimo) GPS tracker in this truck, and the last position it reported.
+  trackiDeviceId      String?       @unique
+  lastLat             Float?
+  lastLng             Float?
+  lastFixAt           DateTime?
+  lastSpeedMph        Int?
+  lastBattery         Int?
   createdAt           DateTime      @default(now())
   updatedAt           DateTime      @updatedAt
 

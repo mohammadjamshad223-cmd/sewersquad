@@ -10,7 +10,7 @@ export type LatLng = { lat: number; lng: number };
 type GLatLng = { lat(): number; lng(): number };
 export type GMap = { fitBounds(b: GBounds, padding?: number): void; setCenter(c: LatLng): void; setZoom(z: number): void };
 type GBounds = { extend(p: LatLng): void };
-type GMarker = { addListener(ev: "click", fn: () => void): void; setMap(m: GMap | null): void };
+type GMarker = { addListener(ev: "click", fn: () => void): void; setMap(m: GMap | null): void; setPosition(p: LatLng): void; setTitle(t: string): void };
 type GInfoWindow = { setContent(c: string | HTMLElement): void; open(opts: { map: GMap; anchor: GMarker }): void; close(): void };
 type GeocodeResult = { geometry: { location: GLatLng }; partial_match?: boolean };
 type Geocoder = { geocode(req: { address: string; componentRestrictions?: { country: string } }): Promise<{ results: GeocodeResult[] }> };

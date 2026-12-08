@@ -4,7 +4,7 @@ import Link from "next/link";
 import { requireStaffPage, hasPermission } from "@/server/authz/guards";
 import { prisma } from "@/server/db";
 import { env, integrations, maskSecret } from "@/server/env";
-import { getAllSettings } from "@/server/services/settings";
+import { companyTimeZone, getAllSettings } from "@/server/services/settings";
 import { PERMISSIONS, SYSTEM_ROLES, type Permission } from "@/server/authz/permissions";
 import { stripeIsLiveKey } from "@/server/services/payments";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -18,12 +18,13 @@ import { formatRateCents, formatCents } from "@/lib/money";
 import { SERVICE_TYPE_LABEL, LINE_ITEM_KIND_LABEL } from "@/lib/status";
 import { titleCase } from "@/lib/utils";
 import { MapsCheck } from "@/components/maps/maps-check";
+import { TrackiCard } from "./tracki-card";
 import { InviteStaffDialog, PricingRuleDialog, RolePermissionsForm, SettingsForm, StaffRow, TemplateForm, type SettingField } from "./forms";
 
 export const metadata = { title: "Settings" };
 export const maxDuration = 60;
 
-export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ tab?: string; role?: string }> }) {
+export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ tab?: string; role?: string; tracki?: string }> }) {
   const actor = await requireStaffPage("settings.read");
   const sp = await searchParams;
   const tab = sp.tab ?? "company";
@@ -82,6 +83,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
                 ["Document storage", integrations.s3() ? `S3 bucket ${env().S3_BUCKET}` : `Local disk (${env().NODE_ENV === "production" ? "not allowed in production" : "development only"})`, "STORAGE_DRIVER, S3_BUCKET, S3_REGION, S3_ENDPOINT, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY"],
                 ["Agent API (read-only)", (env().AGENT_API_KEY?.length ?? 0) >= 32 ? `Enabled · ${env().APP_URL.replace(/\/$/, "")}/api/v1` : env().AGENT_API_KEY ? "Key too short (needs 32+ characters) — API refuses all requests" : "Not configured — API refuses all requests", "AGENT_API_KEY (see docs/agent-api.md)"],
                 ["Leads inbox (email → leads)", integrations.leadsInbound() ? `Connected · ${env().LEAD_INBOXES}` : "Not configured — see the steps below", "RESEND_INBOUND_WEBHOOK_SECRET, LEAD_INBOXES"],
+                ["Truck tracking (Tracki)", integrations.tracki() ? "App configured — connect below" : "Not configured — see the steps below", "TRACKI_CLIENT_ID, TRACKI_CLIENT_SECRET"],
                 ["Maps", integrations.maps() ? "Configured" : "Not configured — schematic views only", "NEXT_PUBLIC_GOOGLE_MAPS_API_KEY"],
                 ["Scheduled jobs", env().CRON_SECRET ? "Secret set" : "CRON_SECRET missing", "CRON_SECRET (see vercel.json)"],
                 ["Admin MFA enforcement", env().REQUIRE_ADMIN_MFA === "true" ? "Required for super admin, admin, accounting" : "DISABLED (development)", "REQUIRE_ADMIN_MFA"],
@@ -92,6 +94,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           <CardBody className="border-t"><MapsCheck testAddress={[s.company.addressLine1, s.company.city, s.company.state, s.company.postalCode].filter(Boolean).join(", ") || "Houston, TX"} /></CardBody>
         </Card>
       )}
+      {tab === "integrations" && <TrackiCard canWrite={canWrite} result={sp.tracki} tz={await companyTimeZone()} />}
       {tab === "integrations" && (
         <Card className="mt-6">
           <CardHeader title="Connect the Gmail and sales@ inboxes to Leads" description="Emails are forwarded to a private receiving address; each new sender becomes a lead." />
