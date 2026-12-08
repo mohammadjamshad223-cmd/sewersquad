@@ -1,13 +1,15 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { ActionForm, Field, SubmitButton, type ActionState } from "@/components/ui/form";
 import { Checkbox, Input, Select, Textarea } from "@/components/ui/input";
 import { FormDialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Pencil, Plus, RotateCcw, Trash2, XCircle } from "lucide-react";
 import { DumpFields, type DumpFacilityOption } from "@/components/driver/dump-fields";
-import { createDisposalBillAction, recordDisposalAdminAction, saveFacilityAction, setDisposalBillStatusAction } from "@/app/admin/_actions/ops";
+import { clearLoadsAction, createDisposalBillAction, recordDisposalAdminAction, saveFacilityAction, setDisposalBillStatusAction } from "@/app/admin/_actions/ops";
 
 type Act = (s: ActionState, fd: FormData) => Promise<ActionState>;
 
@@ -22,7 +24,10 @@ export function AdminDisposalForm({ vehicleId, drivers, facilities, loads, waste
       <Field label="Driver" name="driverId" required><Select>{drivers.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}</Select></Field>
       <Field label="Disposed at" name="disposedAt" required><Input type="datetime-local" defaultValue={now} /></Field>
       <fieldset className="space-y-1 sm:col-span-3">
-        <legend className="text-[13px] font-medium">Loads ({total.toLocaleString()} gal selected)</legend>
+        <legend className="flex w-full flex-wrap items-center justify-between gap-2 text-[13px] font-medium">
+          <span>Loads ({total.toLocaleString()} gal selected)</span>
+          {sel.length > 0 && <ClearLoadsButton ids={sel} />}
+        </legend>
         {loads.length === 0 && <p className="text-[13px] text-muted-foreground">No unallocated loads for this truck in the last 14 days.</p>}
         {loads.map((l) => <label key={l.id} className="flex items-center gap-2 text-sm"><Checkbox name="jobIds[]" value={l.id} checked={sel.includes(l.id)} onChange={(e) => setSel((s) => (e.target.checked ? [...s, l.id] : s.filter((x) => x !== l.id)))} /> {l.jobNumber} · {l.location} · {l.gallons.toLocaleString()} gal</label>)}
       </fieldset>
@@ -38,6 +43,18 @@ export function AdminDisposalForm({ vehicleId, drivers, facilities, loads, waste
       <Field label="Notes" name="notes" className="sm:col-span-3"><Textarea rows={2} /></Field>
       <div className="sm:col-span-3"><SubmitButton>Record disposal event</SubmitButton></div>
     </ActionForm>
+  );
+}
+
+/** Removes loads that were already dumped and accounted for outside the portal. */
+function ClearLoadsButton({ ids }: { ids: string[] }) {
+  const router = useRouter();
+  const [pending, start] = React.useTransition();
+  return (
+    <Button type="button" size="sm" variant="ghost" disabled={pending} onClick={() => {
+      if (!window.confirm(`Remove ${ids.length} selected load${ids.length === 1 ? "" : "s"} from this list? Use this only for loads that were already dumped and paid for. Nothing else about the jobs changes.`)) return;
+      start(async () => { const r = await clearLoadsAction(ids); if (!r.ok) toast.error(r.error); else { toast.success(`Removed ${r.data} load${r.data === 1 ? "" : "s"} from the list.`); router.refresh(); } });
+    }}><Trash2 /> Already dumped — remove selected</Button>
   );
 }
 

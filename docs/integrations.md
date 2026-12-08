@@ -113,3 +113,12 @@ With one tracker and one truck they link automatically; otherwise enter the trac
 truck on the same card. Positions come from `GET /api/v4/accounts/{account_id}/locations`, fetched
 at most every 30 seconds and only while someone views a map. Staff see trucks on the Dispatch Board
 map; customers see the truck on a visit's page on the service day until it's completed.
+
+## Pumpy (in-portal assistant)
+
+Pumpy is the floating assistant in the staff, driver and customer portals. It answers questions with Claude and looks things up read-only, as the signed-in person: staff see what their role allows, drivers see only their own route, and customers see only their own services, invoices and locations. Pumpy cannot change anything.
+
+- Set `ANTHROPIC_API_KEY` in Vercel (an API key from console.anthropic.com → API keys). Pumpy is hidden until it is set.
+- Model: Claude Opus 5.5 at low effort, with Anthropic's automatic fallback model if a request is declined.
+- Limits: 150 questions per hour for staff and drivers, 40 for customers.
+- Avatar: `public/brand/pumpy.png`.

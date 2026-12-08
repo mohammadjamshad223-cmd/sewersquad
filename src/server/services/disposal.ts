@@ -72,12 +72,24 @@ export async function unallocatedLoads(vehicleId: string, driverId?: string) {
       ...(driverId ? { driverId } : {}),
       status: { in: ["SUBMITTED", "COMPLETED"] },
       loadAllocations: { none: {} },
+      loadClearedAt: null,
       completedAt: { gte: new Date(Date.now() - 14 * 86_400_000) },
     },
     include: { location: { select: { name: true } }, serviceRecord: { include: { assetRecords: true } } },
     orderBy: { completedAt: "asc" },
   });
   return jobs.map((j) => ({ id: j.id, jobNumber: j.jobNumber, location: j.location.name, completedAt: j.completedAt, gallons: j.serviceRecord?.assetRecords.reduce((s, a) => s + a.gallonsPumped, 0) ?? 0 }));
+}
+
+/** Office: hide loads that were already dumped and accounted for outside the portal. */
+export async function clearLoads(actor: Actor, jobIds: string[]) {
+  if (!hasPermission(actor, "disposal.write")) throw forbidden();
+  if (jobIds.length === 0) throw badRequest("Pick at least one load.");
+  return prisma.$transaction(async (tx) => {
+    const { count } = await tx.job.updateMany({ where: { id: { in: jobIds }, loadAllocations: { none: {} }, loadClearedAt: null }, data: { loadClearedAt: new Date() } });
+    await audit(tx, { actorId: actor.userId, action: "disposal.loads_cleared", entityType: "Job", entityId: jobIds[0]!, after: { jobIds, count } });
+    return count;
+  });
 }
 
 export async function recordDisposal(actor: Actor, input: z.infer<typeof disposalSchema>, ticket: { bytes: Uint8Array; name: string } | null) {

@@ -6,6 +6,8 @@ import { unreadCount } from "@/server/services/notifications";
 import { ORG_ROLE_LABEL } from "@/lib/status";
 import { EmptyState } from "@/components/ui/misc";
 import { Building2 } from "lucide-react";
+import { integrations } from "@/server/env";
+import { Pumpy } from "@/components/assistant/pumpy";
 
 export default async function CustomerLayout({ children }: { children: React.ReactNode }) {
   const { actor, scope, selectedLocationId } = await customerContext();
@@ -25,6 +27,7 @@ export default async function CustomerLayout({ children }: { children: React.Rea
       ) : (
         children
       )}
+      {integrations.assistant() && <Pumpy audience="customer" />}
     </AppShell>
   );
 }

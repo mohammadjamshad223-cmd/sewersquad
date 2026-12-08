@@ -9,7 +9,7 @@ import * as jobs from "@/server/services/jobs";
 import { approveJob, rejectJob, reviewJobCharge } from "@/server/services/field";
 import * as er from "@/server/services/emergencies";
 import * as fleet from "@/server/services/fleet";
-import { disposalSchema, recordDisposal, facilitySchema, upsertFacility } from "@/server/services/disposal";
+import { clearLoads, disposalSchema, recordDisposal, facilitySchema, upsertFacility } from "@/server/services/disposal";
 import { billSchema, billStatusSchema, createDisposalBill, setDisposalBillStatus } from "@/server/services/disposal-bills";
 import { staffReply, updateTicket } from "@/server/services/support";
 import { readUploadedFile } from "@/server/services/documents";
@@ -168,6 +168,13 @@ const _disposal = formAction(disposalSchema, async (input, fd) => {
   return { ok: true, message: "Disposal event recorded." };
 });
 export async function recordDisposalAdminAction(p: ActionResult, fd: FormData) { return _disposal(p, fd); }
+
+export async function clearLoadsAction(jobIds: string[]) {
+  return runAction(async () => {
+    if (!Array.isArray(jobIds) || jobIds.length > 500 || !jobIds.every(isUuid)) throw badRequest("Invalid selection.");
+    return clearLoads(await assertStaff("disposal.write"), jobIds);
+  });
+}
 
 const _facility = formAction(facilitySchema.and(z.object({ facilityId: id.optional().or(z.literal("").transform(() => undefined)) })), async ({ facilityId, ...i }, fd) => {
   // Per-waste prices come in as "wasteRate:<waste type>" fields.

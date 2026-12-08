@@ -4,6 +4,8 @@ import { logoutAction } from "@/app/(auth)/actions";
 import { unreadCount } from "@/server/services/notifications";
 import { prisma } from "@/server/db";
 import { SYSTEM_ROLES } from "@/server/authz/permissions";
+import { integrations } from "@/server/env";
+import { Pumpy } from "@/components/assistant/pumpy";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const actor = await requireStaffPage();
@@ -26,6 +28,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       logoutAction={logoutAction}
     >
       {children}
+      {integrations.assistant() && <Pumpy audience="staff" />}
     </AppShell>
   );
 }
