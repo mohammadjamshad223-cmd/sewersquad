@@ -157,3 +157,20 @@ const _trackiLink = formAction(z.object({ vehicleId: z.string().uuid(), deviceId
   return { ok: true, message: deviceId ? "Tracker linked to this truck." : "Tracker unlinked." };
 });
 export async function linkTrackiDeviceAction(p: ActionResult, fd: FormData) { return _trackiLink(p, fd); }
+
+const _apiKeyCreate = formAction(z.object({ name: z.string().trim().min(2, "Name the key, e.g. the agent that will use it.").max(80), access: z.enum(["READ", "WRITE"]) }), async ({ name, access }) => {
+  const actor = await assertStaff("settings.write");
+  const { createApiKey } = await import("@/server/api-v1/keys");
+  const { key } = await createApiKey(actor, name, access);
+  return { ok: true, data: { key } };
+});
+export async function createApiKeyAction(p: ActionResult, fd: FormData) { return _apiKeyCreate(p, fd); }
+
+export async function revokeApiKeyAction(id: string) {
+  return runAction(async () => {
+    const actor = await assertStaff("settings.write");
+    const { revokeApiKey } = await import("@/server/api-v1/keys");
+    await revokeApiKey(actor, z.string().uuid().parse(id));
+    return null;
+  });
+}

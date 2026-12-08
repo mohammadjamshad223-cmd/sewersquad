@@ -19,6 +19,7 @@ import { SERVICE_TYPE_LABEL, LINE_ITEM_KIND_LABEL } from "@/lib/status";
 import { titleCase } from "@/lib/utils";
 import { MapsCheck } from "@/components/maps/maps-check";
 import { TrackiCard } from "./tracki-card";
+import { ApiKeysCard } from "./api-keys-card";
 import { InviteStaffDialog, PricingRuleDialog, RolePermissionsForm, SettingsForm, StaffRow, TemplateForm, type SettingField } from "./forms";
 
 export const metadata = { title: "Settings" };
@@ -81,7 +82,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
                 ["Email (Resend)", integrations.email() ? "Configured" : "Not configured — emails are logged as skipped", "RESEND_API_KEY, EMAIL_FROM"],
                 ["Text messages (Quo or Twilio)", integrations.quo() ? `Configured · Quo · ${env().QUO_FROM_NUMBER}` : integrations.twilio() ? `Configured · Twilio${env().TWILIO_MESSAGING_SERVICE_SID ? " · Messaging Service" : " · From number"}` : "Not configured", "QUO_API_KEY, QUO_FROM_NUMBER (or TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_MESSAGING_SERVICE_SID)"],
                 ["Document storage", integrations.s3() ? `S3 bucket ${env().S3_BUCKET}` : `Local disk (${env().NODE_ENV === "production" ? "not allowed in production" : "development only"})`, "STORAGE_DRIVER, S3_BUCKET, S3_REGION, S3_ENDPOINT, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY"],
-                ["Agent API (read-only)", (env().AGENT_API_KEY?.length ?? 0) >= 32 ? `Enabled · ${env().APP_URL.replace(/\/$/, "")}/api/v1` : env().AGENT_API_KEY ? "Key too short (needs 32+ characters) — API refuses all requests" : "Not configured — API refuses all requests", "AGENT_API_KEY (see docs/agent-api.md)"],
+                ["Agent API (env key, read-only)", (env().AGENT_API_KEY?.length ?? 0) >= 32 ? `Enabled · ${env().APP_URL.replace(/\/$/, "")}/api/v1` : env().AGENT_API_KEY ? "Key too short (needs 32+ characters) — this key is refused" : "Optional — use the API keys card below", "AGENT_API_KEY (see docs/agent-api.md)"],
                 ["Leads inbox (email → leads)", integrations.leadsInbound() ? `Connected · ${env().LEAD_INBOXES}` : "Not configured — see the steps below", "RESEND_INBOUND_WEBHOOK_SECRET, LEAD_INBOXES"],
                 ["Truck tracking (Tracki)", integrations.tracki() ? "App configured — connect below" : "Not configured — see the steps below", "TRACKI_CLIENT_ID, TRACKI_CLIENT_SECRET"],
                 ["Maps", integrations.maps() ? "Configured" : "Not configured — schematic views only", "NEXT_PUBLIC_GOOGLE_MAPS_API_KEY"],
@@ -95,6 +96,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         </Card>
       )}
       {tab === "integrations" && <TrackiCard canWrite={canWrite} result={sp.tracki} tz={await companyTimeZone()} />}
+      {tab === "integrations" && <ApiKeysCard canWrite={canWrite} tz={await companyTimeZone()} />}
       {tab === "integrations" && (
         <Card className="mt-6">
           <CardHeader title="Connect the Gmail and sales@ inboxes to Leads" description="Emails are forwarded to a private receiving address; each new sender becomes a lead." />
