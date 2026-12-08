@@ -63,7 +63,7 @@ function DueBadge({ s }: { s: BoardStop }) {
   return <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[12px] font-semibold text-accent-strong">Due today</span>;
 }
 
-export function DispatchToday({ today, todo, upcoming, done, truck, canComplete, canReschedule, mapsConfigured }: { today: string; todo: BoardStop[]; upcoming: BoardStop[]; done: BoardStop[]; truck: { name: string; capacity: number }; canComplete: boolean; canReschedule: boolean; mapsConfigured: boolean }) {
+export function DispatchToday({ today, todo, upcoming, done, truck, canComplete, canReschedule, mapsConfigured, liveTracking = false }: { today: string; todo: BoardStop[]; upcoming: BoardStop[]; done: BoardStop[]; truck: { name: string; capacity: number }; canComplete: boolean; canReschedule: boolean; mapsConfigured: boolean; liveTracking?: boolean }) {
   const [completing, setCompleting] = React.useState<BoardStop | null>(null);
   const load = todo.reduce((s, j) => s + (j.estimatedGallons ?? 0), 0);
   const overdue = todo.filter((s) => s.daysOverdue > 0).length;
@@ -136,7 +136,7 @@ export function DispatchToday({ today, todo, upcoming, done, truck, canComplete,
           {mapsConfigured ? (
             <>
               <AutoGeocode items={missing} />
-              <StopsMap route label="Map of today's stops in order" height={360} points={mapped.map((s) => ({ id: s.id, lat: s.lat!, lng: s.lng!, label: String(todo.indexOf(s) + 1), title: s.location, subtitle: `${s.service} · ${s.daysOverdue ? `${s.daysOverdue}d overdue` : "due today"}`, color: s.emergency || s.daysOverdue >= 14 ? "#c0392b" : s.daysOverdue > 0 ? "#d97706" : "#002957", href: `/admin/jobs/${s.id}` }))} />
+              <StopsMap route label="Map of today's stops in order" height={360} liveUrl={liveTracking ? "/api/tracking/trucks" : undefined} points={mapped.map((s) => ({ id: s.id, lat: s.lat!, lng: s.lng!, label: String(todo.indexOf(s) + 1), title: s.location, subtitle: `${s.service} · ${s.daysOverdue ? `${s.daysOverdue}d overdue` : "due today"}`, color: s.emergency || s.daysOverdue >= 14 ? "#c0392b" : s.daysOverdue > 0 ? "#d97706" : "#002957", href: `/admin/jobs/${s.id}` }))} />
               <ul className="mt-2 flex flex-wrap gap-3 px-1 text-[12px] text-muted-foreground">
                 <li className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#002957]" />Due today</li>
                 <li className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#d97706]" />Overdue</li>

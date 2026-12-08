@@ -15,6 +15,9 @@ import { formatCents, formatGallons } from "@/lib/money";
 import { ASSET_TYPE_LABEL, SERVICE_TYPE_LABEL, customerJobStatus } from "@/lib/status";
 import { companyTimeZone } from "@/server/services/settings";
 import { cn } from "@/lib/utils";
+import { integrations } from "@/server/env";
+import { customerTruckForJob } from "@/server/services/truck-tracking";
+import { StopsMap } from "@/components/maps/stops-map";
 
 export const metadata = { title: "Service details" };
 
@@ -37,6 +40,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ id: 
   const manifestPdf = job.manifest?.documents.find((d) => d.type === "MANIFEST");
   const photos = job.documents.filter((d) => d.type === "SERVICE_PHOTO");
   const otherDocs = job.documents.filter((d) => d.type === "OTHER");
+  const tracking = integrations.maps() ? await customerTruckForJob(locationIds, job.id) : { active: false as const };
 
   return (
     <div className="space-y-6">
@@ -55,6 +59,15 @@ export default async function ServiceDetail({ params }: { params: Promise<{ id: 
           </>
         }
       />
+
+      {tracking.active && (
+        <Card>
+          <CardHeader title="Your truck today" description={tracking.truck ? "Live location of our truck. It may make other stops before yours. Updates every 30 seconds." : "The truck's live location will show here once it reports in."} />
+          <CardBody className="pt-0">
+            <StopsMap label="Live location of the service truck" height={320} liveUrl={`/api/tracking/job/${job.id}`} points={tracking.site ? [{ id: "site", lat: tracking.site.lat, lng: tracking.site.lng, title: tracking.site.name, color: "#002957" }] : []} />
+          </CardBody>
+        </Card>
+      )}
 
       {job.status !== "CANCELLED" && stepIdx >= 0 && (
         <Card>

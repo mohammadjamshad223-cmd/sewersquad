@@ -1,0 +1,124 @@
+import "server-only";
+import { prisma } from "../db";
+import { env, integrations } from "../env";
+import { decryptString, encryptString } from "../crypto";
+import { logger } from "../logger";
+
+/**
+ * Tracki (Trackimo) GPS tracker in the service truck. The owner connects their Tracki account once
+ * (OAuth); the portal then reads the trackers' latest positions, at most every POLL_MS, and keeps
+ * them on the matching Vehicle. API reference: https://app.trackimo.com/api/v3/api-docs
+ */
+const BASE = "https://app.trackimo.com";
+const SCOPE = "locations,devices,accounts";
+const KEY = "integration.tracki";
+export const POLL_MS = 30_000;
+
+type Stored = { access: string; refresh: string | null; expiresAt: number; accountId: string; connectedAt: string; polledAt?: number; error?: string | null };
+
+export const trackiRedirectUri = () => `${env().APP_URL.replace(/\/$/, "")}/api/tracki/callback`;
+
+export function trackiAuthorizeUrl(state: string) {
+  const q = new URLSearchParams({ client_id: env().TRACKI_CLIENT_ID!, redirect_uri: trackiRedirectUri(), scope: SCOPE, response_type: "code", state });
+  return `${BASE}/oauth2/auth?${q}`;
+}
+
+async function load(): Promise<Stored | null> {
+  const row = await prisma.companySetting.findUnique({ where: { key: KEY } });
+  return (row?.value as Stored | undefined) ?? null;
+}
+async function save(v: Stored, updatedById?: string) {
+  await prisma.companySetting.upsert({ where: { key: KEY }, create: { key: KEY, value: v, updatedById }, update: { value: v, ...(updatedById ? { updatedById } : {}) } });
+}
+
+type TokenResponse = { access_token?: string; refresh_token?: string; expires_in?: string | number };
+
+async function tokenRequest(path: string, body: Record<string, string>): Promise<TokenResponse> {
+  const res = await fetch(`${BASE}${path}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(15_000) });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`Tracki ${res.status}: ${text.slice(0, 200)}`);
+  return JSON.parse(text) as TokenResponse;
+}
+
+const expiry = (t: TokenResponse) => Date.now() + Math.max(60, Number(t.expires_in) || 3600) * 1000;
+
+/** OAuth callback: swap the code for tokens and remember which Tracki account they belong to. */
+export async function connectTracki(code: string, actorId: string) {
+  const e = env();
+  const t = await tokenRequest("/api/v3/oauth2/token", { client_id: e.TRACKI_CLIENT_ID!, client_secret: e.TRACKI_CLIENT_SECRET!, code, redirect_uri: trackiRedirectUri(), grant_type: "authorization_code" });
+  if (!t.access_token) throw new Error("Tracki didn't return an access token.");
+  const user = await api<{ account_id?: number }>(t.access_token, "/api/v3/user");
+  if (!user.account_id) throw new Error("Tracki didn't say which account this is.");
+  await save({ access: encryptString(t.access_token), refresh: t.refresh_token ? encryptString(t.refresh_token) : null, expiresAt: expiry(t), accountId: String(user.account_id), connectedAt: new Date().toISOString(), error: null }, actorId);
+  await pollTracki(true);
+}
+
+export async function disconnectTracki() {
+  await prisma.companySetting.deleteMany({ where: { key: KEY } });
+}
+
+async function api<T>(token: string, path: string): Promise<T> {
+  const res = await fetch(`${BASE}${path}`, { headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }, signal: AbortSignal.timeout(15_000) });
+  const text = await res.text();
+  if (!res.ok) throw Object.assign(new Error(`Tracki ${res.status}: ${text.slice(0, 200)}`), { status: res.status });
+  return JSON.parse(text) as T;
+}
+
+async function accessToken(s: Stored): Promise<string> {
+  if (s.expiresAt > Date.now() + 60_000 || !s.refresh) return decryptString(s.access);
+  const e = env();
+  const t = await tokenRequest("/api/v3/oauth2/token/refresh", { client_id: e.TRACKI_CLIENT_ID!, client_secret: e.TRACKI_CLIENT_SECRET!, refresh_token: decryptString(s.refresh), grant_type: "refresh_token" });
+  if (!t.access_token) throw new Error("Tracki didn't renew the access token.");
+  Object.assign(s, { access: encryptString(t.access_token), refresh: t.refresh_token ? encryptString(t.refresh_token) : s.refresh, expiresAt: expiry(t) });
+  await save(s);
+  return t.access_token;
+}
+
+type TrackiLocation = { device_id: number; lat: number; lng: number; time: number; speed?: number; speed_unit?: string; battery?: number };
+
+const toDate = (t: number) => new Date(t > 1e12 ? t : t * 1000);
+const toMph = (speed?: number, unit?: string) => (speed == null ? null : Math.round(/km/i.test(unit ?? "") ? speed * 0.621371 : speed));
+
+/**
+ * Refresh truck positions from Tracki unless they were fetched in the last POLL_MS. Safe to call
+ * from every page view: a failure is recorded for Settings and never thrown at the caller.
+ */
+export async function pollTracki(force = false) {
+  if (!integrations.tracki()) return;
+  const s = await load();
+  if (!s || (!force && s.polledAt && Date.now() - s.polledAt < POLL_MS)) return;
+  s.polledAt = Date.now();
+  await save(s);
+  try {
+    const token = await accessToken(s);
+    const fixes = await api<TrackiLocation[]>(token, `/api/v4/accounts/${s.accountId}/locations?limit=50`);
+    const vehicles = await prisma.vehicle.findMany({ where: { status: { not: "OUT_OF_SERVICE" } }, select: { id: true, trackiDeviceId: true } });
+    // One tracker and one truck: link them without asking.
+    if (fixes.length === 1 && vehicles.length === 1 && !vehicles[0]!.trackiDeviceId) {
+      await prisma.vehicle.update({ where: { id: vehicles[0]!.id }, data: { trackiDeviceId: String(fixes[0]!.device_id) } });
+    }
+    for (const f of fixes) {
+      if (typeof f.lat !== "number" || typeof f.lng !== "number" || (f.lat === 0 && f.lng === 0)) continue;
+      await prisma.vehicle.updateMany({ where: { trackiDeviceId: String(f.device_id) }, data: { lastLat: f.lat, lastLng: f.lng, lastFixAt: toDate(f.time), lastSpeedMph: toMph(f.speed, f.speed_unit), lastBattery: f.battery ?? null } });
+    }
+    if (s.error) await save({ ...s, error: null });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    logger.warn("tracki.poll_failed", { error: message });
+    await save({ ...s, error: (err as { status?: number }).status === 401 ? "Tracki signed the portal out. Reconnect Tracki in Settings → Integrations." : message });
+  }
+}
+
+export async function trackiStatus() {
+  const s = await load();
+  return s ? { connected: true, connectedAt: s.connectedAt, error: s.error ?? null, polledAt: s.polledAt ?? null } : { connected: false as const };
+}
+
+export type TruckPosition = { id: string; name: string; lat: number; lng: number; fixAt: string; speedMph: number | null };
+
+/** Latest known position of each tracked truck (optionally just one). */
+export async function truckPositions(vehicleId?: string | null): Promise<TruckPosition[]> {
+  await pollTracki();
+  const rows = await prisma.vehicle.findMany({ where: { trackiDeviceId: { not: null }, lastLat: { not: null }, ...(vehicleId ? { id: vehicleId } : {}) }, select: { id: true, unitNumber: true, lastLat: true, lastLng: true, lastFixAt: true, lastSpeedMph: true } });
+  return rows.map((v) => ({ id: v.id, name: v.unitNumber, lat: v.lastLat!, lng: v.lastLng!, fixAt: v.lastFixAt!.toISOString(), speedMph: v.lastSpeedMph }));
+}

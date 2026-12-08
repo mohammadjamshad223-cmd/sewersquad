@@ -12,8 +12,11 @@ function escapeHtml(s: string) {
 
 /** Google map with one colored dot per point; click a dot for its name and a link. */
 /** `route` joins the points in order with a line (the day's stop order). */
-export function StopsMap({ points, height = 420, label, route = false }: { points: MapPoint[]; height?: number; label: string; route?: boolean }) {
+/** `liveUrl` returns `{ trucks: TruckFix[] }`; the trucks are drawn and refreshed every 30 seconds. */
+export function StopsMap({ points, height = 420, label, route = false, liveUrl }: { points: MapPoint[]; height?: number; label: string; route?: boolean; liveUrl?: string }) {
   const ref = React.useRef<HTMLDivElement>(null);
+  const mapRef = React.useRef<{ map: GMap; g: Awaited<ReturnType<typeof loadGoogleMaps>> } | null>(null);
+  const trucks = useLiveTrucks(liveUrl);
   const [state, setState] = React.useState<"loading" | "ready" | "error">("loading");
   const [error, setError] = React.useState("");
   const key = `${route}|` + points.map((p) => `${p.id}:${p.lat},${p.lng}:${p.color}:${p.label ?? ""}`).join("|");
@@ -47,6 +50,7 @@ export function StopsMap({ points, height = 420, label, route = false }: { point
           line = new g.Polyline({ map, path: points.map((p) => ({ lat: p.lat, lng: p.lng })), strokeColor: "#002957", strokeOpacity: 0.55, strokeWeight: 3, geodesic: true });
         }
         const info = new g.InfoWindow();
+        mapRef.current = { map, g };
         const bounds = new g.LatLngBounds();
         for (const p of points) {
           const m = new g.Marker({
@@ -85,15 +89,52 @@ export function StopsMap({ points, height = 420, label, route = false }: { point
       });
     return () => {
       cancelled = true;
+      mapRef.current = null;
       markers.forEach((m) => m.setMap(null));
       line?.setMap(null);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
+  // Trucks move on the map without redrawing it, so zoom and pan stay where the viewer left them.
+  const truckMarkers = React.useRef(new Map<string, { setPosition(p: { lat: number; lng: number }): void; setTitle(t: string): void; setMap(m: GMap | null): void }>());
+  const fitted = React.useRef(false);
+  React.useEffect(() => {
+    const ctx = mapRef.current;
+    if (!ctx || state !== "ready" || !trucks) return;
+    const { map, g } = ctx;
+    const seen = new Set<string>();
+    for (const t of trucks) {
+      seen.add(t.id);
+      const title = `${t.name} · ${ago(t.fixAt)}${t.speedMph ? ` · ${t.speedMph} mph` : ""}`;
+      const existing = truckMarkers.current.get(t.id);
+      if (existing) {
+        existing.setPosition({ lat: t.lat, lng: t.lng });
+        existing.setTitle(title);
+      } else {
+        truckMarkers.current.set(t.id, new g.Marker({ map, position: { lat: t.lat, lng: t.lng }, title, zIndex: 1000, icon: { path: g.SymbolPath.CIRCLE, scale: 14, fillColor: "#ea580c", fillOpacity: 1, strokeColor: "#ffffff", strokeWeight: 3 }, label: { text: "🚚", fontSize: "14px" } }));
+      }
+    }
+    for (const [id, m] of truckMarkers.current) if (!seen.has(id)) { m.setMap(null); truckMarkers.current.delete(id); }
+    if (!fitted.current && trucks.length) {
+      fitted.current = true;
+      const b = new g.LatLngBounds();
+      for (const p of points) b.extend({ lat: p.lat, lng: p.lng });
+      for (const t of trucks) b.extend({ lat: t.lat, lng: t.lng });
+      if (points.length + trucks.length > 1) map.fitBounds(b, 48);
+      else { map.setCenter({ lat: trucks[0]!.lat, lng: trucks[0]!.lng }); map.setZoom(13); }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [trucks, state]);
+
   return (
     <div className="relative overflow-hidden rounded-md border bg-subtle" style={{ height }}>
       <div ref={ref} className="h-full w-full" role="region" aria-label={label} />
+      {state === "ready" && trucks && trucks.length > 0 && (
+        <div className="absolute left-2 top-2 rounded-md bg-surface/95 px-2.5 py-1.5 text-[12px] shadow-card">
+          {trucks.map((t) => <p key={t.id}><span className="font-medium">🚚 {t.name}</span> · updated {ago(t.fixAt)}{t.speedMph ? ` · ${t.speedMph} mph` : ""}</p>)}
+        </div>
+      )}
       {state !== "ready" && (
         <div className="absolute inset-0 flex items-center justify-center bg-subtle p-6 text-center text-[13px] text-muted-foreground">
           {state === "loading" ? (
@@ -105,4 +146,39 @@ export function StopsMap({ points, height = 420, label, route = false }: { point
       )}
     </div>
   );
+}
+
+export type TruckFix = { id: string; name: string; lat: number; lng: number; fixAt: string; speedMph: number | null };
+
+function ago(iso: string) {
+  const min = Math.round((Date.now() - new Date(iso).getTime()) / 60_000);
+  if (min < 1) return "just now";
+  if (min < 60) return `${min} min ago`;
+  const h = Math.floor(min / 60);
+  return h < 24 ? `${h} hr ago` : new Date(iso).toLocaleDateString();
+}
+
+/** Poll a truck-position URL every 30 seconds while the page is visible. */
+function useLiveTrucks(url?: string) {
+  const [trucks, setTrucks] = React.useState<TruckFix[] | null>(null);
+  React.useEffect(() => {
+    if (!url) return;
+    let stop = false;
+    const tick = async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) return;
+        const d = (await res.json()) as { trucks?: TruckFix[] };
+        if (!stop) setTrucks(d.trucks ?? []);
+      } catch {
+        /* keep the last position */
+      }
+    };
+    void tick();
+    const id = setInterval(tick, 30_000);
+    document.addEventListener("visibilitychange", tick);
+    return () => { stop = true; clearInterval(id); document.removeEventListener("visibilitychange", tick); };
+  }, [url]);
+  return trucks;
 }

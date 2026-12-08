@@ -101,3 +101,15 @@ The platform deliberately leaves these blank rather than inventing them:
   default template is a starting point only. Confirm it with the local authority.
 - Sales-tax treatment of services (default 0%). Confirm it with your tax advisor.
 - Pricing: no prices are hard-coded. Configure them in **Settings → Pricing rules** and per service plan.
+
+## Live truck tracking (Tracki)
+
+1. Sign in at plus.trackimo.com with the Tracki account that owns the tracker, open
+   plus.trackimo.com/developer and create an App with Redirect URL `<APP_URL>/api/tracki/callback`.
+2. Set `TRACKI_CLIENT_ID` and `TRACKI_CLIENT_SECRET` from that app and redeploy.
+3. Settings → Integrations → **Connect Tracki** and allow access. Tokens are stored encrypted.
+
+With one tracker and one truck they link automatically; otherwise enter the tracker's device ID per
+truck on the same card. Positions come from `GET /api/v4/accounts/{account_id}/locations`, fetched
+at most every 30 seconds and only while someone views a map. Staff see trucks on the Dispatch Board
+map; customers see the truck on a visit's page on the service day until it's completed.

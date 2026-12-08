@@ -123,3 +123,24 @@ const _testText = formAction(z.object({ to: z.string().trim().min(7, "Enter a mo
   return { ok: true, data: { steps } };
 });
 export async function sendTestTextAction(p: ActionResult, fd: FormData) { return _testText(p, fd); }
+
+const _trackiDisconnect = formAction(z.object({}), async () => {
+  const actor = await assertStaff("settings.write");
+  const { disconnectTracki } = await import("@/server/integrations/tracki");
+  await disconnectTracki();
+  await audit(prisma, { actorId: actor.userId, action: "integration.tracki_disconnected", entityType: "Integration", entityId: "tracki" });
+  return { ok: true, message: "Tracki disconnected. The truck no longer shows on maps." };
+});
+export async function disconnectTrackiAction(p: ActionResult, fd: FormData) { return _trackiDisconnect(p, fd); }
+
+const _trackiLink = formAction(z.object({ vehicleId: z.string().uuid(), deviceId: z.string().trim().max(40) }), async ({ vehicleId, deviceId }) => {
+  const actor = await assertStaff("settings.write");
+  if (deviceId && !/^\d+$/.test(deviceId)) throw badRequest("The Tracki device ID is the number shown for the tracker in the Tracki app.");
+  await prisma.$transaction(async (tx) => {
+    if (deviceId) await tx.vehicle.updateMany({ where: { trackiDeviceId: deviceId, id: { not: vehicleId } }, data: { trackiDeviceId: null } });
+    await tx.vehicle.update({ where: { id: vehicleId }, data: { trackiDeviceId: deviceId || null, ...(deviceId ? {} : { lastLat: null, lastLng: null, lastFixAt: null }) } });
+    await audit(tx, { actorId: actor.userId, action: "vehicle.tracki_linked", entityType: "Vehicle", entityId: vehicleId, after: { deviceId: deviceId || null } });
+  });
+  return { ok: true, message: deviceId ? "Tracker linked to this truck." : "Tracker unlinked." };
+});
+export async function linkTrackiDeviceAction(p: ActionResult, fd: FormData) { return _trackiLink(p, fd); }
