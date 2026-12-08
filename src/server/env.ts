@@ -57,6 +57,8 @@ const schema = z.object({
    * failing the whole app.
    */
   AGENT_API_KEY: z.string().optional(),
+  /** Anthropic API key for Pumpy, the in-portal assistant. Pumpy stays hidden until it is set. */
+  ANTHROPIC_API_KEY: z.string().optional(),
   /** Signing secret (whsec_…) of the Resend "email.received" webhook that turns forwarded emails into leads. */
   RESEND_INBOUND_WEBHOOK_SECRET: z.string().optional(),
   /** Our own mailboxes, comma separated. Mail they send is matched to leads as "contacted". */
@@ -116,4 +118,5 @@ export const integrations = {
   s3: () => env().STORAGE_DRIVER === "s3" && Boolean(env().S3_BUCKET),
   maps: () => Boolean(env().NEXT_PUBLIC_GOOGLE_MAPS_API_KEY),
   tracki: () => Boolean(env().TRACKI_CLIENT_ID && env().TRACKI_CLIENT_SECRET),
+  assistant: () => Boolean(env().ANTHROPIC_API_KEY),
 };

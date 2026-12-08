@@ -745,6 +745,8 @@ model Job {
   quotedPriceCents   Int?
   cancellationReason String?
   completedAt        DateTime?
+  /// Set when the office marks this load as already dumped outside the portal (hides it from the dump form).
+  loadClearedAt      DateTime?
   approvedAt         DateTime?
   approvedById       String?         @db.Uuid
   idempotencyKey     String?         @unique
