@@ -58,6 +58,8 @@ export const settingsSchemas = {
     /** Next service date printed on invoices when no recurring plan sets one. 0 = don't print. */
     nextServiceDays: z.number().int().min(0).max(730).default(90),
     reminderOffsetsDays: z.array(z.number().int()).default([-3, 0, 7, 14, 30]),
+    /** Monthly revenue goal in whole dollars, shown on the dashboard. 0 = no goal set. */
+    monthlyRevenueGoal: z.number().int().min(0).max(100_000_000).default(0),
   }),
   scheduling: z.object({
     horizonDays: z.number().int().min(7).max(365).default(60),

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { AlertTriangle, CircleDollarSign, Droplets, Plus, Receipt, TrendingUp, Wallet } from "lucide-react";
 import { requireStaffPage, hasPermission } from "@/server/authz/guards";
-import { adminKpis, attentionItems, grossProfitByMonth, KPI_PERIODS, type KpiPeriod } from "@/server/services/analytics";
+import { adminKpis, attentionItems, grossProfitByMonth, KPI_PERIODS, monthlyRevenueGoal, type KpiPeriod } from "@/server/services/analytics";
 import { companyTimeZone } from "@/server/services/settings";
 import { Button } from "@/components/ui/button";
 import { PeriodPicker } from "./period-picker";
+import { GoalCard } from "./goal-card";
 import { greeting } from "@/lib/greeting";
 import { prisma } from "@/server/db";
 import { integrations } from "@/server/env";
@@ -30,7 +31,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
   const fin = hasPermission(actor, "reports.financial");
   const sp = await searchParams;
   const period: KpiPeriod = sp.period && sp.period in KPI_PERIODS ? (sp.period as KpiPeriod) : "month";
-  const [k, attention, profit, tz] = await Promise.all([adminKpis(period), attentionItems(), fin ? grossProfitByMonth(12) : Promise.resolve(null), companyTimeZone()]);
+  const [k, attention, profit, tz, goal] = await Promise.all([adminKpis(period), attentionItems(), fin ? grossProfitByMonth(12) : Promise.resolve(null), companyTimeZone(), fin ? monthlyRevenueGoal() : Promise.resolve(null)]);
   const upcoming = await prisma.job.findMany({
     where: { scheduledDate: { gte: dateFromKey(k.today), lte: dateFromKey(addDays(k.today, 7)) }, status: { in: ["SCHEDULED", "ASSIGNED", "ACCEPTED", "EN_ROUTE", "ARRIVED", "IN_PROGRESS"] } },
     include: { location: { select: { name: true, city: true } } },
@@ -49,12 +50,12 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
   return (
     <div className="space-y-6">
       <header className="space-y-5">
-        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+        <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <h1 className="text-[26px] font-semibold leading-tight tracking-tight sm:text-[32px]">{greeting(tz)}{firstName ? `, ${firstName}` : ""}.</h1>
             <p className="mt-1.5 text-[15px] text-muted-foreground">{longDate}</p>
           </div>
-          <Suspense fallback={null}><WeatherBadge /></Suspense>
+          <Suspense fallback={null}><WeatherBadge className="shrink-0" /></Suspense>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3">
           {fin ? <PeriodPicker value={period} options={KPI_PERIODS} /> : <span />}
@@ -70,6 +71,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
           <Stat size="lg" label="Cash collected" value={formatCents(k.collectedMonth.value)} hint={<>{k.periodLabel} · <Delta value={k.collectedMonth.value} previous={k.collectedMonth.previous} label={`vs ${k.compareLabel}`} /></>} icon={Wallet} tone="success" href="/admin/payments" />
           <Stat size="lg" label="Outstanding" value={formatCents(k.outstanding.value)} hint={k.outstanding.count ? `${k.outstanding.count} open invoice${k.outstanding.count > 1 ? "s" : ""}${k.overdue.count ? ` · ${k.overdue.count} past due` : ""}` : "All paid up"} icon={Receipt} tone={k.overdue.value ? "warning" : "success"} href="/admin/invoices?status=OPEN" />
           <Stat size="lg" label="Operating profit" value={periodProfit ? formatCents(periodProfit.profitCents) : "—"} hint={periodProfit ? `${k.periodLabel} · ${pct(margin)} margin after disposal & other costs` : k.periodLabel} icon={TrendingUp} tone="success" href="/admin/profit" />
+          {goal && <GoalCard goal={goal} canEditGoal={hasPermission(actor, "settings.write")} />}
         </div>
       )}
 

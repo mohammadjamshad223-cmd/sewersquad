@@ -4,7 +4,7 @@ import { prisma } from "../db";
 import { addDays, addMonths, compareKeys, dateFromKey, startOfMonthKey, todayKey, type DateKey } from "@/lib/dates";
 import { agingBucket } from "@/domain/invoice-math";
 import { SERVICE_TYPE_LABEL } from "@/lib/status";
-import { companyTimeZone } from "./settings";
+import { companyTimeZone, getSetting } from "./settings";
 
 const OPEN_INVOICE = ["SENT", "VIEWED", "PARTIALLY_PAID", "OVERDUE"] as const;
 const REVENUE_INVOICE = ["SENT", "VIEWED", "PARTIALLY_PAID", "PAID", "OVERDUE"] as const;
@@ -417,5 +417,42 @@ export async function monthProfitDetail(monthKey: string) {
     otherCostsCents,
     profitCents: revenueCents - disposalCents - otherCostsCents,
     usingAverage: jobs.filter((j) => j.source === "average").length,
+  };
+}
+
+/**
+ * This calendar month's revenue against the monthly goal, with a running total per day
+ * (for the dashboard sparkline) and a straight-line projection to month end.
+ */
+export async function monthlyRevenueGoal() {
+  const tz = await companyTimeZone();
+  const today = todayKey(tz);
+  const mStart = startOfMonthKey(today);
+  const tomorrow = addDays(today, 1);
+  const daysSoFar = Number(today.slice(8, 10));
+  const daysInMonth = Number(addDays(addMonths(mStart, 1), -1).slice(8, 10));
+  const [billing, rows] = await Promise.all([
+    getSetting("billing"),
+    prisma.invoice.groupBy({
+      by: ["issueDate"],
+      where: { status: { in: [...REVENUE_INVOICE] }, issueDate: { gte: dateFromKey(mStart), lt: dateFromKey(tomorrow) } },
+      _sum: { subtotalCents: true, discountCents: true },
+    }),
+  ]);
+  const byDay = new Map(rows.map((r) => [r.issueDate.toISOString().slice(0, 10), (r._sum.subtotalCents ?? 0) - (r._sum.discountCents ?? 0)]));
+  let running = 0;
+  const daily: { day: DateKey; totalCents: number }[] = [];
+  for (let i = 0; i < daysSoFar; i++) {
+    const day = addDays(mStart, i);
+    running += byDay.get(day) ?? 0;
+    daily.push({ day, totalCents: running });
+  }
+  return {
+    monthLabel: new Date(`${mStart}T12:00:00Z`).toLocaleString("en-US", { month: "long", timeZone: "UTC" }),
+    goalCents: billing.monthlyRevenueGoal * 100,
+    revenueCents: running,
+    projectedCents: Math.round((running / daysSoFar) * daysInMonth),
+    daysLeft: daysInMonth - daysSoFar,
+    daily,
   };
 }
