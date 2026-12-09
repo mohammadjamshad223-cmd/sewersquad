@@ -11,12 +11,13 @@ import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { Tabs } from "@/components/ui/tabs";
 import { ActionButton } from "@/components/ui/form";
 import { BillingDialog, ContactDialog, InviteUserDialog, LocationDialog, OrgDialog, PortalAccessDialog, ReasonDialog } from "@/components/admin/dialogs";
-import { copyAccessLinkAction, deleteContactAction, removeMembershipAction, sendAccessLinkAction, setOrganizationStatusAction, setUserActiveAction } from "@/app/admin/_actions/customers";
+import { copyAccessLinkAction, deleteContactAction, deleteOrganizationAction, removeMembershipAction, sendAccessLinkAction, setOrganizationStatusAction, setUserActiveAction } from "@/app/admin/_actions/customers";
 import { formatDateKey, formatInstant } from "@/lib/dates";
 import { formatCents } from "@/lib/money";
 import { ORG_ROLE_LABEL } from "@/lib/status";
 import { formatAddress, titleCase } from "@/lib/utils";
 import { companyTimeZone } from "@/server/services/settings";
+import { customerRemovalPreview } from "@/server/services/customer-delete";
 import { withLocationLabels } from "@/lib/location-label";
 import { AuditTrail } from "@/components/admin/audit-trail";
 
@@ -45,6 +46,9 @@ export default async function CustomerDetail({ params, searchParams }: { params:
     tab === "history" || tab === "overview" ? prisma.job.findMany({ where: { organizationId: id }, orderBy: { scheduledDate: "desc" }, take: tab === "overview" ? 6 : 100, include: { location: { select: { name: true } } } }) : Promise.resolve([]),
     tab === "invoices" ? prisma.invoice.findMany({ where: { organizationId: id }, orderBy: { issueDate: "desc" }, take: 100, include: { serviceLocation: { select: { name: true } } } }) : Promise.resolve([]),
   ]);
+  const canDelete = hasPermission(actor, "customers.deactivate") && hasPermission(actor, "settings.write");
+  const del = canDelete ? await customerRemovalPreview(org.id) : null;
+  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
   const locOptions = withLocationLabels(org.locations).map((l) => ({ id: l.id, name: l.label }));
   return (
     <div>
@@ -67,6 +71,27 @@ export default async function CustomerDetail({ params, searchParams }: { params:
                 submitLabel={org.status === "ACTIVE" ? "Deactivate" : "Reactivate"}
                 submitVariant={org.status === "ACTIVE" ? "danger" : "primary"}
               />
+            )}
+            {del && (
+              <ReasonDialog
+                trigger={{ label: "Delete", variant: "danger-outline" }}
+                title="Delete duplicate customer"
+                description="For a customer entered by mistake, like a duplicate. It disappears from customers, search and your reports."
+                action={deleteOrganizationAction}
+                hidden={{ id: org.id }}
+                reasonName="confirmName"
+                reasonLabel={`Type "${org.name}" to confirm`}
+                submitLabel="Delete customer"
+                submitVariant="danger"
+              >
+                {del.paymentsReceived > 0 ? (
+                  <Alert tone="danger" title="Can't delete this customer">It has {plural(del.paymentsReceived, "payment")} recorded. Refund or move them first, or deactivate the customer instead.</Alert>
+                ) : (
+                  <Alert tone="warning" title="What happens">
+                    {plural(del.locations, "location")} removed · {plural(del.jobs, "job")} cancelled · {plural(del.invoices, "invoice")} voided · {plural(del.manifests, "manifest")} voided (manifests are kept on file, marked void). Portal access is removed and recurring service stops.
+                  </Alert>
+                )}
+              </ReasonDialog>
             )}
           </>
         }

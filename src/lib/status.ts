@@ -55,6 +55,7 @@ export const MANIFEST_STATUS: Record<string, Meta> = {
   APPROVED: { label: "Approved", tone: "brand" },
   REJECTED: { label: "Needs Correction", tone: "danger" },
   FINALIZED: { label: "Finalized", tone: "success" },
+  VOIDED: { label: "Voided", tone: "neutral" },
 };
 
 export const INVOICE_STATUS: Record<string, Meta> = {

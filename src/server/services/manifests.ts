@@ -196,6 +196,7 @@ export async function rejectManifest(db: Db, actor: Actor, manifestId: string, r
   const m = await db.manifest.findUnique({ where: { id: manifestId } });
   if (!m) throw notFound();
   if (m.status === "FINALIZED") throw badRequest("Finalized manifests are corrected through a revision, not rejected.");
+  if (m.status === "VOIDED") throw badRequest("This manifest was voided.");
   await db.manifest.update({ where: { id: manifestId }, data: { status: "REJECTED", rejectionReason: reason } });
   await audit(db, { actorId: actor.userId, action: "manifest.reject", entityType: "Manifest", entityId: manifestId, organizationId: m.organizationId, reason });
 }
@@ -211,6 +212,7 @@ export async function correctManifest(actor: Actor, manifestId: string, input: {
   return prisma.$transaction(async (tx) => {
     const m = await tx.manifest.findUnique({ where: { id: manifestId } });
     if (!m) throw notFound();
+    if (m.status === "VOIDED") throw badRequest("This manifest was voided.");
     const previous = m.currentVersion ? await tx.manifestVersion.findUnique({ where: { manifestId_version: { manifestId, version: m.currentVersion } } }) : null;
     const data = await buildManifestData(tx, m.jobId, { extra: input.extra, verification: { verifiedBy: null, verifiedAt: null } });
     const v = await writeVersion(tx, manifestId, data, { actorId: actor.userId, reason: `Correction: ${input.reason}`, isFinal: false });

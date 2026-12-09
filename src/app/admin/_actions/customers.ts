@@ -170,3 +170,11 @@ export async function removeMembershipAction(organizationId: string, userId: str
     });
   });
 }
+
+const _deleteOrg = formAction(z.object({ id, confirmName: z.string().trim().min(1, "Type the customer name to confirm.") }), async (i) => {
+  const actor = await assertStaff("customers.deactivate");
+  const { removeDuplicateCustomer } = await import("@/server/services/customer-delete");
+  const { name } = await removeDuplicateCustomer(actor, i.id, i.confirmName);
+  redirect(`/admin/customers?deleted=${encodeURIComponent(name)}`);
+});
+export async function deleteOrganizationAction(p: ActionResult, fd: FormData) { return _deleteOrg(p, fd); }
