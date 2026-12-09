@@ -4,7 +4,7 @@ import { noHorizontalScroll, signIn } from "./helpers";
 // Workflow A field portion on a phone viewport; the admin + customer half runs in workflow-review.spec.ts.
 test("Workflow A (driver, mobile): complete today's first stop with photos, gallons and signatures", async ({ page }) => {
   await signIn(page, "driver.luis@demo.sewersquad.test");
-  await expect(page.getByRole("heading", { name: /Hi, Luis/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Good (morning|afternoon|evening), Luis/ })).toBeVisible();
   await noHorizontalScroll(page);
   await page.getByRole("button", { name: /Start — en route/ }).click();
   await page.getByRole("button", { name: /I've arrived/ }).click();

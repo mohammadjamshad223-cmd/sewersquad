@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import { WeatherCard } from "@/components/portal/weather-card";
+import { greeting } from "@/lib/greeting";
+import { companyTimeZone } from "@/server/services/settings";
 import Link from "next/link";
 import { AlertTriangle, ClipboardCheck, Droplets, Recycle, Route } from "lucide-react";
 import { requireDriverPage } from "@/server/authz/guards";
@@ -9,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/misc";
 import { StopCard } from "@/components/driver/stop-card";
 import { JobActions } from "@/components/driver/job-actions";
-import { formatDateKey, dateFromKey } from "@/lib/dates";
+import { dateFromKey } from "@/lib/dates";
 import { formatAddress } from "@/lib/utils";
 
 export const metadata = { title: "Today" };
@@ -23,8 +25,8 @@ export default async function DriverDashboard() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-[14px] text-muted-foreground">{formatDateKey(d.day, "long")}</p>
-        <h1 className="text-2xl font-semibold">Hi, {actor.name.split(" ")[0]}</h1>
+        <h1 className="text-2xl font-semibold">{greeting(await companyTimeZone())}, {actor.name.trim().split(" ")[0]}.</h1>
+        <p className="text-[14px] text-muted-foreground">{new Date(`${d.day}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" })}</p>
       </div>
       <Suspense fallback={null}><WeatherCard /></Suspense>
       <Button asChild size="xl" className="w-full text-[17px] font-bold tracking-wide"><Link href="/driver/disposal"><Recycle /> DUMP</Link></Button>
