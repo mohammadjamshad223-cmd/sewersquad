@@ -5,6 +5,8 @@ import { adminKpis, attentionItems, grossProfitByMonth } from "@/server/services
 import { prisma } from "@/server/db";
 import { integrations } from "@/server/env";
 import { StopsMap } from "@/components/maps/stops-map";
+import { Suspense } from "react";
+import { WeatherCard } from "@/components/portal/weather-card";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader, Stat } from "@/components/ui/misc";
@@ -35,7 +37,7 @@ export default async function AdminDashboard() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Dashboard" description={formatDateKey(k.today, "long")} />
+      <PageHeader title="Dashboard" description={formatDateKey(k.today, "long")} actions={<Suspense fallback={null}><WeatherCard className="w-full sm:w-[440px]" /></Suspense>} />
 
       {fin && (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
