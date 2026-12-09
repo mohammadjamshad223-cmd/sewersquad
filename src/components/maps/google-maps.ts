@@ -124,6 +124,67 @@ export function loadGoogleMaps(): Promise<GoogleMaps> {
   return loading;
 }
 
+/**
+ * Driving path along the roads from the first point through the rest, in order (up to 25 stops).
+ * Uses Google's Routes API (Maps JavaScript "Route" class) and falls back to the older Directions
+ * service. Throws RouteUnavailableError with a plain fix when Google refuses both.
+ */
+export class RouteUnavailableError extends Error {}
+const routeCache = new Map<string, LatLng[]>();
+
+export async function drivingPath(stops: LatLng[]): Promise<LatLng[]> {
+  if (stops.length < 2) return stops;
+  const pts = stops.slice(0, 26);
+  const cacheKey = pts.map((p) => `${p.lat.toFixed(4)},${p.lng.toFixed(4)}`).join(";");
+  const hit = routeCache.get(cacheKey);
+  if (hit) return hit;
+  await loadGoogleMaps();
+  const lib = (await window.google!.maps.importLibrary("routes")) as Record<string, unknown>;
+  const origin = pts[0]!;
+  const destination = pts.at(-1)!;
+  const middle = pts.slice(1, -1);
+  const num = (v: unknown) => (typeof v === "function" ? (v as () => number)() : (v as number));
+  const toLatLng = (p: { lat: unknown; lng: unknown }) => ({ lat: num(p.lat), lng: num(p.lng) });
+  let reason = "";
+
+  // Newer Routes API.
+  const Route = lib.Route as { computeRoutes?: (req: Record<string, unknown>) => Promise<{ routes?: { path?: { lat: unknown; lng: unknown }[] }[] }> } | undefined;
+  if (Route?.computeRoutes) {
+    try {
+      const Waypoint = lib.Waypoint as (new (o: { location: LatLng }) => unknown) | undefined;
+      const intermediates = middle.map((location) => (Waypoint ? new Waypoint({ location }) : { location }));
+      const { routes } = await Route.computeRoutes({ origin, destination, intermediates, travelMode: "DRIVING", fields: ["path"] });
+      const path = routes?.[0]?.path?.map(toLatLng);
+      if (path && path.length > 1) {
+        routeCache.set(cacheKey, path);
+        return path;
+      }
+    } catch (e) {
+      reason = e instanceof Error ? e.message : String(e);
+    }
+  }
+
+  // Older Directions service (still on for many existing projects).
+  const Directions = lib.DirectionsService as (new () => { route(req: Record<string, unknown>): Promise<{ routes: { overview_path: { lat: unknown; lng: unknown }[] }[] }> }) | undefined;
+  if (Directions) {
+    try {
+      const r = await new Directions().route({ origin, destination, waypoints: middle.map((location) => ({ location, stopover: true })), travelMode: "DRIVING" });
+      const path = r.routes[0]?.overview_path.map(toLatLng);
+      if (path && path.length > 1) {
+        routeCache.set(cacheKey, path);
+        return path;
+      }
+    } catch (e) {
+      reason ||= e instanceof Error ? e.message : String(e);
+    }
+  }
+  throw new RouteUnavailableError(
+    /denied|not (activated|authorized|enabled)|PERMISSION|403/i.test(reason)
+      ? "Road directions are off for this Maps key. In Google Cloud → APIs & Services → Library, enable the “Routes API”, and allow it under the key's API restrictions."
+      : "Google couldn't work out a driving route right now.",
+  );
+}
+
 /** Address → coordinates (US only). Returns null when Google has no confident match. */
 /** Google refused address lookups for the whole key (not just one address). */
 export class GeocodeDeniedError extends Error {}

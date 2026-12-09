@@ -36,6 +36,7 @@ export default async function TruckLocationPage() {
     title: j.location.name,
     subtitle: `${j.location.addressLine1}, ${j.location.city}`,
     color: ["SUBMITTED", "COMPLETED"].includes(j.status) ? "#6b7280" : "#002957",
+    done: ["SUBMITTED", "COMPLETED"].includes(j.status),
     label: String(i + 1),
     href: `/admin/jobs/${j.id}`,
   }));
@@ -55,7 +56,7 @@ export default async function TruckLocationPage() {
         <>
           {"error" in status && status.error && <p className="rounded-md border border-danger/30 bg-danger-soft px-3 py-2 text-[13px] text-danger">Last update from Tracki failed: {status.error}</p>}
           {integrations.maps() ? (
-            <StopsMap points={points} height={520} label="Live truck location and today's stops" liveUrl="/api/tracking/trucks" />
+            <StopsMap route points={points} height={520} label="Live truck location and today's stops" liveUrl="/api/tracking/trucks" />
           ) : (
             <p className="text-[13px] text-muted-foreground">Add a Google Maps key to see the map. The truck&apos;s position is listed below.</p>
           )}
