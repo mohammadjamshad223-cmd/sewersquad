@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { WeatherCard } from "@/components/portal/weather-card";
 import Link from "next/link";
 import { AlertTriangle, ClipboardCheck, Droplets, Recycle, Route } from "lucide-react";
 import { requireDriverPage } from "@/server/authz/guards";
@@ -24,6 +26,7 @@ export default async function DriverDashboard() {
         <p className="text-[14px] text-muted-foreground">{formatDateKey(d.day, "long")}</p>
         <h1 className="text-2xl font-semibold">Hi, {actor.name.split(" ")[0]}</h1>
       </div>
+      <Suspense fallback={null}><WeatherCard /></Suspense>
       <Button asChild size="xl" className="w-full text-[17px] font-bold tracking-wide"><Link href="/driver/disposal"><Recycle /> DUMP</Link></Button>
       <div className="grid grid-cols-3 gap-2 text-center">
         {[
