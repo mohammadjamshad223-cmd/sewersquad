@@ -17,18 +17,47 @@ async function localRange(tz: string, from: DateKey, toExclusive: DateKey) {
   return { from: rows[0]!.a, to: rows[0]!.b };
 }
 
-export async function adminKpis() {
+export const KPI_PERIODS = { month: "This month", last: "Last month", year: "This year" } as const;
+export type KpiPeriod = keyof typeof KPI_PERIODS;
+
+const monthName = (key: DateKey) => new Date(`${key}T12:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" });
+
+/**
+ * Headline numbers for a period, each compared with a like-for-like earlier period:
+ * this month to date vs the same days of last month; last month vs the month before;
+ * this year to date vs the same days of last year.
+ */
+export async function adminKpis(period: KpiPeriod = "month") {
   const tz = await companyTimeZone();
   const today = todayKey(tz);
   const mStart = startOfMonthKey(today);
   const prevM = addMonths(mStart, -1);
-  // Month to date (through today) against the same days of last month, so the 8th is compared
-  // with last month's 1st–8th and not with the whole month. Capped at the end of last month.
   const tomorrow = addDays(today, 1);
   const daysSoFar = Number(today.slice(8, 10));
-  const prevEnd = compareKeys(addDays(prevM, daysSoFar), mStart) < 0 ? addDays(prevM, daysSoFar) : mStart;
-  const month = await localRange(tz, mStart, tomorrow);
-  const prev = await localRange(tz, prevM, prevEnd);
+  let curFrom: DateKey, curTo: DateKey, prevFrom: DateKey, prevTo: DateKey, compareLabel: string, periodLabel: string;
+  if (period === "last") {
+    [curFrom, curTo, prevFrom, prevTo] = [prevM, mStart, addMonths(mStart, -2), prevM];
+    compareLabel = monthName(prevFrom);
+    periodLabel = new Date(`${prevM}T12:00:00Z`).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+  } else if (period === "year") {
+    const y = Number(today.slice(0, 4));
+    curFrom = `${y}-01-01`;
+    curTo = tomorrow;
+    prevFrom = `${y - 1}-01-01`;
+    // Same days last year (Feb 29 falls back to Mar 1).
+    prevTo = addDays(`${y - 1}${today.slice(4)}`.replace(/-02-29$/, "-02-28"), 1);
+    compareLabel = `Jan 1–${monthName(today)} ${Number(today.slice(8, 10))}, ${y - 1}`;
+    periodLabel = "Year to date";
+  } else {
+    // Month to date against the same days of last month, capped at the end of last month.
+    const prevEnd = compareKeys(addDays(prevM, daysSoFar), mStart) < 0 ? addDays(prevM, daysSoFar) : mStart;
+    [curFrom, curTo, prevFrom, prevTo] = [mStart, tomorrow, prevM, prevEnd];
+    const last = Number(addDays(prevEnd, -1).slice(8, 10));
+    compareLabel = last === 1 ? `${monthName(prevM)} 1` : `${monthName(prevM)} 1–${last}`;
+    periodLabel = "Month to date";
+  }
+  const month = await localRange(tz, curFrom, curTo);
+  const prev = await localRange(tz, prevFrom, prevTo);
   const day = await localRange(tz, today, tomorrow);
 
   const revenue = (from: DateKey, to: DateKey) =>
@@ -37,8 +66,8 @@ export async function adminKpis() {
   const gallons = (r: { from: Date; to: Date }) => prisma.serviceAssetRecord.aggregate({ where: { serviceRecord: { finishedAt: { gte: r.from, lt: r.to }, job: { status: { in: ["SUBMITTED", "COMPLETED"] } } } }, _sum: { gallonsPumped: true } });
 
   const [revM, revP, colM, colP, outstanding, overdue, activeCustomers, activeLocations, scheduledToday, completedToday, emergencies, galM, galP] = await Promise.all([
-    revenue(mStart, tomorrow),
-    revenue(prevM, prevEnd),
+    revenue(curFrom, curTo),
+    revenue(prevFrom, prevTo),
     collected(month),
     collected(prev),
     prisma.invoice.aggregate({ where: { status: { in: [...OPEN_INVOICE] } }, _sum: { balanceCents: true }, _count: true }),
@@ -55,8 +84,13 @@ export async function adminKpis() {
   const coll = (a: { _sum: { amountCents: number | null; refundedCents: number | null } }) => (a._sum.amountCents ?? 0) - (a._sum.refundedCents ?? 0);
   return {
     today,
+    period,
+    /** e.g. "Month to date", "November", "Year to date". */
+    periodLabel,
     /** Label for the comparison period, e.g. "Nov 1–8". */
-    compareLabel: ((m: string, last: number) => (last === 1 ? `${m} 1` : `${m} 1–${last}`))(new Date(`${prevM}T12:00:00Z`).toLocaleString("en-US", { month: "short", timeZone: "UTC" }), Number(addDays(prevEnd, -1).slice(8, 10))),
+    compareLabel,
+    /** First and last-exclusive day keys of the period. */
+    range: { from: curFrom, to: curTo },
     revenueMonth: { value: net(revM), previous: net(revP) },
     collectedMonth: { value: coll(colM), previous: coll(colP) },
     outstanding: { value: outstanding._sum.balanceCents ?? 0, count: outstanding._count },

@@ -1,15 +1,19 @@
 import Link from "next/link";
-import { AlertTriangle, CircleDollarSign, Droplets, Landmark, TrendingUp, Wallet } from "lucide-react";
+import { AlertTriangle, CircleDollarSign, Droplets, Plus, Receipt, TrendingUp, Wallet } from "lucide-react";
 import { requireStaffPage, hasPermission } from "@/server/authz/guards";
-import { adminKpis, attentionItems, grossProfitByMonth } from "@/server/services/analytics";
+import { adminKpis, attentionItems, grossProfitByMonth, KPI_PERIODS, type KpiPeriod } from "@/server/services/analytics";
+import { companyTimeZone } from "@/server/services/settings";
+import { Button } from "@/components/ui/button";
+import { PeriodPicker } from "./period-picker";
+import { greeting } from "@/lib/greeting";
 import { prisma } from "@/server/db";
 import { integrations } from "@/server/env";
 import { StopsMap } from "@/components/maps/stops-map";
 import { Suspense } from "react";
-import { WeatherCard } from "@/components/portal/weather-card";
+import { WeatherBadge } from "@/components/portal/weather-card";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { PageHeader, Stat } from "@/components/ui/misc";
+import { Stat } from "@/components/ui/misc";
 import { RevenueProfitChart } from "@/components/charts/charts";
 import { Delta } from "@/components/portal/delta";
 import { addDays, dateFromKey, formatDateKey } from "@/lib/dates";
@@ -21,10 +25,12 @@ export const metadata = { title: "Dashboard" };
 
 const pct = (v: number | null) => (v === null ? "—" : `${v.toFixed(0)}%`);
 
-export default async function AdminDashboard() {
+export default async function AdminDashboard({ searchParams }: { searchParams: Promise<{ period?: string }> }) {
   const actor = await requireStaffPage();
   const fin = hasPermission(actor, "reports.financial");
-  const [k, attention, profit] = await Promise.all([adminKpis(), attentionItems(), fin ? grossProfitByMonth(12) : Promise.resolve(null)]);
+  const sp = await searchParams;
+  const period: KpiPeriod = sp.period && sp.period in KPI_PERIODS ? (sp.period as KpiPeriod) : "month";
+  const [k, attention, profit, tz] = await Promise.all([adminKpis(period), attentionItems(), fin ? grossProfitByMonth(12) : Promise.resolve(null), companyTimeZone()]);
   const upcoming = await prisma.job.findMany({
     where: { scheduledDate: { gte: dateFromKey(k.today), lte: dateFromKey(addDays(k.today, 7)) }, status: { in: ["SCHEDULED", "ASSIGNED", "ACCEPTED", "EN_ROUTE", "ARRIVED", "IN_PROGRESS"] } },
     include: { location: { select: { name: true, city: true } } },
@@ -32,19 +38,38 @@ export default async function AdminDashboard() {
     take: 8,
   });
   const open = attention.filter((a) => a.count > 0 && !["emergencies", "unassigned", "overdueInvoices"].includes(a.key)).map((a) => (a.key === "overdueServices" ? { ...a, href: "/admin/dispatch" } : a));
-  const thisMonth = profit?.months[0];
+  // Profit for the chosen period, from the monthly figures (newest first).
+  const periodMonths = !profit ? [] : period === "month" ? profit.months.slice(0, 1) : period === "last" ? profit.months.slice(1, 2) : profit.months.filter((m) => m.month.startsWith(k.today.slice(0, 4)));
+  const periodProfit = periodMonths.length ? { profitCents: periodMonths.reduce((a, m) => a + m.profitCents, 0), revenueCents: periodMonths.reduce((a, m) => a + m.revenueCents, 0) } : null;
+  const margin = periodProfit && periodProfit.revenueCents > 0 ? (periodProfit.profitCents / periodProfit.revenueCents) * 100 : null;
+  const firstName = actor.name.trim().split(" ")[0] ?? "";
+  const longDate = new Date(`${k.today}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
   const showTruck = hasPermission(actor, "jobs.read") && integrations.tracki() && integrations.maps() && (await prisma.vehicle.count({ where: { trackiDeviceId: { not: null } } })) > 0;
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Dashboard" description={formatDateKey(k.today, "long")} actions={<Suspense fallback={null}><WeatherCard className="w-full sm:w-[440px]" /></Suspense>} />
+      <header className="space-y-5">
+        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+          <div className="min-w-0">
+            <h1 className="text-[26px] font-semibold leading-tight tracking-tight sm:text-[32px]">{greeting(tz)}{firstName ? `, ${firstName}` : ""}.</h1>
+            <p className="mt-1.5 text-[15px] text-muted-foreground">{longDate}</p>
+          </div>
+          <Suspense fallback={null}><WeatherBadge /></Suspense>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          {fin ? <PeriodPicker value={period} options={KPI_PERIODS} /> : <span />}
+          {hasPermission(actor, "customers.write") && (
+            <Button asChild variant="accent" className="h-10 rounded-xl px-4 text-[14px] font-semibold"><Link href="/admin/new-customer"><Plus /> New customer</Link></Button>
+          )}
+        </div>
+      </header>
 
       {fin && (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <Stat label="Revenue this month" value={formatCents(k.revenueMonth.value)} hint={<Delta value={k.revenueMonth.value} previous={k.revenueMonth.previous} label={`vs ${k.compareLabel}`} />} icon={CircleDollarSign} tone="brand" href="/admin/invoices" />
-          <Stat label="Payments collected" value={formatCents(k.collectedMonth.value)} hint={<Delta value={k.collectedMonth.value} previous={k.collectedMonth.previous} label={`vs ${k.compareLabel}`} />} icon={Wallet} tone="success" href="/admin/payments" />
-          <Stat label="Outstanding" value={formatCents(k.outstanding.value)} hint={k.outstanding.count ? `${k.outstanding.count} open invoice${k.outstanding.count > 1 ? "s" : ""}${k.overdue.count ? ` · ${k.overdue.count} past due` : ""}` : "All paid up"} icon={Landmark} tone={k.overdue.value ? "warning" : "neutral"} href="/admin/invoices?status=OPEN" />
-          <Stat label="Profit this month" value={thisMonth ? formatCents(thisMonth.profitCents) : "—"} hint={thisMonth ? `${pct(thisMonth.marginPct)} margin after disposal & other costs` : undefined} icon={TrendingUp} tone="success" href="/admin/profit" />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Stat size="lg" label="Revenue" value={formatCents(k.revenueMonth.value)} hint={<>{k.periodLabel} · <Delta value={k.revenueMonth.value} previous={k.revenueMonth.previous} label={`vs ${k.compareLabel}`} /></>} icon={CircleDollarSign} tone="success" href="/admin/invoices" />
+          <Stat size="lg" label="Cash collected" value={formatCents(k.collectedMonth.value)} hint={<>{k.periodLabel} · <Delta value={k.collectedMonth.value} previous={k.collectedMonth.previous} label={`vs ${k.compareLabel}`} /></>} icon={Wallet} tone="success" href="/admin/payments" />
+          <Stat size="lg" label="Outstanding" value={formatCents(k.outstanding.value)} hint={k.outstanding.count ? `${k.outstanding.count} open invoice${k.outstanding.count > 1 ? "s" : ""}${k.overdue.count ? ` · ${k.overdue.count} past due` : ""}` : "All paid up"} icon={Receipt} tone={k.overdue.value ? "warning" : "success"} href="/admin/invoices?status=OPEN" />
+          <Stat size="lg" label="Operating profit" value={periodProfit ? formatCents(periodProfit.profitCents) : "—"} hint={periodProfit ? `${k.periodLabel} · ${pct(margin)} margin after disposal & other costs` : k.periodLabel} icon={TrendingUp} tone="success" href="/admin/profit" />
         </div>
       )}
 
@@ -53,12 +78,12 @@ export default async function AdminDashboard() {
           {profit && (
             <Card>
               <CardHeader
-                title="Revenue and profit by month"
-                description={profit.centsPerGallon !== null ? `Profit is revenue minus disposal (your average $${(profit.centsPerGallon / 100).toFixed(3)} per gallon) and other costs. Tap a month in the table for details.` : "Profit is revenue minus disposal and other costs. Add disposal-site bills (Disposal → Fees & bills) so disposal cost is counted."}
-                action={<Link href="/admin/profit" className="text-[13px] font-medium text-brand hover:underline">Details</Link>}
+                title="Revenue performance"
+                description={profit.centsPerGallon === null ? "Add disposal-site bills (Disposal → Fees & bills) so disposal cost is counted in profit." : undefined}
+                action={<span className="flex items-center gap-3 text-[13px]"><span className="text-muted-foreground">Last 6 months</span><Link href="/admin/profit" className="font-medium text-brand hover:underline">Details</Link></span>}
               />
               <CardBody>
-                <RevenueProfitChart data={[...profit.months].reverse().map((m) => ({ label: new Date(`${m.month}-01T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "2-digit", timeZone: "UTC" }), revenueCents: m.revenueCents, profitCents: m.profitCents }))} />
+                <RevenueProfitChart data={profit.months.slice(0, 6).reverse().map((m) => ({ label: new Date(`${m.month}-01T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "2-digit", timeZone: "UTC" }), revenueCents: m.revenueCents, profitCents: m.profitCents }))} />
               </CardBody>
             </Card>
           )}
