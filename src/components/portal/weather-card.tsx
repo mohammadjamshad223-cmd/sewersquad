@@ -50,15 +50,15 @@ export async function WeatherBadge({ className }: { className?: string }) {
   const Icon = ICON[w.now.kind];
   const top = w.alerts[0] ? { level: "danger" as const, text: `Weather alert: ${w.alerts[0]}` } : w.tips[0];
   return (
-    <section aria-label="Houston weather" className={cn("sm:text-right", className)}>
-      <p className="flex items-center gap-2 sm:justify-end" title={w.now.forecast}>
-        <Icon className="size-7 text-brand" aria-hidden />
-        <span className="text-[28px] font-semibold leading-none tabular-nums sm:text-[32px]">{w.now.temp}°F</span>
+    <section aria-label="Houston weather" className={cn("text-right", className)}>
+      <p className="flex items-center justify-end gap-1.5 sm:gap-2" title={w.now.forecast}>
+        <Icon className="size-6 text-brand sm:size-7" aria-hidden />
+        <span className="text-[24px] font-semibold leading-none tabular-nums sm:text-[32px]">{w.now.temp}°F</span>
       </p>
-      <p className="mt-1.5 text-[13px] text-muted-foreground">
-        {w.now.forecast} · {w.rainChance}% rain{w.now.windMph > 0 ? ` · ${w.now.windMph} mph` : ""}
+      <p className="mt-1.5 whitespace-nowrap text-[12px] text-muted-foreground sm:text-[13px]">
+        <span className="hidden sm:inline">{w.now.forecast} · </span>{w.rainChance}% rain{w.now.windMph > 0 ? ` · ${w.now.windMph} mph` : ""}
       </p>
-      {top && <p className={cn("mt-1 max-w-xs text-[12px] leading-snug sm:ml-auto", TIP_STYLE[top.level])}>{top.text}</p>}
+      {top && <p className={cn("mt-1 hidden max-w-xs text-[12px] leading-snug sm:ml-auto sm:block", TIP_STYLE[top.level])}>{top.text}</p>}
     </section>
   );
 }
