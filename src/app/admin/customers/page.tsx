@@ -5,7 +5,7 @@ import { listOrganizations } from "@/server/services/customers";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { EmptyState, PageHeader } from "@/components/ui/misc";
+import { Alert, EmptyState, PageHeader } from "@/components/ui/misc";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { Pagination, parsePage } from "@/components/ui/pagination";
 import { FilterBar } from "@/components/ui/filters";
@@ -22,6 +22,7 @@ export default async function Customers({ searchParams }: { searchParams: Promis
   return (
     <div>
       <PageHeader title="Customers" description="Customer organizations and their service locations." actions={hasPermission(actor, "customers.write") && <Button asChild><Link href="/admin/new-customer"><Plus /> New Customer</Link></Button>} />
+      {sp.deleted && <Alert tone="success" title="Customer deleted" className="mb-5">{sp.deleted} was removed. Its jobs were cancelled and its invoices and manifests voided.</Alert>}
       <Card>
         <FilterBar
           search={{ placeholder: "Name, account #, phone, address…" }}

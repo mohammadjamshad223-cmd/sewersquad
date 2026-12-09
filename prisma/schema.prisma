@@ -928,6 +928,7 @@ enum ManifestStatus {
   APPROVED
   REJECTED
   FINALIZED
+  VOIDED // kept for the record but no longer in effect (e.g. a duplicate entry)
 }
 
 model Manifest {
@@ -952,6 +953,8 @@ model Manifest {
   approvedAt      DateTime?
   finalizedById   String?           @db.Uuid
   finalizedAt     DateTime?
+  voidedAt        DateTime?
+  voidReason      String?
   isDemo          Boolean           @default(false)
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @updatedAt
