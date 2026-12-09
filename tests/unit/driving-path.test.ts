@@ -19,7 +19,7 @@ describe("drivingPath", () => {
   beforeEach(() => { vi.resetModules(); stubBrowser(); });
 
   it("uses the Routes API path through the stops in order", async () => {
-    const computeRoutes = vi.fn(async () => ({ routes: [{ path: [A, { lat: 29.72, lng: -95.42 }, B, C] }] }));
+    const computeRoutes = vi.fn(async (req: Record<string, unknown>) => (void req, { routes: [{ path: [A, { lat: 29.72, lng: -95.42 }, B, C] }] }));
     routesLib = { Route: { computeRoutes }, Waypoint: class { constructor(public o: unknown) {} } };
     const { drivingPath } = await import("@/components/maps/google-maps");
     expect(await drivingPath([A, B, C])).toHaveLength(4);
