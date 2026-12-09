@@ -2,16 +2,16 @@
 
 import * as React from "react";
 import { Loader2, MapPinOff } from "lucide-react";
-import { loadGoogleMaps, onMapsAuthFailure, type GMap } from "./google-maps";
+import { drivingPath, loadGoogleMaps, onMapsAuthFailure, RouteUnavailableError, type GMap, type LatLng } from "./google-maps";
 
-export type MapPoint = { id: string; lat: number; lng: number; title: string; subtitle?: string; color: string; href?: string; /** Short marker label, e.g. the stop number. */ label?: string };
+export type MapPoint = { id: string; lat: number; lng: number; title: string; subtitle?: string; color: string; href?: string; /** Short marker label, e.g. the stop number. */ label?: string; /** Finished stops are shown but left out of the driving route. */ done?: boolean };
 
 function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
 /** Google map with one colored dot per point; click a dot for its name and a link. */
-/** `route` joins the points in order with a line (the day's stop order). */
+/** `route` draws the driving route along the roads: from the live truck (when known) through the unfinished stops in order. */
 /** `liveUrl` returns `{ trucks: TruckFix[] }`; the trucks are drawn and refreshed every 30 seconds. */
 export function StopsMap({ points, height = 420, label, route = false, liveUrl }: { points: MapPoint[]; height?: number; label: string; route?: boolean; liveUrl?: string }) {
   const ref = React.useRef<HTMLDivElement>(null);
@@ -19,6 +19,7 @@ export function StopsMap({ points, height = 420, label, route = false, liveUrl }
   const trucks = useLiveTrucks(liveUrl);
   const [state, setState] = React.useState<"loading" | "ready" | "error">("loading");
   const [error, setError] = React.useState("");
+  const [routeNote, setRouteNote] = React.useState<string | null>(null);
   const key = `${route}|` + points.map((p) => `${p.id}:${p.lat},${p.lng}:${p.color}:${p.label ?? ""}`).join("|");
 
   React.useEffect(() => onMapsAuthFailure((why) => {
@@ -29,7 +30,6 @@ export function StopsMap({ points, height = 420, label, route = false, liveUrl }
   React.useEffect(() => {
     let cancelled = false;
     const markers: { setMap(m: GMap | null): void }[] = [];
-    let line: { setMap(m: GMap | null): void } | null = null;
     loadGoogleMaps()
       .then((g) => {
         if (cancelled || !ref.current) return;
@@ -46,9 +46,6 @@ export function StopsMap({ points, height = 420, label, route = false, liveUrl }
             { featureType: "road", elementType: "labels.icon", stylers: [{ visibility: "off" }] },
           ],
         });
-        if (route && points.length > 1) {
-          line = new g.Polyline({ map, path: points.map((p) => ({ lat: p.lat, lng: p.lng })), strokeColor: "#002957", strokeOpacity: 0.55, strokeWeight: 3, geodesic: true });
-        }
         const info = new g.InfoWindow();
         mapRef.current = { map, g };
         const bounds = new g.LatLngBounds();
@@ -91,10 +88,53 @@ export function StopsMap({ points, height = 420, label, route = false, liveUrl }
       cancelled = true;
       mapRef.current = null;
       markers.forEach((m) => m.setMap(null));
-      line?.setMap(null);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
+
+  // Driving route. Starts at the truck's position from the first live update (if fresh), so it
+  // isn't recomputed every 30 seconds; with no live tracking it starts at the first stop.
+  const origin = React.useRef<LatLng | null | undefined>(liveUrl ? undefined : null);
+  if (origin.current === undefined && trucks) {
+    const t = trucks.find((x) => Date.now() - new Date(x.fixAt).getTime() < 6 * 3600_000);
+    origin.current = t ? { lat: t.lat, lng: t.lng } : null;
+  }
+  const originKey = origin.current === undefined ? "wait" : origin.current ? `${origin.current.lat},${origin.current.lng}` : "none";
+  React.useEffect(() => {
+    const ctx = mapRef.current;
+    if (!route || !ctx || state !== "ready" || originKey === "wait") return;
+    const stops = points.filter((p) => !p.done).map((p) => ({ lat: p.lat, lng: p.lng }));
+    const seq = origin.current ? [origin.current, ...stops] : stops;
+    if (seq.length < 2) return;
+    let cancelled = false;
+    let lines: { setMap(m: GMap | null): void }[] = [];
+    const draw = (path: LatLng[], onRoads: boolean) => {
+      const { map, g } = ctx;
+      lines = onRoads
+        ? [
+            new g.Polyline({ map, path, strokeColor: "#ffffff", strokeOpacity: 0.9, strokeWeight: 8, zIndex: 1 }),
+            new g.Polyline({ map, path, strokeColor: "#1a73e8", strokeOpacity: 1, strokeWeight: 5, zIndex: 2 }),
+          ]
+        : [new g.Polyline({ map, path, strokeColor: "#002957", strokeOpacity: 0.55, strokeWeight: 3, geodesic: true, zIndex: 1 })];
+    };
+    drivingPath(seq)
+      .then((path) => {
+        if (cancelled) return;
+        setRouteNote(null);
+        draw(path, true);
+      })
+      .catch((e: unknown) => {
+        if (cancelled) return;
+        // Still show the stop order with straight lines.
+        setRouteNote(e instanceof RouteUnavailableError ? e.message : "Couldn't load road directions; showing the stop order instead.");
+        draw(seq, false);
+      });
+    return () => {
+      cancelled = true;
+      lines.forEach((l) => l.setMap(null));
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, state, originKey]);
 
   // Trucks move on the map without redrawing it, so zoom and pan stay where the viewer left them.
   const truckMarkers = React.useRef(new Map<string, { setPosition(p: { lat: number; lng: number }): void; setTitle(t: string): void; setMap(m: GMap | null): void }>());
@@ -135,6 +175,9 @@ export function StopsMap({ points, height = 420, label, route = false, liveUrl }
           {trucks.map((t) => <p key={t.id}><span className="font-medium">🚚 {t.name}</span> · updated {ago(t.fixAt)}{t.speedMph ? ` · ${t.speedMph} mph` : ""}</p>)}
         </div>
       )}
+      {state === "ready" && routeNote && (
+        <p className="absolute inset-x-2 bottom-2 rounded-md bg-surface/95 px-2.5 py-1.5 text-[12px] text-muted-foreground shadow-card">{routeNote}</p>
+      )}
       {state !== "ready" && (
         <div className="absolute inset-0 flex items-center justify-center bg-subtle p-6 text-center text-[13px] text-muted-foreground">
           {state === "loading" ? (
@@ -168,11 +211,12 @@ function useLiveTrucks(url?: string) {
       if (document.visibilityState !== "visible") return;
       try {
         const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) return;
+        // A failed first fetch still counts as "no trucks", so the route can start from the first stop.
+        if (!res.ok) return void (!stop && setTrucks((t) => t ?? []));
         const d = (await res.json()) as { trucks?: TruckFix[] };
         if (!stop) setTrucks(d.trucks ?? []);
       } catch {
-        /* keep the last position */
+        if (!stop) setTrucks((t) => t ?? []); // keep the last position
       }
     };
     void tick();
