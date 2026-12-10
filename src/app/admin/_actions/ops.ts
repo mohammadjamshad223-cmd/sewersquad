@@ -209,3 +209,10 @@ const _ticket = formAction(z.object({ ticketId: id, status: z.enum(["OPEN", "IN_
   return { ok: true, message: "Inquiry updated." };
 });
 export async function updateTicketAction(p: ActionResult, fd: FormData) { return _ticket(p, fd); }
+
+const _removeDupJob = formAction(z.object({ jobId: id, confirmJobNumber: z.string().trim().min(1, "Type the job number to confirm.") }), async (i) => {
+  const { removeDuplicateJob } = await import("@/server/services/customer-delete");
+  const { jobNumber } = await removeDuplicateJob(await assertStaff("jobs.write"), i.jobId, i.confirmJobNumber);
+  return { ok: true, message: `${jobNumber} removed.` };
+});
+export async function removeDuplicateJobAction(p: ActionResult, fd: FormData) { return _removeDupJob(p, fd); }

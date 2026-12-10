@@ -14,9 +14,10 @@ import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { ActionButton } from "@/components/ui/form";
 import { JobFilesForm } from "@/components/admin/job-files-form";
 import { ReasonDialog, FieldInput } from "@/components/admin/dialogs";
+import { jobRemovalPreview } from "@/server/services/customer-delete";
 import { CompleteJobButton } from "@/app/admin/dispatch/today";
 import { DocLink } from "@/components/portal/doc-link";
-import { approveJobAction, cancelJobAction, markMissedAction, rejectJobAction, rescheduleJobAction, reviewChargeAction } from "@/app/admin/_actions/ops";
+import { approveJobAction, cancelJobAction, markMissedAction, rejectJobAction, removeDuplicateJobAction, rescheduleJobAction, reviewChargeAction } from "@/app/admin/_actions/ops";
 import { formatDateKey, formatInstant, formatWindow, keyFromDate } from "@/lib/dates";
 import { formatCents, formatGallons, formatRateCents } from "@/lib/money";
 import { ASSET_TYPE_LABEL, JOB_STATUS, SERVICE_TYPE_LABEL } from "@/lib/status";
@@ -44,6 +45,7 @@ export default async function AdminJobDetail({ params, searchParams }: { params:
   const signatures = job.documents.filter((d) => d.type === "SIGNATURE");
   const notStarted = ["SCHEDULED", "ASSIGNED", "ACCEPTED", "MISSED", "UNABLE_TO_SERVICE"].includes(job.status);
   const canWrite = hasPermission(actor, "jobs.write");
+  const dupe = canWrite && hasPermission(actor, "settings.write") && ["COMPLETED", "SUBMITTED", "UNABLE_TO_SERVICE", "MISSED"].includes(job.status) ? await jobRemovalPreview(job.id) : null;
 
   return (
     <div className="space-y-6">
@@ -62,6 +64,15 @@ export default async function AdminJobDetail({ params, searchParams }: { params:
             )}
             {canWrite && ["SCHEDULED", "ASSIGNED", "ACCEPTED"].includes(job.status) && <ReasonDialog trigger={{ label: "Mark missed" }} title="Mark as missed" action={markMissedAction} hidden={{ jobId: job.id }} reasonName="note" reasonLabel="What happened?" submitLabel="Mark missed" />}
             {canWrite && !["COMPLETED", "CANCELLED", "SUBMITTED"].includes(job.status) && <ReasonDialog trigger={{ label: "Cancel", variant: "danger-outline" }} title="Cancel job" description={job.planId ? "This skips this occurrence of the recurring plan and schedules the next one. To keep the occurrence, reschedule instead." : undefined} action={cancelJobAction} hidden={{ jobId: job.id }} submitLabel="Cancel job" submitVariant="danger" />}
+            {dupe && (
+              <ReasonDialog trigger={{ label: "Delete", variant: "danger-outline" }} title="Delete duplicate job" description="For a job entered by mistake, like a duplicate. Its gallons, dump load and stats are removed." action={removeDuplicateJobAction} hidden={{ jobId: job.id }} reasonName="confirmJobNumber" reasonLabel={`Type ${job.jobNumber} to confirm`} submitLabel="Delete job" submitVariant="danger">
+                <Alert tone="warning" title="What happens">
+                  The job is marked Cancelled (duplicate) and its manifest is voided — manifests are kept on file, never erased.
+                  {dupe.invoicesToVoid.length > 0 && <> Invoice {dupe.invoicesToVoid.join(", ")} is voided.</>}
+                  {dupe.invoicesKept.length > 0 && <> Invoice {dupe.invoicesKept.join(", ")} has a payment on it, so it and the payment stay as they are.</>}
+                </Alert>
+              </ReasonDialog>
+            )}
           </>
         }
       />

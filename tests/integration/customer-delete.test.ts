@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { prisma, resetDb, seedRbac, staff, org, sentInvoice, job, expectCode } from "./helpers";
-import { customerRemovalPreview, removeDuplicateCustomer } from "@/server/services/customer-delete";
+import { customerRemovalPreview, jobRemovalPreview, removeDuplicateCustomer, removeDuplicateJob } from "@/server/services/customer-delete";
 import { listOrganizations } from "@/server/services/customers";
 
 describe("removing a duplicate customer", () => {
@@ -39,5 +39,38 @@ describe("removing a duplicate customer", () => {
     expect((await customerRemovalPreview(o.org.id)).paymentsReceived).toBe(1);
     await expectCode(removeDuplicateCustomer(admin, o.org.id, o.org.name), "BAD_REQUEST");
     await expectCode(removeDuplicateCustomer(dispatcher, o.org.id, o.org.name), "FORBIDDEN");
+  });
+
+  it("removes a completed duplicate job but keeps a paid invoice and the customer", async () => {
+    const admin = await staff("admin");
+    const o = await org();
+    const j = await job(o.locations[0]!.id);
+    await prisma.job.update({ where: { id: j.id }, data: { status: "COMPLETED" } });
+    const paid = await sentInvoice(o.org.id, o.locations[0]!.id, 10_000);
+    await prisma.invoice.update({ where: { id: paid.id }, data: { jobId: j.id } });
+    const pay = await prisma.payment.create({ data: { paymentNumber: `PAY-${j.id.slice(0, 8)}`, organizationId: o.org.id, amountCents: 10_000, status: "SUCCEEDED", method: "CHECK" } });
+    await prisma.paymentAllocation.create({ data: { paymentId: pay.id, invoiceId: paid.id, amountCents: 10_000 } });
+
+    expect(await jobRemovalPreview(j.id)).toEqual({ invoicesToVoid: [], invoicesKept: [paid.invoiceNumber] });
+    await expectCode(removeDuplicateJob(admin, j.id, "J-WRONG"), "BAD_REQUEST");
+    await removeDuplicateJob(admin, j.id, j.jobNumber.toLowerCase());
+
+    expect(await prisma.job.findUniqueOrThrow({ where: { id: j.id } })).toMatchObject({ status: "CANCELLED" });
+    expect((await prisma.invoice.findUniqueOrThrow({ where: { id: paid.id } })).status).toBe("SENT");
+    expect(await prisma.payment.findUniqueOrThrow({ where: { id: pay.id } })).toMatchObject({ status: "SUCCEEDED" });
+    expect((await prisma.organization.findUniqueOrThrow({ where: { id: o.org.id } })).deletedAt).toBeNull();
+    await expectCode(removeDuplicateJob(admin, j.id, j.jobNumber), "BAD_REQUEST");
+  });
+
+  it("voids an unpaid invoice on a removed duplicate job", async () => {
+    const admin = await staff("admin");
+    const o = await org();
+    const j = await job(o.locations[0]!.id);
+    await prisma.job.update({ where: { id: j.id }, data: { status: "COMPLETED" } });
+    const inv = await sentInvoice(o.org.id, o.locations[0]!.id, 5_000);
+    await prisma.invoice.update({ where: { id: inv.id }, data: { jobId: j.id } });
+    expect((await jobRemovalPreview(j.id)).invoicesToVoid).toEqual([inv.invoiceNumber]);
+    await removeDuplicateJob(admin, j.id, j.jobNumber);
+    expect(await prisma.invoice.findUniqueOrThrow({ where: { id: inv.id } })).toMatchObject({ status: "VOID", balanceCents: 0 });
   });
 });
