@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
+import { chatHistorySchema } from "@/server/assistant/history";
 import { route } from "@/server/route";
 import { rateLimit } from "@/server/auth/rate-limit";
 import { badRequest } from "@/server/errors";
@@ -9,11 +10,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 const body = z.object({
-  messages: z
-    .array(z.object({ role: z.enum(["user", "assistant"]), text: z.string().trim().min(1).max(2000) }))
-    .min(1)
-    .max(20)
-    .refine((m) => m[0]?.role === "user" && m.at(-1)?.role === "user", "The conversation must start and end with a question."),
+  messages: chatHistorySchema({ maxQuestion: 2000, maxReply: 6000, keep: 19 }),
   /** Random id the browser makes per conversation, so the transcript is saved for follow-up. */
   chatKey: z.string().regex(/^[A-Za-z0-9-]{16,64}$/).optional(),
   page: z.string().max(300).optional(),
