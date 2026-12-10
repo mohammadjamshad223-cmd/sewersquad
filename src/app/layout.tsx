@@ -13,7 +13,16 @@ export const metadata: Metadata = {
   title: { default: `${brand.name} Portal`, template: `%s · ${brand.name}` },
   description: brand.tagline,
   manifest: "/manifest.webmanifest",
-  icons: { icon: brand.markPath, apple: "/brand/apple-touch-icon.png" },
+  // PNG/ICO first: Google Search shows these (it ignores SVG favicons); the SVG is for modern browsers.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/favicon-192x192.png", type: "image/png", sizes: "192x192" },
+      { url: brand.markPath, type: "image/svg+xml" },
+    ],
+    apple: "/brand/apple-touch-icon.png",
+  },
   robots: { index: false, follow: false },
 };
 
