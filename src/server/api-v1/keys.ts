@@ -13,7 +13,7 @@ import type { Actor } from "../auth/session";
  * stored. A key acts as the staff member who made it (so the audit log names them), never with
  * more than that person's permissions, and a WRITE key only with the permissions below.
  */
-export const WRITE_PERMISSIONS: readonly Permission[] = ["customers.read", "customers.write", "jobs.read", "jobs.write", "plans.write", "support.manage"];
+export const WRITE_PERMISSIONS: readonly Permission[] = ["customers.read", "customers.write", "jobs.read", "jobs.write", "plans.write", "support.manage", "website.publish"];
 const PREFIX = "ssk_";
 
 export const hashKey = (key: string) => createHash("sha256").update(key).digest("hex");

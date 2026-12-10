@@ -43,6 +43,8 @@ export const PERMISSIONS = {
 
   "support.manage": { group: "Support", description: "View and respond to customer inquiries" },
 
+  "website.publish": { group: "Website", description: "Publish and edit pages on the public website" },
+
   "settings.read": { group: "Administration", description: "View company settings" },
   "settings.write": { group: "Administration", description: "Change company settings, pricing and templates" },
   "staff.manage": { group: "Administration", description: "Invite staff, change roles and permissions" },
