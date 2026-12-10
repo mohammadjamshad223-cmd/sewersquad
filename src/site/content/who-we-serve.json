@@ -1,0 +1,149 @@
+[
+ {
+  "id": "restaurants",
+  "href": "/industries/restaurant-grease-trap-cleaning-houston",
+  "title": "Restaurants & Bars",
+  "image": "/industry-bg/restaurants.webp",
+  "desc": "High-volume kitchens produce the most FOG. We build schedules around your service hours so cleaning never interrupts a shift.",
+  "services": [
+   "Emergency Grease Trap Cleaning",
+   "Hydro Jetting",
+   "Maintenance Plans"
+  ]
+ },
+ {
+  "id": "hotels",
+  "href": "/industries/hotel-grease-trap-services-houston",
+  "title": "Hotels & Event Venues",
+  "image": "/industry-bg/hotels.webp",
+  "desc": "Multi-kitchen properties need coordinated scheduling. We service all traps across your site in a single visit.",
+  "services": [
+   "Emergency Grease Trap Cleaning",
+   "Grit Trap Cleaning",
+   "Maintenance Plans"
+  ]
+ },
+ {
+  "id": "schools",
+  "href": "/industries/school-cafeteria-grease-trap-houston",
+  "title": "Schools & Cafeterias",
+  "image": "/industry-bg/schools.webp",
+  "desc": "School kitchens face strict health codes. We coordinate around your calendar to stay compliant without disrupting operations.",
+  "services": [
+   "Emergency Grease Trap Cleaning",
+   "Compliance Documentation"
+  ]
+ },
+ {
+  "id": "grocery",
+  "href": "/industries/commercial-kitchen-grease-trap-houston",
+  "title": "Grocery & Deli Departments",
+  "image": "/industry-bg/grocery.webp",
+  "desc": "Deli and hot-food counters produce consistent grease output. Frequent pumping keeps you compliant and odor-free.",
+  "services": [
+   "Emergency Grease Trap Cleaning",
+   "Hydro Jetting",
+   "Maintenance Plans"
+  ]
+ },
+ {
+  "id": "churches",
+  "href": "/industries/commercial-kitchen-grease-trap-houston",
+  "title": "Churches & Community Kitchens",
+  "image": "/industry-bg/churches.webp",
+  "desc": "Periodic events mean irregular grease output. We offer flexible scheduling and budget-friendly plans that fit your calendar.",
+  "services": [
+   "Emergency Grease Trap Cleaning",
+   "Maintenance Plans"
+  ]
+ },
+ {
+  "id": "food-trucks",
+  "href": "/industries/commercial-kitchen-grease-trap-houston",
+  "title": "Food Trucks & Commissaries",
+  "image": "/industry-bg/food-trucks.webp",
+  "desc": "Mobile kitchens need fast, flexible service. We coordinate with your commissary or on-site location for quick turnaround.",
+  "services": [
+   "Emergency Grease Trap Cleaning",
+   "Hydro Jetting"
+  ]
+ },
+ {
+  "id": "gas-stations",
+  "href": "/industries/gas-station-trap-cleaning-houston",
+  "title": "Gas Stations",
+  "image": "/industry-bg/gas-stations.webp",
+  "desc": "High-traffic restrooms and kitchen counters accumulate grit and grease. Regular maintenance prevents costly backups.",
+  "services": [
+   "Grit Trap Cleaning",
+   "Emergency Grease Trap Cleaning"
+  ]
+ },
+ {
+  "id": "porta-party",
+  "href": "/industries/commercial-kitchen-grease-trap-houston",
+  "title": "Porta Party & Events",
+  "image": "/industry-bg/porta-party.webp",
+  "desc": "Large events produce large volumes fast. We provide pre-event setup and post-event pump-out to keep everything flowing.",
+  "services": [
+   "Septic Tank Pumping",
+   "Emergency Grease Trap Cleaning"
+  ]
+ },
+ {
+  "id": "car-washes",
+  "href": "/industries/car-wash-services-houston",
+  "title": "Car Washes",
+  "image": "/industry-bg/car-washes.webp",
+  "desc": "Sand, grit, and sediment from vehicle runoff fill grit traps fast. We keep your drains clear and your facility code-compliant.",
+  "services": [
+   "Grit Trap Cleaning",
+   "Hydro Jetting"
+  ]
+ },
+ {
+  "id": "residential",
+  "href": "/industries/residential-septic-services-houston",
+  "title": "Residential Homes",
+  "image": "/industry-bg/residential-septic.webp",
+  "desc": "Homes on septic need pumping every 3 to 5 years. We bring the same licensed, documented service we give commercial customers.",
+  "services": [
+   "Septic Tank Pumping",
+   "Maintenance Plans"
+  ]
+ },
+ {
+  "id": "daycares",
+  "href": "/industries/daycare-grease-trap-cleaning-houston",
+  "title": "Daycares & Childcare",
+  "image": "/industry-bg/daycare.webp",
+  "desc": "Small kitchens, strict licensing. We service before drop-off or after pickup, with paperwork ready for inspections.",
+  "services": [
+   "Emergency Grease Trap Cleaning",
+   "Maintenance Plans"
+  ]
+ },
+ {
+  "id": "laundromats",
+  "href": "/industries/laundromat-lint-trap-cleaning-houston",
+  "title": "Laundromats",
+  "image": "/industry-bg/laundromats.webp",
+  "desc": "Lint, hair, and detergent sludge mat into a dense blockage no snake will clear. We vacuum it out on a schedule.",
+  "services": [
+   "Lint Trap Cleaning",
+   "Hydro Jetting"
+  ]
+ },
+ {
+  "id": "commercial-kitchens",
+  "href": "/industries/commercial-kitchen-grease-trap-houston",
+  "title": "Every Other Commercial Kitchen",
+  "image": "/industry-bg/commercial-kitchen.webp",
+  "desc": "Catering, ghost kitchens, senior living, hospitals, country clubs. If it has a commercial kitchen, it has a trap we service.",
+  "services": [
+   "Emergency Grease Trap Cleaning",
+   "Hydro Jetting",
+   "Maintenance Plans"
+  ]
+ }
+]

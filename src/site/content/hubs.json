@@ -1,0 +1,20 @@
+{
+ "service-areas": {
+  "kicker": "Service Areas",
+  "title": "Grease Trap & Septic Services Across Greater Houston",
+  "metaTitle": "Service Areas | Grease Trap & Septic Houston | Sewer Squad",
+  "metaDesc": "Grease trap, grit trap and septic service across 30 communities in Greater Houston — from Conroe to Galveston. Find your area.",
+  "lead": "Our trucks run across the greater Houston metro every day. Pick your city to see what we service there, who we work with locally, and how fast we can get to you.",
+  "columns": "sm:grid-cols-2 lg:grid-cols-4",
+  "heroImg": "/jobs/team-and-fleet.webp"
+ },
+ "resources": {
+  "kicker": "Resources",
+  "title": "Grease Trap Guides, Regulations & Costs",
+  "metaTitle": "Grease Trap Guides, Regulations & Costs | Sewer Squad",
+  "metaDesc": "Straight answers on grease trap pumping frequency, Houston FOG compliance, warning signs, failed inspections and what cleaning costs.",
+  "lead": "Plain-English answers to the questions Houston operators actually ask us — what the rules require, how often you really need service, and what it should cost.",
+  "columns": "md:grid-cols-2",
+  "heroImg": "/jobs/truck-controls-onsite.webp"
+ }
+}

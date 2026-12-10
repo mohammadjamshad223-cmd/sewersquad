@@ -1,0 +1,46 @@
+[
+ {
+  "icon": "file-text",
+  "badge": "Documented",
+  "index": "01",
+  "title": "Service Documentation",
+  "text": "After every visit you receive a service record documenting what was cleaned, the condition of the trap, and the recommended next service date.",
+  "list": [
+   "Ready for health inspections",
+   "Supports FOG compliance reviews"
+  ]
+ },
+ {
+  "icon": "calendar",
+  "badge": "Flexible",
+  "index": "02",
+  "title": "Open 24 Hours Every Day",
+  "text": "Sun-Sat open 24 hours, so service can be scheduled without disrupting your staff or customers.",
+  "list": [
+   "Sun-Sat open 24 hours",
+   "Flexible service scheduling"
+  ]
+ },
+ {
+  "icon": "zap",
+  "badge": "Emergency",
+  "index": "03",
+  "title": "Emergency Response",
+  "text": "Overflow, severe backup, or pre-inspection panic? Emergency dispatch is available to get your kitchen back in operation fast.",
+  "list": [
+   "Fast on-site response",
+   "No long-term contract required"
+  ]
+ },
+ {
+  "icon": "shield-check",
+  "badge": "Compliant",
+  "index": "04",
+  "title": "FOG Compliance Support",
+  "text": "We help you build a cleaning schedule based on your kitchen size, cooking volume, and local FOG regulations so you stay ahead of inspections year-round.",
+  "list": [
+   "Schedule matched to your volume",
+   "Maintenance reminders included"
+  ]
+ }
+]

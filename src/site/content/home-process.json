@@ -1,0 +1,26 @@
+[
+ {
+  "number": "01",
+  "icon": "clipboard-list",
+  "title": "Request Service",
+  "desc": "Tell us your business type, location, and whether you need one-time, emergency, or recurring service."
+ },
+ {
+  "number": "02",
+  "icon": "search",
+  "title": "Inspect & Recommend",
+  "desc": "We review the trap or affected line and recommend the right cleaning frequency or immediate fix."
+ },
+ {
+  "number": "03",
+  "icon": "droplets",
+  "title": "Pump, Clean & Clear",
+  "desc": "Our team removes buildup, cleans key surfaces, checks drainage, and leaves everything spotless."
+ },
+ {
+  "number": "04",
+  "icon": "file-check",
+  "title": "Document & Schedule",
+  "desc": "You receive service notes and a maintenance schedule so you're never guessing when the next cleaning is due."
+ }
+]

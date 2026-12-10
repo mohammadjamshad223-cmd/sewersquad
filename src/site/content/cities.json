@@ -1,0 +1,287 @@
+[
+ {
+  "slug": "houston",
+  "city": "Houston",
+  "metaTitle": "Grease Trap & Septic Services in Houston TX | Sewer Squad",
+  "metaDesc": "Houston is home base. From the Ship Channel to the Energy Corridor, our trucks service grease traps, grit traps, lint traps, and septic systems across...",
+  "h1": "Grease Trap, Grit Trap & Septic Services in Houston, TX",
+  "heroImg": "/jobs/truck-parked-onsite.webp",
+  "intro": "Houston is home base. From the Ship Channel to the Energy Corridor, our trucks service grease traps, grit traps, lint traps, and septic systems across every corner of the city — and we know the City of Houston's FOG program, documentation requirements, and inspection expectations inside and out. Houston requires food service establishments to keep grease traps professionally maintained with records on hand; we keep those records for you, so an inspector's visit is a non-event. Restaurants on Westheimer, car washes on the North Freeway, hotels downtown, cafeterias in the Med Center — one call covers them all, 24/7."
+ },
+ {
+  "slug": "katy",
+  "city": "Katy",
+  "cityPage": {
+   "to": "/services/grease-trap-pumping-katy",
+   "title": "Grease Trap Pumping in Katy, TX",
+   "desc": "Full pump-outs, manifest every visit, and what to know about Katy-area rules by county."
+  },
+  "metaTitle": "Grease Trap & Septic Services in Katy TX | Sewer Squad",
+  "metaDesc": "Katy's restaurant scene is exploding — the I-10 corridor, Katy Mills, and LaCenterra have added dozens of kitchens in just a few years, and every one...",
+  "h1": "Grease Trap & Septic Services in Katy, TX",
+  "heroImg": "/jobs/hose-across-lot.webp",
+  "intro": "Katy's restaurant scene is exploding — the I-10 corridor, Katy Mills, and LaCenterra have added dozens of kitchens in just a few years, and every one of them has a grease trap filling up. Sewer Squad services Katy daily with grease trap cleaning, grit trap service for the area's busy car washes, and septic pumping for homes and businesses in the surrounding unincorporated Harris, Fort Bend, and Waller County areas. Fast-growing suburbs mean busy inspectors — we keep your documentation ready."
+ },
+ {
+  "slug": "sugar-land",
+  "city": "Sugar Land",
+  "cityPage": {
+   "to": "/services/grease-trap-pumping-sugar-land",
+   "title": "Grease Trap Pumping in Sugar Land, TX",
+   "desc": "Full pump-outs, a manifest to keep on site, and what the City of Sugar Land inspects."
+  },
+  "metaTitle": "Grease Trap & Septic Services in Sugar Land TX | Sewer Squad",
+  "metaDesc": "From Town Square's restaurant row to the commercial kitchens along Highway 6 and 59, Sugar Land businesses count on clean traps to stay open and...",
+  "h1": "Grease Trap & Septic Services in Sugar Land, TX",
+  "heroImg": "/jobs/team-and-fleet.webp",
+  "intro": "From Town Square's restaurant row to the commercial kitchens along Highway 6 and 59, Sugar Land businesses count on clean traps to stay open and compliant. Sewer Squad provides grease trap cleaning, hydro jetting, and car wash grit trap service throughout Sugar Land and Fort Bend County, plus septic pumping for properties outside the city's sewer grid. Scheduled maintenance plans are popular here — Sugar Land operators like things running on time, and so do we."
+ },
+ {
+  "slug": "the-woodlands",
+  "city": "The Woodlands",
+  "metaTitle": "Grease Trap & Septic Service The Woodlands TX | Sewer Squad",
+  "metaDesc": "The Woodlands packs an enormous amount of food service into its township — Market Street, Hughes Landing, the Waterway, and hundreds of kitchens in...",
+  "h1": "Grease Trap & Septic Services in The Woodlands, TX",
+  "heroImg": "/jobs/truck-controls-onsite.webp",
+  "intro": "The Woodlands packs an enormous amount of food service into its township — Market Street, Hughes Landing, the Waterway, and hundreds of kitchens in between. Sewer Squad keeps Woodlands-area grease traps pumped, documented, and inspection-ready, with off-hours scheduling that respects the polish this community expects. We also serve the surrounding Montgomery County area with septic tank pumping and repairs for homes on private systems."
+ },
+ {
+  "slug": "spring",
+  "city": "Spring",
+  "metaTitle": "Grease Trap & Septic Services in Spring TX | Sewer Squad",
+  "metaDesc": "Spring runs the full spectrum — from Old Town Spring's historic restaurants to the high-traffic corridors along I-45 and FM 2920, plus thousands of...",
+  "h1": "Grease Trap & Septic Services in Spring, TX",
+  "heroImg": "/jobs/hose-into-interceptor.webp",
+  "intro": "Spring runs the full spectrum — from Old Town Spring's historic restaurants to the high-traffic corridors along I-45 and FM 2920, plus thousands of homes on septic in unincorporated Harris and Montgomery County. Sewer Squad covers it all: grease trap cleaning for kitchens, grit trap and bay service for Spring's many car washes, and honest residential septic pumping. Our trucks are in Spring regularly — 24/7 service is available."
+ },
+ {
+  "slug": "cypress",
+  "city": "Cypress",
+  "metaTitle": "Grease Trap & Septic Services in Cypress TX | Sewer Squad",
+  "metaDesc": "The 290 corridor through Cypress has become one of the fastest-growing restaurant and retail strips in the region — Towne Lake, Fairfield, and...",
+  "h1": "Grease Trap & Septic Services in Cypress, TX",
+  "heroImg": "/jobs/night-emergency-service.webp",
+  "intro": "The 290 corridor through Cypress has become one of the fastest-growing restaurant and retail strips in the region — Towne Lake, Fairfield, and Bridgeland keep adding kitchens, car washes, and daycares, all with traps to maintain. Sewer Squad services Cypress with grease trap cleaning, grit trap pumping, and septic service for the area's many homes on private systems. Growth means new construction; ask us about getting new traps on a compliance schedule from day one."
+ },
+ {
+  "slug": "tomball",
+  "city": "Tomball",
+  "metaTitle": "Grease Trap & Septic Services in Tomball TX | Sewer Squad",
+  "metaDesc": "Tomball blends a historic downtown restaurant district with fast-growing commercial corridors along 249 — and plenty of surrounding acreage still on...",
+  "h1": "Grease Trap & Septic Services in Tomball, TX",
+  "heroImg": "/jobs/truck-parked-onsite.webp",
+  "intro": "Tomball blends a historic downtown restaurant district with fast-growing commercial corridors along 249 — and plenty of surrounding acreage still on septic. Sewer Squad provides Tomball with complete trap and septic service: grease traps for Old Town kitchens, grit traps for car washes on the highway, and residential septic pumping for homes from Tomball out to Pinehurst and Stagecoach. Small-town service standards, big-fleet capability."
+ },
+ {
+  "slug": "conroe",
+  "city": "Conroe",
+  "metaTitle": "Grease Trap & Septic Services in Conroe TX | Sewer Squad",
+  "metaDesc": "Conroe is booming — downtown's restaurant revival, the Lake Conroe hospitality corridor, and heavy growth along I-45 all mean more grease, more grit...",
+  "h1": "Grease Trap & Septic Services in Conroe, TX",
+  "heroImg": "/jobs/hose-across-lot.webp",
+  "intro": "Conroe is booming — downtown's restaurant revival, the Lake Conroe hospitality corridor, and heavy growth along I-45 all mean more grease, more grit, and more septic systems than ever. Sewer Squad serves Conroe and greater Montgomery County with grease trap cleaning, car wash pit service, hydro jetting, and septic tank pumping for lakeside and rural properties. Lake-area restaurants: ask about summer-season scheduling that keeps up with your busiest months."
+ },
+ {
+  "slug": "humble",
+  "city": "Humble",
+  "metaTitle": "Grease Trap & Septic Services in Humble TX | Sewer Squad",
+  "metaDesc": "Between Deerbrook Mall's restaurant ring, the FM 1960 corridor, and the businesses feeding traffic to Bush Intercontinental, Humble kitchens stay busy...",
+  "h1": "Grease Trap & Septic Services in Humble, TX",
+  "heroImg": "/jobs/team-and-fleet.webp",
+  "intro": "Between Deerbrook Mall's restaurant ring, the FM 1960 corridor, and the businesses feeding traffic to Bush Intercontinental, Humble kitchens stay busy — and their grease traps fill fast. Sewer Squad provides Humble with grease trap cleaning and repair, grit trap service, hydro jetting, and septic pumping for surrounding unincorporated areas. Airport-corridor hotels and restaurants: we schedule around your peak hours, not ours."
+ },
+ {
+  "slug": "kingwood",
+  "city": "Kingwood",
+  "metaTitle": "Grease Trap & Septic Services in Kingwood TX | Sewer Squad",
+  "metaDesc": "The Livable Forest has a full complement of restaurants, shopping-center kitchens, and schools tucked under its trees — plus surrounding communities on...",
+  "h1": "Grease Trap & Septic Services in Kingwood, TX",
+  "heroImg": "/jobs/truck-controls-onsite.webp",
+  "intro": "The Livable Forest has a full complement of restaurants, shopping-center kitchens, and schools tucked under its trees — plus surrounding communities on septic toward Porter and New Caney. Sewer Squad services Kingwood with grease trap cleaning, lint trap service, and septic pumping, all scheduled to keep noise and disruption to a minimum in this community that values its quiet. Documentation is always complete and inspection-ready."
+ },
+ {
+  "slug": "atascocita",
+  "city": "Atascocita",
+  "metaTitle": "Grease Trap & Septic Services in Atascocita TX | Sewer Squad",
+  "metaDesc": "Atascocita's stretch of FM 1960 has grown into a dense run of restaurants, car washes, daycares, and shopping centers serving one of Harris County's...",
+  "h1": "Grease Trap & Septic Services in Atascocita, TX",
+  "heroImg": "/jobs/hose-into-interceptor.webp",
+  "intro": "Atascocita's stretch of FM 1960 has grown into a dense run of restaurants, car washes, daycares, and shopping centers serving one of Harris County's biggest unincorporated communities. Sewer Squad keeps Atascocita traps clean and compliant — grease traps for the restaurant strips, grit traps and bays for the car washes, and septic service for nearby properties around Lake Houston. Unincorporated doesn't mean unregulated; county and TCEQ rules still apply, and our documentation covers you."
+ },
+ {
+  "slug": "baytown",
+  "city": "Baytown",
+  "metaTitle": "Grease Trap & Septic Services in Baytown TX | Sewer Squad",
+  "metaDesc": "Baytown works hard — refineries, the port, and the busy commercial strips along Garth Road that feed a workforce that eats out constantly. Sewer Squad...",
+  "h1": "Grease Trap & Septic Services in Baytown, TX",
+  "heroImg": "/jobs/night-emergency-service.webp",
+  "intro": "Baytown works hard — refineries, the port, and the busy commercial strips along Garth Road that feed a workforce that eats out constantly. Sewer Squad services Baytown's restaurants, gas stations, hotels, and industrial facilities with grease trap cleaning, grit trap pumping, hydro jetting, and 24/7 emergency response. Industrial-adjacent businesses face sharp compliance scrutiny; our manifests and licensed disposal keep your file airtight."
+ },
+ {
+  "slug": "pasadena",
+  "city": "Pasadena",
+  "cityPage": {
+   "to": "/services/grease-trap-pumping-pasadena",
+   "title": "Grease Trap Pumping in Pasadena, TX",
+   "desc": "Entire contents removed, never skimmed, plus how Pasadena trip tickets work."
+  },
+  "metaTitle": "Grease Trap & Septic Services in Pasadena TX | Sewer Squad",
+  "metaDesc": "Pasadena's mix of industry and neighborhood restaurants — from Fairmont Parkway's commercial growth to the taquerias and kitchens along Spencer and...",
+  "h1": "Grease Trap & Septic Services in Pasadena, TX",
+  "heroImg": "/jobs/truck-parked-onsite.webp",
+  "intro": "Pasadena's mix of industry and neighborhood restaurants — from Fairmont Parkway's commercial growth to the taquerias and kitchens along Spencer and Southmore — keeps our trucks busy year-round. Sewer Squad provides Pasadena with grease trap cleaning and repair, grit trap service, car wash pit cleaning, and hydro jetting, with the fast emergency response a hardworking city expects. Se habla español — call anytime."
+ },
+ {
+  "slug": "deer-park",
+  "city": "Deer Park",
+  "metaTitle": "Grease Trap & Septic Services in Deer Park TX | Sewer Squad",
+  "metaDesc": "Deer Park's Center Street corridor and the businesses serving the plants along Highway 225 depend on kitchens, car washes, and facilities that can't...",
+  "h1": "Grease Trap & Septic Services in Deer Park, TX",
+  "heroImg": "/jobs/hose-across-lot.webp",
+  "intro": "Deer Park's Center Street corridor and the businesses serving the plants along Highway 225 depend on kitchens, car washes, and facilities that can't afford downtime. Sewer Squad services Deer Park with grease and grit trap cleaning, hydro jetting, and emergency response around the clock. In a city built on industrial precision, we fit right in: on time, documented, done right the first time."
+ },
+ {
+  "slug": "la-porte",
+  "city": "La Porte",
+  "metaTitle": "Grease Trap & Septic Services in La Porte TX | Sewer Squad",
+  "metaDesc": "From Main Street's local kitchens to the businesses serving the Port of Houston's Barbours Cut and Bayport terminals, La Porte runs on operations that...",
+  "h1": "Grease Trap & Septic Services in La Porte, TX",
+  "heroImg": "/jobs/team-and-fleet.webp",
+  "intro": "From Main Street's local kitchens to the businesses serving the Port of Houston's Barbours Cut and Bayport terminals, La Porte runs on operations that keep moving. Sewer Squad provides La Porte with grease trap cleaning, grit trap service, and septic pumping for properties toward Morgan's Point and Shoreacres. Port-area schedules run early and late — so do we."
+ },
+ {
+  "slug": "channelview",
+  "city": "Channelview",
+  "metaTitle": "Grease Trap & Septic Service Channelview TX | Sewer Squad",
+  "metaDesc": "Channelview's stretch of I-10 East hums with truck stops, gas stations, restaurants, and industrial services — exactly the kinds of businesses whose...",
+  "h1": "Grease Trap & Septic Services in Channelview, TX",
+  "heroImg": "/jobs/truck-controls-onsite.webp",
+  "intro": "Channelview's stretch of I-10 East hums with truck stops, gas stations, restaurants, and industrial services — exactly the kinds of businesses whose grease and grit traps work overtime. Sewer Squad services Channelview and the Ship Channel communities with trap cleaning, hydro jetting, and septic pumping for surrounding unincorporated properties. High-traffic locations need tighter service intervals; we'll set the right schedule and keep it."
+ },
+ {
+  "slug": "pearland",
+  "city": "Pearland",
+  "metaTitle": "Grease Trap & Septic Services in Pearland TX | Sewer Squad",
+  "metaDesc": "Pearland's 288 corridor and Pearland Town Center have made it one of the region's hottest restaurant markets, while older sections and surrounding...",
+  "h1": "Grease Trap & Septic Services in Pearland, TX",
+  "heroImg": "/jobs/hose-into-interceptor.webp",
+  "intro": "Pearland's 288 corridor and Pearland Town Center have made it one of the region's hottest restaurant markets, while older sections and surrounding Brazoria County still run on septic. Sewer Squad covers both sides: grease trap cleaning and maintenance plans for Pearland's kitchens, grit trap service for its car washes, and honest septic pumping for area homes. Fast growth brings frequent inspections — our documentation keeps you ready."
+ },
+ {
+  "slug": "friendswood",
+  "city": "Friendswood",
+  "metaTitle": "Grease Trap & Septic Service Friendswood TX | Sewer Squad",
+  "metaDesc": "Friendswood's kitchens along FM 518 and FM 528 serve one of the area's most established communities — and its schools, daycares, and restaurants all...",
+  "h1": "Grease Trap & Septic Services in Friendswood, TX",
+  "heroImg": "/jobs/night-emergency-service.webp",
+  "intro": "Friendswood's kitchens along FM 518 and FM 528 serve one of the area's most established communities — and its schools, daycares, and restaurants all count on traps that quietly do their job. Sewer Squad provides Friendswood with grease trap cleaning, lint trap service, and septic pumping for properties on private systems toward the Galveston County side. Discreet scheduling and complete paperwork, every visit."
+ },
+ {
+  "slug": "league-city",
+  "city": "League City",
+  "metaTitle": "Grease Trap & Septic Service League City TX | Sewer Squad",
+  "metaDesc": "League City has quietly become one of the biggest cities in the region, and its restaurant growth along I-45 and FM 646 shows it. Sewer Squad services...",
+  "h1": "Grease Trap & Septic Services in League City, TX",
+  "heroImg": "/jobs/truck-parked-onsite.webp",
+  "intro": "League City has quietly become one of the biggest cities in the region, and its restaurant growth along I-45 and FM 646 shows it. Sewer Squad services League City with grease trap cleaning and repair, car wash grit trap pumping, hydro jetting, and septic service for surrounding Galveston County properties. From waterfront kitchens near the marinas to the new builds in Victory Lakes — one call, fully covered."
+ },
+ {
+  "slug": "webster-clear-lake",
+  "city": "Webster & Clear Lake",
+  "metaTitle": "Grease Trap & Septic Webster & Clear Lake TX | Sewer Squad",
+  "metaDesc": "The NASA Parkway and Bay Area Boulevard corridors pack one of the densest restaurant rows in greater Houston — Webster's \"restaurant row\" alone keeps...",
+  "h1": "Grease Trap & Septic Services in Webster & Clear Lake, TX",
+  "heroImg": "/jobs/hose-across-lot.webp",
+  "intro": "The NASA Parkway and Bay Area Boulevard corridors pack one of the densest restaurant rows in greater Houston — Webster's \"restaurant row\" alone keeps grease haulers busy full-time. Sewer Squad services Webster, Clear Lake, Nassau Bay, and Seabrook with grease trap cleaning, hydro jetting, and grit trap service, with scheduling that works around lunch rushes and tourist-season weekends near the water."
+ },
+ {
+  "slug": "missouri-city",
+  "city": "Missouri City",
+  "metaTitle": "Grease Trap & Septic Service Missouri City TX | Sewer Squad",
+  "metaDesc": "Missouri City's kitchens along Highway 6 and Texas Parkway — plus its schools, daycares, and shopping centers — all depend on grease traps that stay...",
+  "h1": "Grease Trap & Septic Services in Missouri City, TX",
+  "heroImg": "/jobs/team-and-fleet.webp",
+  "intro": "Missouri City's kitchens along Highway 6 and Texas Parkway — plus its schools, daycares, and shopping centers — all depend on grease traps that stay serviced and documented. Sewer Squad covers Missouri City and neighboring Fort Bend communities with grease trap cleaning, lint trap service, and hydro jetting. Multi-location operators along the Highway 6 corridor: ask about consolidated scheduling across your sites."
+ },
+ {
+  "slug": "stafford",
+  "city": "Stafford",
+  "metaTitle": "Grease Trap & Septic Services in Stafford TX | Sewer Squad",
+  "metaDesc": "Stafford's business-friendly reputation has filled it with restaurants, industrial kitchens, and commercial facilities along US 90A and Murphy Road....",
+  "h1": "Grease Trap & Septic Services in Stafford, TX",
+  "heroImg": "/jobs/truck-controls-onsite.webp",
+  "intro": "Stafford's business-friendly reputation has filled it with restaurants, industrial kitchens, and commercial facilities along US 90A and Murphy Road. Sewer Squad serves Stafford with grease and grit trap cleaning, hydro jetting, and maintenance plans that keep multi-tenant commercial properties compliant. Property managers appreciate our consolidated documentation — one report covers every trap on your site."
+ },
+ {
+  "slug": "richmond-rosenberg",
+  "city": "Richmond & Rosenberg",
+  "metaTitle": "Grease Trap & Septic Richmond & Rosenberg TX | Sewer Squad",
+  "metaDesc": "Fort Bend's twin cities are growing fast — historic downtown Rosenberg's restaurant revival, Richmond's new corridors along 359 and the Grand Parkway...",
+  "h1": "Grease Trap & Septic Services in Richmond & Rosenberg, TX",
+  "heroImg": "/jobs/hose-into-interceptor.webp",
+  "intro": "Fort Bend's twin cities are growing fast — historic downtown Rosenberg's restaurant revival, Richmond's new corridors along 359 and the Grand Parkway, and thousands of surrounding acres still on septic. Sewer Squad provides Richmond and Rosenberg with grease trap cleaning, car wash grit trap service, and septic tank pumping for rural and semi-rural properties across Fort Bend County. New development means new traps; we'll get yours on schedule from the start."
+ },
+ {
+  "slug": "fulshear",
+  "city": "Fulshear",
+  "metaTitle": "Grease Trap & Septic Services in Fulshear TX | Sewer Squad",
+  "metaDesc": "One of the fastest-growing cities in Texas, Fulshear is adding restaurants and retail along FM 1093 and the Grand Parkway faster than anyone can count...",
+  "h1": "Grease Trap & Septic Services in Fulshear, TX",
+  "heroImg": "/jobs/night-emergency-service.webp",
+  "intro": "One of the fastest-growing cities in Texas, Fulshear is adding restaurants and retail along FM 1093 and the Grand Parkway faster than anyone can count — while much of the surrounding area remains on septic. Sewer Squad serves Fulshear with grease trap cleaning for its new kitchens and septic pumping, cleaning, and repairs for homes and businesses from Fulshear out to Simonton and Wallis. Get your new facility on a compliance schedule from day one."
+ },
+ {
+  "slug": "magnolia",
+  "city": "Magnolia",
+  "metaTitle": "Grease Trap & Septic Services in Magnolia TX | Sewer Squad",
+  "metaDesc": "Magnolia sits where suburban growth meets the country — new restaurants and car washes along FM 1488, with wide stretches of acreage homes on septic in...",
+  "h1": "Grease Trap & Septic Services in Magnolia, TX",
+  "heroImg": "/jobs/truck-parked-onsite.webp",
+  "intro": "Magnolia sits where suburban growth meets the country — new restaurants and car washes along FM 1488, with wide stretches of acreage homes on septic in every direction. Sewer Squad covers both: grease and grit trap service for Magnolia's commercial corridor, and dependable septic tank pumping and repairs for properties across western Montgomery County. Rural roads and long driveways are no problem — our trucks reach tanks others won't."
+ },
+ {
+  "slug": "willis",
+  "city": "Willis",
+  "metaTitle": "Grease Trap & Septic Services in Willis TX | Sewer Squad",
+  "metaDesc": "North of Conroe on I-45, Willis serves Lake Conroe's north shore and a fast-growing residential base — much of it on septic. Sewer Squad provides...",
+  "h1": "Grease Trap & Septic Services in Willis, TX",
+  "heroImg": "/jobs/hose-across-lot.webp",
+  "intro": "North of Conroe on I-45, Willis serves Lake Conroe's north shore and a fast-growing residential base — much of it on septic. Sewer Squad provides Willis with septic tank pumping, cleaning, and repairs, plus grease trap service for the restaurants and kitchens along the interstate and around the lake. Lakeside systems work hard in summer; a pre-season pump-out prevents mid-July disasters."
+ },
+ {
+  "slug": "alvin",
+  "city": "Alvin",
+  "metaTitle": "Grease Trap & Septic Services in Alvin TX | Sewer Squad",
+  "metaDesc": "Alvin keeps one foot in town and one in the country — a working downtown with restaurants and businesses along Highway 6 and Highway 35, surrounded by...",
+  "h1": "Grease Trap & Septic Services in Alvin, TX",
+  "heroImg": "/jobs/team-and-fleet.webp",
+  "intro": "Alvin keeps one foot in town and one in the country — a working downtown with restaurants and businesses along Highway 6 and Highway 35, surrounded by Brazoria County acreage largely on septic. Sewer Squad serves Alvin with grease trap cleaning for its kitchens and thorough septic pumping and repairs for rural properties from Alvin toward Manvel, Rosharon, and Liverpool. Honest assessments, fair prices, licensed disposal — every job."
+ },
+ {
+  "slug": "angleton",
+  "city": "Angleton",
+  "metaTitle": "Grease Trap & Septic Services in Angleton TX | Sewer Squad",
+  "metaDesc": "As the Brazoria County seat, Angleton anchors a wide rural region where septic systems outnumber sewer connections. Sewer Squad provides Angleton with...",
+  "h1": "Grease Trap & Septic Services in Angleton, TX",
+  "heroImg": "/jobs/truck-controls-onsite.webp",
+  "intro": "As the Brazoria County seat, Angleton anchors a wide rural region where septic systems outnumber sewer connections. Sewer Squad provides Angleton with residential and commercial septic pumping, cleaning, and repairs, plus grease trap service for restaurants and institutional kitchens along Highway 288 and Velasco Street. County properties with older tanks: we locate, uncover, assess, and service systems of every age."
+ },
+ {
+  "slug": "texas-city",
+  "city": "Texas City",
+  "metaTitle": "Grease Trap & Septic Services in Texas City TX | Sewer Squad",
+  "metaDesc": "Texas City's refineries and port drive a hardworking local economy — and its restaurants, gas stations, and hotels along Palmer Highway and the Emmett...",
+  "h1": "Grease Trap & Septic Services in Texas City, TX",
+  "heroImg": "/jobs/hose-into-interceptor.webp",
+  "intro": "Texas City's refineries and port drive a hardworking local economy — and its restaurants, gas stations, and hotels along Palmer Highway and the Emmett Lowry Expressway serve it around the clock. Sewer Squad provides Texas City and La Marque with grease trap cleaning, grit trap pumping, hydro jetting, and 24/7 emergency response. Industrial-town standards apply here: on time, documented, safe, done right."
+ },
+ {
+  "slug": "galveston",
+  "city": "Galveston",
+  "metaTitle": "Grease Trap & Septic Services in Galveston TX | Sewer Squad",
+  "metaDesc": "Island kitchens work harder than most — Strand district restaurants, seawall seafood houses, and hotel kitchens that swell to double volume every...",
+  "h1": "Grease Trap & Septic Services in Galveston, TX",
+  "heroImg": "/jobs/night-emergency-service.webp",
+  "intro": "Island kitchens work harder than most — Strand district restaurants, seawall seafood houses, and hotel kitchens that swell to double volume every summer weekend. Sewer Squad services Galveston with grease trap cleaning and maintenance plans built around tourist season, plus hydro jetting for the island's older drain lines. Salt air and sand are tough on infrastructure; regular trap service is the cheapest protection your kitchen can buy. We cross the causeway year-round — including for emergencies."
+ }
+]

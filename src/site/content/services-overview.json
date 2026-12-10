@@ -1,0 +1,114 @@
+[
+ {
+  "id": "grease-trap",
+  "slug": "emergency-grease-trap-cleaning-houston",
+  "title": "Emergency Grease Trap Cleaning",
+  "meta": "Sun-Sat open 24 hours · Indoor / Outdoor / All Sizes",
+  "img": "/grease_trap_cleaning.webp",
+  "description": "Built-up grease, sludge, and food solids block flow and cause failed health inspections. Our technicians pump, clean, and inspect every trap — indoor and outdoor — leaving it fully restored.",
+  "bullets": [
+   "Complete pump-out of all solids and FOG",
+   "Interior scrub and baffle inspection",
+   "Compliance documentation provided",
+   "Odor neutralisation after every service"
+  ]
+ },
+ {
+  "id": "grit-trap",
+  "slug": "grit-trap-cleaning-houston",
+  "title": "Grit Trap Cleaning",
+  "meta": "Sand / Sediment / All Sizes",
+  "img": "/grit_trap_cleaning.webp",
+  "description": "Sand, grit, and sediment settle in grit traps and gradually restrict your drainage. Left unchecked they damage pumps and pipes. We remove all buildup and restore full flow fast.",
+  "bullets": [
+   "Full excavation of sediment and debris",
+   "Inlet and outlet pipe inspection",
+   "Volume measurement and service log",
+   "Compliant waste disposal included"
+  ]
+ },
+ {
+  "id": "septic-tank",
+  "slug": "septic-tank-pumping-houston",
+  "title": "Septic Tank Pumping",
+  "meta": "Residential / Commercial",
+  "img": "/sewer_squad_septic.webp",
+  "description": "Overdue septic systems back up without warning — the cost of cleanup is far worse than a scheduled pump-out. We service both residential and commercial tanks using high-capacity equipment.",
+  "bullets": [
+   "Full tank pump-out using commercial vacuum trucks",
+   "Tank condition and lid inspection",
+   "Effluent filter cleaning",
+   "Recommended service interval provided"
+  ]
+ },
+ {
+  "id": "lint-trap",
+  "slug": "lint-trap-cleaning-houston",
+  "title": "Lint Trap Cleaning",
+  "meta": "Laundry / Fire Safety",
+  "img": "/lint_trap_cleaning.webp",
+  "description": "Lint-clogged traps are a fire hazard and a drainage problem. Commercial laundry facilities require regular cleaning to meet safety codes and keep water flowing freely through the system.",
+  "bullets": [
+   "Lint trap pump-out and scrub-down",
+   "Drain line flush after cleaning",
+   "Fire-safety compliance check",
+   "Service record for your inspection file"
+  ]
+ },
+ {
+  "id": "hydro-jetting",
+  "slug": "hydro-jetting-houston",
+  "title": "Hydro Jetting & Line Clearing",
+  "meta": "High-Pressure / Stubborn Buildup",
+  "img": "/Hydrojet nozzle inside industrial pipe.webp",
+  "description": "When a regular snake won't cut through years of grease and scale, hydro jetting does. We push 4,000 PSI of water through your lines to obliterate blockages and restore full pipe capacity.",
+  "bullets": [
+   "Up to 4,000 PSI high-pressure line cleaning",
+   "Effective on grease, scale, and root intrusion",
+   "Camera inspection available before & after",
+   "Suitable for all commercial pipe sizes"
+  ]
+ },
+ {
+  "id": "maintenance-plans",
+  "slug": "grease-trap-maintenance-plans",
+  "title": "Maintenance Plans",
+  "meta": "Recurring / Scheduled / Compliant",
+  "img": "/maintenance_plans.webp",
+  "description": "Stop reacting to clogs and start preventing them. A recurring maintenance plan keeps your traps serviced on schedule — so you're always inspection-ready and never shut down by a backup.",
+  "bullets": [
+   "Monthly, quarterly, or custom schedules",
+   "Priority emergency response for plan members",
+   "Digital service logs and compliance reports",
+   "No-surprise flat-rate pricing"
+  ]
+ },
+ {
+  "id": "used-cooking-oil",
+  "slug": "used-cooking-oil-houston",
+  "title": "Used Cooking Oil Pickup",
+  "meta": "Sun-Sat open 24 hours · Fryer Oil / Restaurants / Commercial Kitchens",
+  "img": "/Industrial%20kitchen%20in%20cool%20ambiance.webp",
+  "description": "Keep fryer oil out of the sink, the dumpster, and the grease trap. We pick up used cooking oil from restaurants and commercial kitchens across Greater Houston, as a service separate from grease trap pumping.",
+  "bullets": [
+   "Pickup of used cooking oil from commercial kitchens",
+   "One-time collection or recurring pickups",
+   "A pickup time set when you call",
+   "Separate from grease trap and interceptor pumping"
+  ]
+ },
+ {
+  "id": "pipe-camera-inspection",
+  "slug": "pipe-camera-inspection-houston",
+  "title": "Pipe Camera Inspection",
+  "meta": "Sun-Sat open 24 hours · Drain Lines / Sewer Lines / Camera",
+  "img": "/svc_pipe_camera_hero.webp",
+  "description": "See inside commercial drain and sewer lines before and after hydro jetting. We look for grease buildup, roots and blockages for restaurants, car washes, hotels, gas stations and laundromats.",
+  "bullets": [
+   "A camera look inside commercial drain and sewer lines",
+   "Grease buildup, roots and blockages",
+   "Before and after hydro jetting",
+   "Lease and purchase checks for restaurants"
+  ]
+ }
+]
