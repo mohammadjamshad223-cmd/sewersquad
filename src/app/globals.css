@@ -8,7 +8,8 @@
  * --accent-strong (5.2:1). White text on the bright green fails contrast, so it is never used.
  */
 @layer base {
-  :root {
+  /* .theme-light keeps the public website light even when the device is in dark mode. */
+  :root, .theme-light {
     --brand: 212 100% 17%;           /* #002957 */
     --brand-strong: 212 100% 12%;    /* #001D3F */
     --brand-soft: 213 48% 95%;       /* #EEF3F9 */
