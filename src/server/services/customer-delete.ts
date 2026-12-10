@@ -66,3 +66,52 @@ export async function removeDuplicateCustomer(actor: Actor, organizationId: stri
     { timeout: 30_000 },
   );
 }
+
+const JOB_REASON = "Duplicate entry — job removed";
+
+/** What removing a duplicate job would affect, for the confirmation dialog. */
+export async function jobRemovalPreview(jobId: string) {
+  const invoices = await prisma.invoice.findMany({ where: { jobId, status: { not: "VOID" } }, select: { invoiceNumber: true, _count: { select: { allocations: true } } } });
+  return {
+    invoicesToVoid: invoices.filter((i) => i._count.allocations === 0).map((i) => i.invoiceNumber),
+    invoicesKept: invoices.filter((i) => i._count.allocations > 0).map((i) => i.invoiceNumber),
+  };
+}
+
+/**
+ * Remove a job entered by mistake (e.g. a duplicate), even one already completed. The job becomes
+ * Cancelled so its gallons, load and stats drop out; its manifest is voided (kept, never erased);
+ * its unpaid invoices are voided. Invoices with payments on them, and the payments, are left alone.
+ */
+export async function removeDuplicateJob(actor: Actor, jobId: string, confirmJobNumber: string) {
+  assertStaffActor(actor, "jobs.write");
+  assertStaffActor(actor, "settings.write");
+  return prisma.$transaction(
+    async (tx) => {
+      const job = await tx.job.findUnique({ where: { id: jobId } });
+      if (!job) throw notFound();
+      if (job.status === "CANCELLED") throw badRequest("This job is already cancelled.");
+      if (confirmJobNumber.trim().toUpperCase() !== job.jobNumber.toUpperCase()) throw badRequest(`Type the job number exactly (${job.jobNumber}) to confirm.`);
+      const now = new Date();
+      await tx.disposalLoadAllocation.deleteMany({ where: { jobId } });
+      await tx.job.update({ where: { id: jobId }, data: { status: "CANCELLED", cancellationReason: JOB_REASON, loadClearedAt: now, updatedById: actor.userId } });
+      await tx.jobStatusEvent.create({ data: { jobId, fromStatus: job.status, toStatus: "CANCELLED", actorId: actor.userId, note: JOB_REASON } });
+      await tx.jobAssignment.updateMany({ where: { jobId, endedAt: null }, data: { endedAt: now } });
+      const manifests = await tx.manifest.updateMany({ where: { jobId, status: { not: "VOIDED" } }, data: { status: "VOIDED", voidedAt: now, voidReason: JOB_REASON } });
+      const unpaid = await tx.invoice.findMany({ where: { jobId, status: { not: "VOID" }, allocations: { none: {} } }, select: { id: true } });
+      await tx.invoice.updateMany({ where: { id: { in: unpaid.map((i) => i.id) } }, data: { status: "VOID", voidedAt: now, voidReason: JOB_REASON, balanceCents: 0 } });
+      await audit(tx, {
+        actorId: actor.userId,
+        action: "job.remove_duplicate",
+        entityType: "Job",
+        entityId: jobId,
+        organizationId: job.organizationId,
+        before: { status: job.status },
+        after: { status: "CANCELLED", manifestsVoided: manifests.count, invoicesVoided: unpaid.length },
+        reason: JOB_REASON,
+      });
+      return { jobNumber: job.jobNumber };
+    },
+    { timeout: 30_000 },
+  );
+}
