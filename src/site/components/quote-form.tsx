@@ -6,7 +6,7 @@ import { CheckCircle2, Loader2, Phone, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { company, telHref } from "@/site/config";
 
-const SMS_FINE_PRINT = "Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.";
+export const SMS_FINE_PRINT = "Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.";
 const ATTRIBUTION_KEYS = ["gclid", "gbraid", "wbraid", "fbclid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 
 declare global {
@@ -115,14 +115,7 @@ export function QuoteForm({ location, services, defaultService = "", submitLabel
       </div>
       <fieldset className={cn("grid gap-3 border-t pt-4 text-sm leading-relaxed", dark ? "border-white/15" : "border-site-line", small)}>
         <legend className="sr-only">Text message consent (optional)</legend>
-        <label className="flex cursor-pointer items-start gap-3">
-          <input type="checkbox" name="smsService" className="mt-1 size-4 shrink-0 accent-site-green" />
-          <span><strong className={dark ? "text-white" : "text-site-ink"}>I agree to receive service-related text messages</strong> from {company.name} at the phone number provided, such as quote follow-ups, appointment reminders and service updates. {SMS_FINE_PRINT}</span>
-        </label>
-        <label className="flex cursor-pointer items-start gap-3">
-          <input type="checkbox" name="smsMarketing" className="mt-1 size-4 shrink-0 accent-site-green" />
-          <span><strong className={dark ? "text-white" : "text-site-ink"}>I agree to receive marketing text messages</strong> from {company.name} at the phone number provided, such as special offers and promotions. {SMS_FINE_PRINT}</span>
-        </label>
+        <SmsConsent dark={dark} />
         <p className="text-xs">
           By submitting this form, you agree to our <Link href="/privacy-policy" className="underline underline-offset-2">Privacy Policy</Link> and <Link href="/terms" className="underline underline-offset-2">Terms & Conditions</Link>.
         </p>
@@ -142,5 +135,21 @@ export function QuoteForm({ location, services, defaultService = "", submitLabel
         </a>
       </div>
     </form>
+  );
+}
+
+/** The text-message consent checkboxes (field names smsService and smsMarketing), shared by every website form. */
+export function SmsConsent({ dark }: { dark?: boolean }) {
+  return (
+    <>
+      <label className="flex cursor-pointer items-start gap-3">
+        <input type="checkbox" name="smsService" className="mt-1 size-4 shrink-0 accent-site-green" />
+        <span><strong className={dark ? "text-white" : "text-site-ink"}>I agree to receive service-related text messages</strong> from {company.name} at the phone number provided, such as quote follow-ups, appointment reminders and service updates. {SMS_FINE_PRINT}</span>
+      </label>
+      <label className="flex cursor-pointer items-start gap-3">
+        <input type="checkbox" name="smsMarketing" className="mt-1 size-4 shrink-0 accent-site-green" />
+        <span><strong className={dark ? "text-white" : "text-site-ink"}>I agree to receive marketing text messages</strong> from {company.name} at the phone number provided, such as special offers and promotions. {SMS_FINE_PRINT}</span>
+      </label>
+    </>
   );
 }

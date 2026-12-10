@@ -5,6 +5,7 @@ import { SiteFooter } from "@/site/components/footer";
 import { PreviewBanner } from "@/site/components/preview-banner";
 import { Pumpy } from "@/components/assistant/pumpy";
 import { MobileCallBar } from "@/site/components/call-bar";
+import { OfferCard, OfferStrip } from "@/site/components/offer";
 import { mainNav } from "@/site/nav";
 import { SITE_URL, company } from "@/site/config";
 
@@ -27,11 +28,13 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className={`${display.variable} theme-light flex min-h-screen flex-col bg-white pb-[76px] md:pb-0 font-sans text-site-text antialiased [color-scheme:light]`}>
       <script dangerouslySetInnerHTML={{ __html: GTM }} />
+      <OfferStrip />
       <SiteHeader nav={mainNav} />
       <main id="main" className="flex-1">{children}</main>
       <SiteFooter />
       <PreviewBanner />
       <Pumpy audience="visitor" className="bottom-[88px] md:bottom-4" />
+      <OfferCard />
       <MobileCallBar />
     </div>
   );
