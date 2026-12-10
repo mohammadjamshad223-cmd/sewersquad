@@ -24,6 +24,11 @@ ${industries.map((i) => `- ${i.name}: /industries/${i.slug}`).join("\n")}
 - Compliance guides: /resources
 ${resources.map((r) => `- ${r.name}: /resources/${r.slug}`).join("\n")}
 
+## Compliance guides (published on the website)
+${resources
+  .map((r) => `### ${r.h1}\n${r.blocks.map((b) => (b.type === "list" ? b.items.map((i) => `- ${strip(i)}`).join("\n") : b.type === "heading" ? `#### ${strip(b.text)}` : strip(b.text))).join("\n")}`)
+  .join("\n\n")}
+
 ## Published answers
 ${[...services.flatMap((s) => s.faqs), ...resources.flatMap((r) => r.faqs), ...contactFaqs]
   .map((f) => `Q: ${strip(f.q)}\nA: ${strip(f.a)}`)
