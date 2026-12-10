@@ -11,7 +11,7 @@ Sewer Squad is a Houston-area liquid waste hauler. Services offered in the porta
 - Grease trap pumping and grease interceptor pumping (restaurants, cafeterias, food trucks with traps, gas stations with kitchens)
 - Grit trap cleaning (car washes, auto shops, detail shops)
 - Lint trap cleaning (laundromats and commercial laundries)
-- Septic tank pumping
+- Septic tank pumping, cleaning and repairs for homes and businesses
 - Lift station service, hydro jetting and drain line cleaning
 - Trap inspections
 Every pump-out gets a waste manifest (the paperwork that proves where the waste went). Customers can see their manifests, invoices and service history in the customer portal.
