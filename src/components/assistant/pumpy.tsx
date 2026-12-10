@@ -6,13 +6,21 @@ import { ArrowUp, RotateCcw, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Turn = { role: "user" | "assistant"; text: string };
-export type PumpyAudience = "staff" | "driver" | "customer";
+export type PumpyAudience = "staff" | "driver" | "customer" | "visitor";
 
 const AVATAR = "/brand/pumpy.png";
 const STORE = "ss-pumpy-chat";
 const HINT_KEY = "ss-pumpy-hint-closed";
+/** Website visitors talk to a public, read-nothing Pumpy; signed-in people to the portal one. */
+const ENDPOINT = (a: PumpyAudience) => (a === "visitor" ? "/api/site/chat" : "/api/assistant");
+const MAX_LEN = (a: PumpyAudience) => (a === "visitor" ? 2000 : 4000);
 
 const COPY: Record<PumpyAudience, { hint: string; hello: string; suggestions: string[] }> = {
+  visitor: {
+    hint: "Hi, I'm Pumpy! 👋 Got a question about grease traps, grit traps, septic or compliance? Ask me.",
+    hello: "Hi! I'm Pumpy from Sewer Squad. Ask me about our services, how often your trap needs pumping, or Houston grease trap rules. I can also help you request a quote.",
+    suggestions: ["How often should my grease trap be pumped?", "Do you serve my area?", "What does a grease trap inspection check?", "How do I get a quote?"],
+  },
   customer: {
     hint: "Hi, I'm Pumpy! 👋 Ask me anything about Sewer Squad — your services, invoices, or grease, grit, lint and septic questions.",
     hello: "Hi! I'm Pumpy from Sewer Squad. Ask me about your upcoming services, invoices, or anything about grease traps, grit traps, lint traps and septic.",
@@ -120,13 +128,13 @@ export function Pumpy({ audience, className }: { audience: PumpyAudience; classN
   const inputRef = React.useRef<HTMLTextAreaElement>(null);
 
   React.useEffect(() => {
-    setTurns(read<Turn[]>(STORE, () => sessionStorage, []));
+    setTurns(read<Turn[]>(`${STORE}-${audience}`, () => sessionStorage, []));
     if (!read(HINT_KEY, () => localStorage, false)) {
       const t = setTimeout(() => setHint(true), 1200);
       return () => clearTimeout(t);
     }
-  }, []);
-  React.useEffect(() => write(STORE, () => sessionStorage, turns.slice(-30)), [turns]);
+  }, [audience]);
+  React.useEffect(() => write(`${STORE}-${audience}`, () => sessionStorage, turns.slice(-(audience === "visitor" ? 18 : 30))), [turns, audience]);
   React.useEffect(() => {
     if (open) {
       endRef.current?.scrollIntoView({ block: "end" });
@@ -142,13 +150,13 @@ export function Pumpy({ audience, className }: { audience: PumpyAudience; classN
   async function send(text: string) {
     const q = text.trim();
     if (!q || busy) return;
-    const next = [...turns, { role: "user" as const, text: q.slice(0, 4000) }];
+    const next = [...turns, { role: "user" as const, text: q.slice(0, MAX_LEN(audience)) }];
     setTurns(next);
     setDraft("");
     setError(null);
     setBusy(true);
     try {
-      const res = await fetch("/api/assistant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: next.slice(-20) }) });
+      const res = await fetch(ENDPOINT(audience), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: next.slice(-19) }) });
       const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string };
       if (!res.ok || !data.reply) throw new Error(data.error || "Pumpy couldn't answer right now. Try again in a moment.");
       setTurns([...next, { role: "assistant", text: data.reply }]);
@@ -210,7 +218,7 @@ export function Pumpy({ audience, className }: { audience: PumpyAudience; classN
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(draft); } }}
               rows={1}
-              maxLength={4000}
+              maxLength={MAX_LEN(audience)}
               placeholder="Ask Pumpy…"
               aria-label="Your question"
               className="max-h-28 min-h-10 flex-1 resize-none rounded-xl border bg-background px-3 py-2 text-[14px] outline-none focus:ring-2 focus:ring-brand/40"

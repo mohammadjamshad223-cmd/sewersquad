@@ -3,6 +3,7 @@ import { Urbanist } from "next/font/google";
 import { SiteHeader } from "@/site/components/header";
 import { SiteFooter } from "@/site/components/footer";
 import { PreviewBanner } from "@/site/components/preview-banner";
+import { Pumpy } from "@/components/assistant/pumpy";
 import { mainNav } from "@/site/nav";
 import { SITE_URL, company } from "@/site/config";
 
@@ -23,12 +24,13 @@ const GTM = `(function(w,d,s,l,i){if(location.hostname!=='www.sewersquadservices
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${display.variable} flex min-h-screen flex-col bg-white font-sans text-site-text antialiased [color-scheme:light]`}>
+    <div className={`${display.variable} theme-light flex min-h-screen flex-col bg-white font-sans text-site-text antialiased [color-scheme:light]`}>
       <script dangerouslySetInnerHTML={{ __html: GTM }} />
       <SiteHeader nav={mainNav} />
       <main id="main" className="flex-1">{children}</main>
       <SiteFooter />
       <PreviewBanner />
+      <Pumpy audience="visitor" />
     </div>
   );
 }
