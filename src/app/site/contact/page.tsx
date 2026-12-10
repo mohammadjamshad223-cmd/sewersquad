@@ -1,7 +1,7 @@
-import { Clock, Mail, MapPin, Phone, Star, Tag, UserRound } from "lucide-react";
+import { Clock, Mail, MapPin, MessageSquareText, Phone, Star, Tag, UserRound } from "lucide-react";
 import { Container, FaqList, JsonLd, SectionHead } from "@/site/components/ui";
 import { QuoteForm } from "@/site/components/quote-form";
-import { PORTAL_LOGIN, abs, company, directionsUrl, telHref } from "@/site/config";
+import { PORTAL_LOGIN, abs, company, directionsUrl, smsHref, telHref } from "@/site/config";
 import { contactFaqs, serviceOptions } from "@/site/content";
 import { breadcrumbSchema, faqSchema, localBusiness, pageMeta } from "@/site/schema";
 
@@ -15,6 +15,7 @@ export default function ContactPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }];
   const items = [
     { icon: Phone, label: "Call us", value: company.phoneDisplay, href: telHref },
+    { icon: MessageSquareText, label: "Text us", value: company.phoneDisplay, href: smsHref },
     { icon: Mail, label: "Email us", value: company.email, href: `mailto:${company.email}` },
     { icon: Clock, label: "Business hours", value: "Sun–Sat, open 24 hours" },
     { icon: MapPin, label: "Office & service area", value: `${company.address.street}, ${company.address.city}, ${company.address.region} ${company.address.postalCode}`, href: directionsUrl },

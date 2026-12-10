@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Btn, CallBtn, Container, JsonLd, SectionHead } from "@/site/components/ui";
+import { Btn, CallBtn, TextBtn, Container, JsonLd, SectionHead } from "@/site/components/ui";
 import { PageHero } from "@/site/components/page-hero";
 import { CtaBanner } from "@/site/components/cta-banner";
 import { whoWeServe, whoWeServeValues } from "@/site/content";
@@ -69,6 +69,7 @@ export default function WhoWeServePage() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <Btn href="/contact" variant="navy">Contact Us</Btn>
             <CallBtn />
+            <TextBtn />
           </div>
         </Container>
       </section>

@@ -27,6 +27,8 @@ export const company = {
 } as const;
 
 export const telHref = `tel:${company.phoneTel}`;
+/** The office number takes texts too. The "?&body=" form prefills the message on both iPhone and Android. */
+export const smsHref = `sms:${company.phoneTel}?&body=${encodeURIComponent("Hi Sewer Squad! I have a question about service: ")}`;
 export const addressLine = `${company.address.street}, ${company.address.city}, ${company.address.region} ${company.address.postalCode}`;
 export const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${company.name}, ${addressLine}`)}`;
 export const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path === "/" ? "" : path}`);

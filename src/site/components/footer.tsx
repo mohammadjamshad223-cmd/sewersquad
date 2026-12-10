@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Clock, Mail, MapPin, Phone, Star, UserRound } from "lucide-react";
-import { PORTAL_LOGIN, addressLine, company, directionsUrl, telHref } from "@/site/config";
+import { Clock, Mail, MapPin, MessageSquareText, Phone, Star, UserRound } from "lucide-react";
+import { PORTAL_LOGIN, addressLine, company, directionsUrl, smsHref, telHref } from "@/site/config";
 import { cities, industries, resources, services, socials } from "@/site/content";
 
 export function SiteFooter() {
@@ -17,9 +17,10 @@ export function SiteFooter() {
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
             Sewer Squad services grease traps, grit traps, lint traps, and septic tanks — for commercial kitchens, facilities, and homeowners who need it done right.
           </p>
-          <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/70">For emergency overflow, grease backup, or pre-inspection needs, call directly for the fastest response.</p>
+          <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/70">For emergency overflow, grease backup, or pre-inspection needs, call or text us directly for the fastest response.</p>
           <ul className="mt-5 grid gap-2.5 text-sm text-white/80">
-            <li><a href={telHref} className="inline-flex items-center gap-2 hover:text-site-lime"><Phone className="size-4 text-site-lime" aria-hidden /> {company.phoneDisplay}</a></li>
+            <li><a href={telHref} className="inline-flex items-center gap-2 hover:text-site-lime"><Phone className="size-4 text-site-lime" aria-hidden /> Call {company.phoneDisplay}</a></li>
+            <li><a href={smsHref} className="inline-flex items-center gap-2 hover:text-site-lime"><MessageSquareText className="size-4 text-site-lime" aria-hidden /> Text {company.phoneDisplay}</a></li>
             <li><a href={`mailto:${company.email}`} className="inline-flex items-center gap-2 hover:text-site-lime"><Mail className="size-4 text-site-lime" aria-hidden /> {company.email}</a></li>
             <li><a href={directionsUrl} target="_blank" rel="noopener" className="inline-flex items-start gap-2 hover:text-site-lime"><MapPin className="mt-0.5 size-4 shrink-0 text-site-lime" aria-hidden /> {addressLine}</a></li>
             <li className="inline-flex items-center gap-2"><Clock className="size-4 text-site-lime" aria-hidden /> Open 24 hours, 7 days a week</li>

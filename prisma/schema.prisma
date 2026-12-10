@@ -1885,6 +1885,7 @@ model Lead {
   createdAt          DateTime       @default(now())
   updatedAt          DateTime       @updatedAt
   activities         LeadActivity[]
+  websiteChat        WebsiteChat?
 
   @@index([status, receivedAt])
   @@index([email])
@@ -2046,4 +2047,31 @@ model CallAttempt {
   calledAt DateTime      @default(now())
 
   @@index([entryId, calledAt])
+}
+
+/// A conversation with Pumpy on the public website. Saved so staff can follow up with visitors.
+model WebsiteChat {
+  id            String   @id @default(uuid()) @db.Uuid
+  /// Random id the visitor's browser makes for each conversation.
+  chatKey       String   @unique
+  startedAt     DateTime @default(now())
+  lastMessageAt DateTime @default(now())
+  /// Website page the conversation started on.
+  page          String?
+  ip            String?
+  userAgent     String?
+  /// [{ role: "user" | "assistant", text, at }]
+  turns         Json     @default("[]")
+  messageCount  Int      @default(0)
+  /// Rough grease trap estimates Pumpy gave in this conversation.
+  estimates     Json     @default("[]")
+  name          String?
+  phone         String?
+  email         String?
+  business      String?
+  /// Set once the visitor leaves contact details: the lead created for follow-up.
+  leadId        String?  @unique @db.Uuid
+  lead          Lead?    @relation(fields: [leadId], references: [id], onDelete: SetNull)
+
+  @@index([lastMessageAt])
 }

@@ -3,11 +3,12 @@ import { sitemapEntries, sitemapXml } from "@/site/sitemap";
 import { pageMeta } from "@/site/schema";
 
 describe("website sitemap", () => {
-  it("keeps every page from the old site (69 URLs, no duplicates)", () => {
+  it("keeps every page from the old site plus the client portal page (70 URLs, no duplicates)", () => {
     const paths = sitemapEntries().map((e) => e.path);
-    expect(paths).toHaveLength(69);
-    expect(new Set(paths).size).toBe(69);
+    expect(paths).toHaveLength(70);
+    expect(new Set(paths).size).toBe(70);
     expect(paths).toContain("/services/grease-trap-pumping-katy");
+    expect(paths).toContain("/client-portal");
   });
 
   it("uses the www address, like the old sitemap", () => {

@@ -16,6 +16,7 @@ Existing customers can sign in to the Client Portal at https://portal.sewersquad
 
 ## Website pages (link with these paths)
 - Request a quote / contact: /contact
+- Client portal (free with service; manifests saved automatically): /client-portal
 - All services: /services
 ${services.map((s) => `- ${s.title}: /services/${s.slug}`).join("\n")}
 - Who we serve: /who-we-serve

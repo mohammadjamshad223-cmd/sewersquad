@@ -11,6 +11,7 @@ export const mainNav: NavGroup[] = [
     href: "/contact",
     all: "Contact us",
     items: [
+      { label: "Client Portal (Manifests)", href: "/client-portal" },
       { label: "Who We Serve", href: "/who-we-serve" },
       { label: "Maintenance Plans", href: "/services/grease-trap-maintenance-plans" },
       { label: "24/7 Emergency Service", href: "/services/emergency-grease-trap-cleaning-houston" },

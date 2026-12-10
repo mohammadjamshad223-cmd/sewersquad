@@ -14,7 +14,7 @@ const SITE_HOSTS = (process.env.SITE_HOSTS ?? "www.sewersquadservices.com").spli
 const APEX_HOSTS = SITE_HOSTS.filter((h) => h.startsWith("www.")).map((h) => h.slice(4));
 const PREVIEW_COOKIE = "ss_site_preview";
 /** Top-level website paths (besides "/") that the preview cookie takes over on non-website hosts. */
-const SITE_SECTIONS = ["services", "industries", "service-areas", "resources", "who-we-serve", "contact", "privacy-policy", "terms", "lp"];
+const SITE_SECTIONS = ["services", "industries", "service-areas", "resources", "who-we-serve", "contact", "privacy-policy", "terms", "lp", "client-portal"];
 
 const isSitePath = (p: string) => p === "/" || SITE_SECTIONS.some((s) => p === `/${s}` || p.startsWith(`/${s}/`));
 

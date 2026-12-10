@@ -1,4 +1,4 @@
-import { Container, CallBtn, Btn } from "@/site/components/ui";
+import { Container, CallBtn, TextBtn, Btn } from "@/site/components/ui";
 
 export const metadata = { title: { absolute: "Page Not Found | Sewer Squad" }, robots: { index: false, follow: true } };
 
@@ -12,6 +12,7 @@ export default function SiteNotFound() {
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Btn href="/" variant="navy">Back to home</Btn>
           <CallBtn />
+          <TextBtn variant="navy" />
         </div>
       </Container>
     </section>

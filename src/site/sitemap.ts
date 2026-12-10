@@ -12,6 +12,7 @@ export function sitemapEntries(): Entry[] {
     { path: "/contact", changefreq: "monthly", priority: 0.7 },
     { path: "/service-areas", changefreq: "monthly", priority: 0.8 },
     { path: "/resources", changefreq: "monthly", priority: 0.7 },
+    { path: "/client-portal", changefreq: "monthly", priority: 0.7 },
     { path: "/privacy-policy", changefreq: "yearly", priority: 0.3 },
     { path: "/terms", changefreq: "yearly", priority: 0.3 },
     ...[...services, ...cityServices].map((s) => ({ path: `/services/${s.slug}`, changefreq: "monthly" as const, priority: 0.8 })),

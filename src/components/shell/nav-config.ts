@@ -1,4 +1,5 @@
 import {
+  Bot,
   Smartphone,
   AlertTriangle,
   BarChart3,
@@ -56,6 +57,7 @@ export const ADMIN_NAV: NavGroup[] = [
       { href: "/admin/locations", label: "Service Locations", icon: MapPin, permission: "customers.read" },
       { href: "/admin/lead-lists", label: "Lead Lists", icon: Star, iconClassName: "fill-warning text-warning", permission: "support.manage" },
       { href: "/admin/leads", label: "Leads & Inquiries", icon: Inbox, permission: "support.manage", badgeKey: "leads" },
+      { href: "/admin/website-chats", label: "Pumpy Chats", icon: Bot, permission: "support.manage" },
       { href: "/admin/support", label: "Portal Messages", icon: LifeBuoy, permission: "support.manage", badgeKey: "support" },
     ],
   },
