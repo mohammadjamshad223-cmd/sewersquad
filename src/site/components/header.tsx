@@ -79,7 +79,7 @@ export function SiteHeader({ nav }: { nav: NavGroup[] }) {
       </div>
 
       {open && (
-        <div id="site-mobile-nav" className="fixed inset-x-0 bottom-0 top-[69px] overflow-y-auto bg-site-deep px-4 text-white sm:top-[77px] pb-10 pt-2 xl:hidden">
+        <div id="site-mobile-nav" className="absolute inset-x-0 top-full h-[calc(100dvh-69px)] overflow-y-auto bg-site-deep px-4 pb-28 pt-2 text-white sm:h-[calc(100dvh-77px)] xl:hidden">
           {nav.map((g) => (
             <details key={g.label} className="group border-b border-white/10">
               <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-lg font-bold [&::-webkit-details-marker]:hidden">

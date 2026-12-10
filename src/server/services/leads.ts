@@ -186,6 +186,11 @@ export async function ingestInboundEmail(emailId: string) {
 export const websiteLeadSchema = z.object({
   name: z.string().trim().min(1, "Enter your name.").max(200),
   phone: z.string().trim().min(7, "Enter a phone number.").max(40).regex(/^[\d\s()+.\-x]+$/i, "Enter a valid phone number."),
+  email: z.string().trim().toLowerCase().email("Enter a valid email.").max(200).optional().or(z.literal("").transform(() => undefined)),
+  /** Agreed to service reminders and offers by email. */
+  emailOptIn: z.boolean().optional().default(false),
+  /** Website offer the visitor claimed, e.g. "25% off first service". */
+  offer: z.string().trim().max(120).optional().default(""),
   business: z.string().trim().max(200).optional().default(""),
   zip: z.string().trim().max(12).optional().default(""),
   service: z.string().trim().max(120).optional().default(""),
@@ -211,10 +216,12 @@ export async function createWebsiteLead(input: z.infer<typeof websiteLeadSchema>
   ].filter(Boolean);
   const attribution = Object.entries(input.attribution).filter(([k]) => /^(gclid|gbraid|wbraid|fbclid|utm_[a-z]+)$/.test(k));
   const message = [
+    input.offer && `Offer claimed: ${input.offer}`,
     input.service && `Service: ${input.service}`,
     input.zip && `ZIP: ${input.zip}`,
     input.message,
     consent.length ? `SMS consent: agreed to ${consent.join(" and ")} on ${at.toISOString()} from IP ${meta.ip} on ${input.page || "the website"}.` : "SMS consent: not given.",
+    input.email ? (input.emailOptIn ? `Email consent: agreed to service reminders and offers by email on ${at.toISOString()} from IP ${meta.ip}.` : "Email consent: not given.") : null,
     attribution.length ? `Source: ${attribution.map(([k, v]) => `${k}=${v}`).join(", ")}` : null,
   ].filter(Boolean).join("\n\n");
 
@@ -226,10 +233,11 @@ export async function createWebsiteLead(input: z.infer<typeof websiteLeadSchema>
         name: input.name,
         company: input.business || null,
         phone: input.phone,
-        subject: input.service ? `Website quote: ${input.service}`.slice(0, 300) : "Website quote request",
+        email: input.email ?? null,
+        subject: (input.offer ? `Website offer: ${input.offer}` : input.service ? `Website quote: ${input.service}` : "Website quote request").slice(0, 300),
         message,
         receivedAt: at,
-        activities: { create: { kind: "note", body: `Quote request from the website${input.location ? ` (${input.location})` : ""}.\n\n${message}`, occurredAt: at } },
+        activities: { create: { kind: "note", body: `${input.offer ? "Offer sign-up" : "Quote request"} from the website${input.location ? ` (${input.location})` : ""}.\n\n${message}`, occurredAt: at } },
       },
     });
     await audit(tx, {
@@ -237,11 +245,11 @@ export async function createWebsiteLead(input: z.infer<typeof websiteLeadSchema>
       action: "lead.create_from_website",
       entityType: "Lead",
       entityId: created.id,
-      after: { service: input.service, location: input.location, page: input.page, smsService: input.smsService, smsMarketing: input.smsMarketing, ip: meta.ip, userAgent: meta.userAgent.slice(0, 300) },
+      after: { service: input.service, location: input.location, page: input.page, smsService: input.smsService, smsMarketing: input.smsMarketing, email: input.email ?? null, emailOptIn: input.emailOptIn, offer: input.offer || null, ip: meta.ip, userAgent: meta.userAgent.slice(0, 300) },
     });
     return created;
   });
-  await notifyStaff(`New website lead: ${lead.name ?? lead.phone ?? "unknown"}`, `${input.service || "Quote request"}${input.business ? ` · ${input.business}` : ""} · ${input.phone}`, `/admin/leads/${lead.id}`, `lead:${lead.id}`);
+  await notifyStaff(`New website lead: ${lead.name ?? lead.phone ?? "unknown"}`, `${input.offer ? `Offer: ${input.offer}` : input.service || "Quote request"}${input.business ? ` · ${input.business}` : ""} · ${input.phone}`, `/admin/leads/${lead.id}`, `lead:${lead.id}`);
   return lead;
 }
 
