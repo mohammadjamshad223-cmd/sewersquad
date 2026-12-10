@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
+import { chatHistorySchema } from "@/server/assistant/history";
 import { assertSignedIn } from "@/server/authz/guards";
 import { rateLimit } from "@/server/auth/rate-limit";
 import { route } from "@/server/route";
@@ -10,11 +11,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 const body = z.object({
-  messages: z
-    .array(z.object({ role: z.enum(["user", "assistant"]), text: z.string().trim().min(1).max(4000) }))
-    .min(1)
-    .max(30)
-    .refine((m) => m[0]?.role === "user" && m.at(-1)?.role === "user", "The conversation must start and end with a question."),
+  messages: chatHistorySchema({ maxQuestion: 4000, maxReply: 8000, keep: 29 }),
 });
 
 /** Pumpy chat: one reply per request, for any signed-in person (staff, driver or customer). */
