@@ -174,3 +174,12 @@ export async function revokeApiKeyAction(id: string) {
     return null;
   });
 }
+
+export async function saveFixedCostsAction(input: { bills: { name: string; amountCents: number; day: number }[]; remindDaysBefore: number }): Promise<ActionResult> {
+  return runAction(async () => {
+    const actor = await assertStaff("settings.write");
+    const value = settingsSchemas.fixedCosts.parse(input);
+    await updateSetting("fixedCosts", value, actor.userId);
+    return null;
+  }).then((r) => (r.ok ? { ok: true, message: "Monthly bills saved." } : r));
+}

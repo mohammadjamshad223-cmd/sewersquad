@@ -2,10 +2,12 @@ import Link from "next/link";
 import { AlertTriangle, CircleDollarSign, Droplets, Plus, Receipt, TrendingUp, Wallet } from "lucide-react";
 import { requireStaffPage, hasPermission } from "@/server/authz/guards";
 import { adminKpis, attentionItems, grossProfitByMonth, KPI_PERIODS, monthlyRevenueGoal, type KpiPeriod } from "@/server/services/analytics";
-import { companyTimeZone } from "@/server/services/settings";
+import { companyTimeZone, getSetting } from "@/server/services/settings";
 import { Button } from "@/components/ui/button";
 import { PeriodPicker } from "./period-picker";
 import { GoalCard } from "./goal-card";
+import { BillReminder } from "./bill-reminder";
+import { upcomingBills } from "@/lib/fixed-costs";
 import { greeting } from "@/lib/greeting";
 import { prisma } from "@/server/db";
 import { integrations } from "@/server/env";
@@ -31,7 +33,10 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
   const fin = hasPermission(actor, "reports.financial");
   const sp = await searchParams;
   const period: KpiPeriod = sp.period && sp.period in KPI_PERIODS ? (sp.period as KpiPeriod) : "month";
-  const [k, attention, profit, tz, goal] = await Promise.all([adminKpis(period), attentionItems(), fin ? grossProfitByMonth(12) : Promise.resolve(null), companyTimeZone(), fin ? monthlyRevenueGoal() : Promise.resolve(null)]);
+  const [k, attention, profit, tz, goal, fixed] = await Promise.all([adminKpis(period), attentionItems(), fin ? grossProfitByMonth(12) : Promise.resolve(null), companyTimeZone(), fin ? monthlyRevenueGoal() : Promise.resolve(null), fin ? getSetting("fixedCosts") : Promise.resolve(null)]);
+  const bills = fixed ? upcomingBills(fixed.bills, k.today, fixed.remindDaysBefore) : [];
+  const shortDate = (key: string) => new Date(`${key}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+  const reminders = bills.map((b) => ({ name: b.name, amount: formatCents(b.amountCents), daysUntil: b.daysUntil, when: `${b.daysUntil === 0 ? "Due today" : b.daysUntil === 1 ? "Due tomorrow" : `Due in ${b.daysUntil} days`} · ${shortDate(b.due)}` }));
   const upcoming = await prisma.job.findMany({
     where: { scheduledDate: { gte: dateFromKey(k.today), lte: dateFromKey(addDays(k.today, 7)) }, status: { in: ["SCHEDULED", "ASSIGNED", "ACCEPTED", "EN_ROUTE", "ARRIVED", "IN_PROGRESS"] } },
     include: { location: { select: { name: true, city: true } } },
@@ -49,6 +54,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
 
   return (
     <div className="space-y-6">
+      {reminders.length > 0 && <BillReminder items={reminders} total={reminders.length > 1 ? formatCents(bills.reduce((t, b) => t + b.amountCents, 0)) : null} />}
       <header className="space-y-5">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">

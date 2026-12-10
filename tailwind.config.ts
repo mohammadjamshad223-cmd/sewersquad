@@ -50,8 +50,9 @@ const config: Config = {
       },
       keyframes: {
         "fade-in": { from: { opacity: "0", transform: "translateY(2px)" }, to: { opacity: "1", transform: "none" } },
+        "reminder-countdown": { from: { transform: "scaleX(1)" }, to: { transform: "scaleX(0)" } },
       },
-      animation: { "fade-in": "fade-in 160ms ease-out" },
+      animation: { "fade-in": "fade-in 160ms ease-out", "reminder-countdown": "reminder-countdown 9s linear forwards" },
     },
   },
   plugins: [],
