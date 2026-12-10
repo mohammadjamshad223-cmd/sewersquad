@@ -80,6 +80,17 @@ export const settingsSchemas = {
     retentionYears: z.number().int().min(1).max(50).default(5),
     maxUploadMb: z.number().int().min(1).max(100).default(20),
   }),
+  /** Recurring monthly bills; the dashboard reminds financial staff a few days before each is due. */
+  fixedCosts: z.object({
+    bills: z
+      .array(z.object({ name: z.string().trim().min(1).max(60), amountCents: z.number().int().min(0).max(100_000_000), day: z.number().int().min(1).max(31) }))
+      .max(20)
+      .default([
+        { name: "Insurance", amountCents: 198_736, day: 11 },
+        { name: "Monthly payment", amountCents: 387_879, day: 12 },
+      ]),
+    remindDaysBefore: z.number().int().min(0).max(14).default(3),
+  }),
   customerAccess: z.object({
     readOnlyCanPay: z.boolean().default(false),
     showDriverNames: z.boolean().default(true),
