@@ -25,6 +25,9 @@ ${industries.map((i) => `- ${i.name}: /industries/${i.slug}`).join("\n")}
 - Compliance guides: /resources
 ${resources.map((r) => `- ${r.name}: /resources/${r.slug}`).join("\n")}
 
+## Who we serve (from the website pages)
+${industries.map((i) => `### ${i.name} (/industries/${i.slug})\n${i.metaDesc}`).join("\n\n")}
+
 ## Compliance guides (published on the website)
 ${resources
   .map((r) => `### ${r.h1}\n${r.blocks.map((b) => (b.type === "list" ? b.items.map((i) => `- ${strip(i)}`).join("\n") : b.type === "heading" ? `#### ${strip(b.text)}` : strip(b.text))).join("\n")}`)
