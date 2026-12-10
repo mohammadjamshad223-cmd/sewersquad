@@ -26,12 +26,12 @@ export function SiteHeader({ nav }: { nav: NavGroup[] }) {
           <Image src="/site/logo.webp" alt={company.name} width={588} height={180} priority className="h-10 w-auto sm:h-12" />
         </Link>
 
-        <nav aria-label="Main" className="ml-auto hidden items-center lg:flex">
+        <nav aria-label="Main" className="ml-auto hidden items-center xl:flex">
           {nav.map((g) => (
             <div key={g.label} className="group relative">
               <Link
                 href={g.href}
-                className="flex items-center gap-1 rounded-lg px-3 py-2 text-[15px] font-semibold text-site-ink transition-colors hover:text-site-green group-focus-within:text-site-green"
+                className="flex items-center gap-1 rounded-lg whitespace-nowrap px-3 py-2 text-[15px] font-semibold text-site-ink transition-colors hover:text-site-green group-focus-within:text-site-green"
               >
                 {g.label}
                 <ChevronDown className="size-4 transition-transform group-hover:rotate-180" aria-hidden />
@@ -52,11 +52,14 @@ export function SiteHeader({ nav }: { nav: NavGroup[] }) {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 lg:ml-4">
-          <a href={PORTAL_LOGIN} className="hidden items-center gap-2 rounded-lg border border-site-navy/25 px-4 py-2 text-sm font-semibold text-site-navy hover:bg-site-mist sm:inline-flex">
+        <div className="ml-auto flex items-center gap-2 xl:ml-4">
+          <a href={telHref} className="hidden items-center gap-2 rounded-lg bg-site-navy px-3.5 py-2 text-sm whitespace-nowrap font-bold text-white hover:bg-site-deep md:inline-flex" aria-label={`Call now ${company.phoneDisplay}`}>
+            <Phone className="size-4 text-site-lime" aria-hidden /> <span className="xl:hidden">Call Now</span><span className="hidden xl:inline">{company.phoneDisplay}</span>
+          </a>
+          <a href={PORTAL_LOGIN} className="hidden items-center gap-2 rounded-lg border border-site-navy/25 px-4 py-2 text-sm font-semibold text-site-navy whitespace-nowrap hover:bg-site-mist 2xl:inline-flex">
             <UserRound className="size-4" aria-hidden /> Client Portal
           </a>
-          <Link href="/contact" className="hidden items-center gap-2 rounded-lg bg-site-lime px-4 py-2 text-sm font-bold text-site-deep hover:bg-site-lime-hover md:inline-flex">
+          <Link href="/contact" className="hidden items-center gap-2 rounded-lg bg-site-lime px-4 py-2 text-sm whitespace-nowrap font-bold text-site-deep hover:bg-site-lime-hover md:inline-flex">
             Request Service <ArrowRight className="size-4" aria-hidden />
           </Link>
           <a href={telHref} className="grid size-11 place-items-center rounded-lg bg-site-lime text-site-deep md:hidden" aria-label={`Call ${company.phoneDisplay}`}>
@@ -65,7 +68,7 @@ export function SiteHeader({ nav }: { nav: NavGroup[] }) {
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className="grid size-11 place-items-center rounded-lg border border-site-line bg-site-mist text-site-navy lg:hidden"
+            className="grid size-11 place-items-center rounded-lg border border-site-line bg-site-mist text-site-navy xl:hidden"
             aria-expanded={open}
             aria-controls="site-mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -76,7 +79,7 @@ export function SiteHeader({ nav }: { nav: NavGroup[] }) {
       </div>
 
       {open && (
-        <div id="site-mobile-nav" className="fixed inset-x-0 bottom-0 top-[69px] overflow-y-auto bg-site-deep px-4 text-white sm:top-[77px] pb-10 pt-2 lg:hidden">
+        <div id="site-mobile-nav" className="fixed inset-x-0 bottom-0 top-[69px] overflow-y-auto bg-site-deep px-4 text-white sm:top-[77px] pb-10 pt-2 xl:hidden">
           {nav.map((g) => (
             <details key={g.label} className="group border-b border-white/10">
               <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-lg font-bold [&::-webkit-details-marker]:hidden">

@@ -9,7 +9,7 @@ export function PreviewBanner() {
   useEffect(() => setShow(document.cookie.split("; ").includes("ss_site_preview=1")), []);
   if (!show) return null;
   return (
-    <div className="fixed bottom-4 left-4 z-[60] flex max-w-[calc(100vw-7rem)] items-center gap-3 rounded-full bg-amber-400 px-4 py-2 text-sm font-semibold text-amber-950 shadow-lg">
+    <div className="fixed bottom-[96px] left-4 md:bottom-4 z-[60] flex max-w-[calc(100vw-7rem)] items-center gap-3 rounded-full bg-amber-400 px-4 py-2 text-sm font-semibold text-amber-950 shadow-lg">
       <Eye className="size-4" aria-hidden /> Website preview · hidden from Google
       {/* A full page load, so the middleware can clear the preview cookie. */}
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
