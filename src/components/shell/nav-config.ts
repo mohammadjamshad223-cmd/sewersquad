@@ -33,6 +33,7 @@ import {
   Navigation,
   Star,
   type LucideIcon,
+  Globe,
 } from "lucide-react";
 
 export type NavItem = { href: string; label: string; icon: LucideIcon; permission?: string | string[]; badgeKey?: string; iconClassName?: string };
@@ -58,6 +59,7 @@ export const ADMIN_NAV: NavGroup[] = [
       { href: "/admin/lead-lists", label: "Lead Lists", icon: Star, iconClassName: "fill-warning text-warning", permission: "support.manage" },
       { href: "/admin/leads", label: "Leads & Inquiries", icon: Inbox, permission: "support.manage", badgeKey: "leads" },
       { href: "/admin/website-chats", label: "Pumpy Chats", icon: Bot, permission: "support.manage" },
+      { href: "/admin/website-pages", label: "Website Pages", icon: Globe, permission: "website.publish" },
       { href: "/admin/support", label: "Portal Messages", icon: LifeBuoy, permission: "support.manage", badgeKey: "support" },
     ],
   },

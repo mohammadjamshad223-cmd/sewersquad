@@ -1,7 +1,7 @@
 import { SITE_URL } from "./config";
 import { cities, cityServices, industries, resources, services } from "./content";
 
-type Entry = { path: string; changefreq: "weekly" | "monthly" | "yearly"; priority: number };
+type Entry = { path: string; changefreq: "weekly" | "monthly" | "yearly"; priority: number; lastmod?: string };
 
 /** Every indexable website page, in the same order and with the same priorities as before. */
 export function sitemapEntries(): Entry[] {
@@ -22,9 +22,10 @@ export function sitemapEntries(): Entry[] {
   ];
 }
 
-export function sitemapXml(lastmod: string) {
-  const urls = sitemapEntries()
-    .map((e) => `  <url>\n    <loc>${SITE_URL}${e.path}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority.toFixed(1)}</priority>\n  </url>`)
+/** extra: pages added from the admin or the API, each with its own last-changed date. */
+export function sitemapXml(lastmod: string, extra: Entry[] = []) {
+  const urls = [...sitemapEntries(), ...extra]
+    .map((e) => `  <url>\n    <loc>${SITE_URL}${e.path}</loc>\n    <lastmod>${e.lastmod ?? lastmod}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority.toFixed(1)}</priority>\n  </url>`)
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }

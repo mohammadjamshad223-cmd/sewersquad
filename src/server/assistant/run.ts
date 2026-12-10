@@ -10,6 +10,7 @@ import { runTool, toolsFor } from "./tools";
 import { company } from "@/site/config";
 import { WEBSITE_KNOWLEDGE } from "@/site/pumpy-knowledge";
 import { dollars, estimateGreaseTrap } from "@/site/pricing";
+import { publishedSitePages } from "../services/site-pages";
 import { chatContactSchema, recordChatTurn, saveChatContact, type ChatMeta } from "../services/website-chats";
 import { z } from "zod";
 
@@ -226,6 +227,8 @@ async function visitorReply(history: ChatTurn[], meta: ChatMeta | null): Promise
   if (!apiKey) return { text: fallback, estimates };
   try {
     const system: System = [{ type: "text", text: `${VISITOR_RULES}\n\n${VISITOR_SERVICE_KNOWLEDGE}\n\n${WEBSITE_KNOWLEDGE}`, cache_control: { type: "ephemeral" } }];
+    const added = (await publishedSitePages()).slice(0, 60);
+    if (added.length) system.push({ type: "text", text: `More guides on the website (link one when it answers the question):\n${added.map((p) => `- ${p.title}: /resources/${p.slug}`).join("\n")}` });
     const text = await converse(apiKey, system, [ESTIMATE_TOOL, CONTACT_TOOL], history, (name, input) => runVisitorTool(name, input, meta, estimates));
     return { text, estimates };
   } catch (err) {

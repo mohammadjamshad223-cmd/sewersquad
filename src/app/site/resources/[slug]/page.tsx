@@ -7,24 +7,32 @@ import { SideQuote } from "@/site/components/side-quote";
 import { Blocks } from "@/site/components/blocks";
 import { CtaBanner } from "@/site/components/cta-banner";
 import { findResource, resources } from "@/site/content";
+import { publishedSitePage, publishedSitePages } from "@/server/services/site-pages";
 import { articleSchema, breadcrumbSchema, faqSchema, pageMeta } from "@/site/schema";
 
+// Pages added from the admin or the API render on first visit and are refreshed when they change.
 // Unknown slugs fall through to notFound(), which renders the website 404 page.
 export const dynamicParams = true;
+export const revalidate = 3600;
 export const generateStaticParams = () => resources.map((s) => ({ slug: s.slug }));
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const s = findResource((await params).slug);
-  if (!s) return {};
+  const slug = (await params).slug;
+  const s = findResource(slug);
+  if (!s) {
+    const p = await publishedSitePage(slug);
+    return p ? pageMeta({ title: p.metaTitle, description: p.metaDescription, path: `/resources/${p.slug}`, image: p.heroImage }) : {};
+  }
   return pageMeta({ title: s.metaTitle, description: s.metaDesc, path: `/resources/${s.slug}`, image: s.heroImg });
 }
 
 export default async function ResourcePage({ params }: { params: Promise<{ slug: string }> }) {
-  const s = findResource((await params).slug);
+  const slug = (await params).slug;
+  const s = findResource(slug) ?? toResource(await publishedSitePage(slug));
   if (!s) notFound();
   const path = `/resources/${s.slug}`;
   const crumbs = [{ name: "Home", path: "/" }, { name: "Resources", path: "/resources" }, { name: s.name, path }];
-  const more = resources.filter((r) => r.slug !== s.slug);
+  const more = [...(await publishedSitePages()).map((p) => ({ slug: p.slug, name: p.title })), ...resources].filter((r) => r.slug !== s.slug).slice(0, 8);
 
   return (
     <>
@@ -60,4 +68,19 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
       <CtaBanner />
     </>
   );
+}
+
+/** A database page in the same shape as the built-in guides. */
+function toResource(p: Awaited<ReturnType<typeof publishedSitePage>>) {
+  if (!p) return null;
+  return {
+    slug: p.slug,
+    name: p.title,
+    h1: p.title,
+    metaDesc: p.metaDescription,
+    heroImg: p.heroImage,
+    blocks: p.blocks,
+    faqs: p.faqs,
+    cta: p.cta ?? "Need your grease trap pumped? Call or text Sewer Squad 24/7 for fast, compliant service anywhere in Greater Houston.",
+  };
 }

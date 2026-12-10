@@ -152,10 +152,11 @@ export async function createSitePage(actor: Actor, input: SitePageInput, source:
   return page;
 }
 
-export async function updateSitePage(actor: Actor, slug: string, input: Partial<SitePageInput>) {
+export async function updateSitePage(actor: Actor, where: { slug: string } | { id: string }, input: Partial<SitePageInput>) {
   assertStaffActor(actor, "website.publish");
-  const existing = await prisma.sitePage.findUnique({ where: { slug } });
-  if (!existing) throw notFound("No website page with that slug.");
+  const existing = await prisma.sitePage.findUnique({ where });
+  if (!existing) throw notFound("No website page with that id.");
+  const slug = existing.slug;
   const newSlug = input.slug && input.slug !== slug ? input.slug : null;
   if (newSlug && (RESERVED.has(newSlug) || (await prisma.sitePage.findUnique({ where: { slug: newSlug } })))) throw conflict(`/resources/${newSlug} is already taken.`);
   const publishing = input.published === true && !existing.published;
@@ -172,10 +173,11 @@ export async function updateSitePage(actor: Actor, slug: string, input: Partial<
   return page;
 }
 
-export async function deleteSitePage(actor: Actor, slug: string) {
+export async function deleteSitePage(actor: Actor, where: { slug: string } | { id: string }) {
   assertStaffActor(actor, "website.publish");
-  const existing = await prisma.sitePage.findUnique({ where: { slug } });
-  if (!existing) throw notFound("No website page with that slug.");
+  const existing = await prisma.sitePage.findUnique({ where });
+  if (!existing) throw notFound("No website page with that id.");
+  const slug = existing.slug;
   await prisma.$transaction(async (tx) => {
     await tx.sitePage.delete({ where: { id: existing.id } });
     await audit(tx, { actorId: actor.userId, action: "site_page.delete", entityType: "SitePage", entityId: existing.id, before: { slug, title: existing.title } });
