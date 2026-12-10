@@ -1,7 +1,7 @@
 /**
  * Baseline grease trap pricing that website Pumpy may quote as a rough estimate.
  * Set by the owner: up to 750 gallons is a flat $249.99; over 750 gallons is $0.33 per gallon;
- * a 4% manifest fee is added to both. Outside the City of Houston a fuel surcharge may apply.
+ * a 4% manifest fee is added to every service. Outside the City of Houston a fuel surcharge may apply.
  */
 export const GREASE_PRICING = {
   flatUpToGallons: 750,
