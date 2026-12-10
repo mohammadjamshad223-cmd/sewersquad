@@ -55,7 +55,7 @@ export const STAFF_PORTAL_MAP = `
 - Dispatch Board /admin/dispatch — assign jobs to drivers and trucks, reorder routes, DUMP button
 - Service Calendar /admin/calendar
 - Customers /admin/customers · New Customer /admin/new-customer · Service Locations /admin/locations
-- Lead Lists /admin/lead-lists (businesses to call) · Leads & Inquiries /admin/leads
+- Lead Lists /admin/lead-lists (businesses to call) · Leads & Inquiries /admin/leads · Pumpy Chats /admin/website-chats (website visitors' conversations with Pumpy)
 - Portal Messages /admin/support (customer messages)
 - Jobs /admin/jobs · Emergency Requests /admin/emergencies
 - Drivers & Fleet /admin/drivers · Disposal /admin/disposal (record dumps, facilities, disposal bills)

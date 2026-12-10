@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowUp, RotateCcw, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { company, telHref } from "@/site/config";
 
 type Turn = { role: "user" | "assistant"; text: string };
 export type PumpyAudience = "staff" | "driver" | "customer" | "visitor";
@@ -17,9 +18,9 @@ const MAX_LEN = (a: PumpyAudience) => (a === "visitor" ? 2000 : 4000);
 
 const COPY: Record<PumpyAudience, { hint: string; hello: string; suggestions: string[] }> = {
   visitor: {
-    hint: "Hi, I'm Pumpy! 👋 Got a question about grease traps, grit traps, septic or compliance? Ask me.",
+    hint: "Have questions about pumping, pricing, or compliance? Ask me. I answer instantly! 💬",
     hello: "Hi! I'm Pumpy from Sewer Squad. Ask me about our services, how often your trap needs pumping, or Houston grease trap rules. I can also help you request a quote.",
-    suggestions: ["How often should my grease trap be pumped?", "Do you serve my area?", "What does a grease trap inspection check?", "How do I get a quote?"],
+    suggestions: ["How much to pump my grease trap?", "How often should my grease trap be pumped?", "What does a grease trap inspection check?", "Do you serve my area?"],
   },
   customer: {
     hint: "Hi, I'm Pumpy! 👋 Ask me anything about Sewer Squad — your services, invoices, or grease, grit, lint and septic questions.",
@@ -71,7 +72,7 @@ function Avatar({ size }: { size: number }) {
 function safeHref(url: string) {
   if (url.startsWith("/") && !url.startsWith("//")) return url;
   if (/^https:\/\/(www\.)?google\.com\/maps/.test(url)) return url;
-  if (/^(tel|mailto):/.test(url)) return url;
+  if (/^(tel|mailto|sms):/.test(url)) return url;
   return null;
 }
 
@@ -118,6 +119,8 @@ function Reply({ text }: { text: string }) {
 
 export function Pumpy({ audience, className }: { audience: PumpyAudience; className?: string }) {
   const copy = COPY[audience];
+  /** On the public website Pumpy is bigger and always shows its question bubble. */
+  const big = audience === "visitor";
   const [open, setOpen] = React.useState(false);
   const [hint, setHint] = React.useState(false);
   const [turns, setTurns] = React.useState<Turn[]>([]);
@@ -129,7 +132,8 @@ export function Pumpy({ audience, className }: { audience: PumpyAudience; classN
 
   React.useEffect(() => {
     setTurns(read<Turn[]>(`${STORE}-${audience}`, () => sessionStorage, []));
-    if (!read(HINT_KEY, () => localStorage, false)) {
+    // On the website the question bubble always shows; in the portal it stays closed once dismissed.
+    if (audience === "visitor" || !read(HINT_KEY, () => localStorage, false)) {
       const t = setTimeout(() => setHint(true), 1200);
       return () => clearTimeout(t);
     }
@@ -144,7 +148,23 @@ export function Pumpy({ audience, className }: { audience: PumpyAudience; classN
 
   const closeHint = () => {
     setHint(false);
-    write(HINT_KEY, () => localStorage, true);
+    if (audience !== "visitor") write(HINT_KEY, () => localStorage, true);
+  };
+  /** Website conversations get a random id so the transcript is saved for follow-up. */
+  const chatKey = () => {
+    if (audience !== "visitor") return undefined;
+    const k = `${STORE}-visitor-key`;
+    let v = read<string | null>(k, () => sessionStorage, null);
+    if (!v) {
+      v = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
+      write(k, () => sessionStorage, v);
+    }
+    return v;
+  };
+  const startOver = () => {
+    setTurns([]);
+    setError(null);
+    if (audience === "visitor") write(`${STORE}-visitor-key`, () => sessionStorage, null);
   };
 
   async function send(text: string) {
@@ -156,7 +176,7 @@ export function Pumpy({ audience, className }: { audience: PumpyAudience; classN
     setError(null);
     setBusy(true);
     try {
-      const res = await fetch(ENDPOINT(audience), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: next.slice(-19) }) });
+      const res = await fetch(ENDPOINT(audience), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: next.slice(-19), chatKey: chatKey(), page: window.location.pathname }) });
       const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string };
       if (!res.ok || !data.reply) throw new Error(data.error || "Pumpy couldn't answer right now. Try again in a moment.");
       setTurns([...next, { role: "assistant", text: data.reply }]);
@@ -172,14 +192,14 @@ export function Pumpy({ audience, className }: { audience: PumpyAudience; classN
   return (
     <div className={cn("fixed right-4 z-40 flex flex-col items-end gap-3 print:hidden", className ?? "bottom-4")}>
       {open && (
-        <section role="dialog" aria-label="Chat with Pumpy" className="flex h-[min(560px,calc(100dvh-7rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border bg-surface shadow-xl">
+        <section role="dialog" aria-label="Chat with Pumpy" className={cn("flex w-[min(380px,calc(100vw-2rem))]", big ? "h-[min(560px,calc(100dvh-14rem))]" : "h-[min(560px,calc(100dvh-7rem))]", "flex-col overflow-hidden rounded-2xl border bg-surface shadow-xl")}>
           <header className="flex items-center gap-3 border-b bg-brand px-4 py-3 text-brand-foreground">
             <Avatar size={36} />
             <div className="min-w-0 flex-1">
               <p className="text-[15px] font-semibold leading-tight">Pumpy</p>
               <p className="text-[12px] opacity-80">Sewer Squad assistant</p>
             </div>
-            {turns.length > 0 && <button type="button" onClick={() => { setTurns([]); setError(null); }} className="rounded-md p-1.5 hover:bg-white/15" aria-label="Start over" title="Start over"><RotateCcw className="size-4" /></button>}
+            {turns.length > 0 && <button type="button" onClick={startOver} className="rounded-md p-1.5 hover:bg-white/15" aria-label="Start over" title="Start over"><RotateCcw className="size-4" /></button>}
             <button type="button" onClick={() => setOpen(false)} className="rounded-md p-1.5 hover:bg-white/15" aria-label="Close chat"><X className="size-4" /></button>
           </header>
           <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-[14px] leading-relaxed" aria-live="polite">
@@ -225,24 +245,26 @@ export function Pumpy({ audience, className }: { audience: PumpyAudience; classN
             />
             <button type="submit" disabled={busy || !draft.trim()} className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-brand-foreground disabled:opacity-40" aria-label="Send"><ArrowUp className="size-4" /></button>
           </form>
+          {big && <p className="px-3 pb-2 text-center text-[11px] text-muted-foreground">Chats are saved so our team can help. Need us now? Call or text <a href={telHref} className="underline">{company.phoneDisplay}</a>.</p>}
         </section>
       )}
 
       <div className="flex items-end gap-2">
         {hint && !open && (
-          <div className="relative mb-2 max-w-[250px] rounded-2xl rounded-br-sm border bg-surface px-3 py-2 pr-7 text-[13px] leading-snug shadow-lg">
-            <button type="button" onClick={() => { setOpen(true); closeHint(); }} className="text-left">{copy.hint}</button>
+          <div className={cn("relative mb-2 rounded-2xl rounded-br-sm border bg-surface shadow-lg", big ? "max-w-[min(290px,calc(100vw-8rem))] px-4 py-3 pr-8 text-[15px] font-medium leading-snug text-foreground ring-2 ring-accent/40" : "max-w-[250px] px-3 py-2 pr-7 text-[13px] leading-snug")}>
+            <button type="button" onClick={() => { setOpen(true); if (!big) closeHint(); }} className="text-left">{copy.hint}</button>
             <button type="button" onClick={closeHint} className="absolute right-1.5 top-1.5 rounded p-0.5 text-muted-foreground hover:bg-subtle" aria-label="Hide message"><X className="size-3.5" /></button>
           </div>
         )}
         <button
           type="button"
-          onClick={() => { setOpen((o) => !o); closeHint(); }}
+          onClick={() => { setOpen((o) => !o); if (!big) closeHint(); }}
           aria-label={open ? "Close Pumpy" : "Chat with Pumpy, the Sewer Squad assistant"}
           aria-expanded={open}
-          className="size-16 shrink-0 rounded-full shadow-lg ring-2 ring-white transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/50 dark:ring-surface"
+          className={cn("relative shrink-0 rounded-full shadow-lg ring-white transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/50 dark:ring-surface", big ? "size-20 ring-4" : "size-16 ring-2")}
         >
-          <Avatar size={64} />
+          {big && !open && <span aria-hidden className="absolute inset-0 -z-10 animate-ping rounded-full bg-accent/50 [animation-iteration-count:5]" />}
+          <Avatar size={big ? 80 : 64} />
         </button>
       </div>
     </div>

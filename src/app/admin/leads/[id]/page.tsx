@@ -22,7 +22,7 @@ const KIND: Record<string, string> = { email_in: "Email received", email_out: "E
 export default async function LeadDetail({ params }: { params: Promise<{ id: string }> }) {
   const id = await idParam(params);
   await requireStaffPage("support.manage");
-  const lead = await prisma.lead.findUnique({ where: { id }, include: { activities: { orderBy: { occurredAt: "desc" } } } });
+  const lead = await prisma.lead.findUnique({ where: { id }, include: { activities: { orderBy: { occurredAt: "desc" } }, websiteChat: { select: { id: true, messageCount: true } } } });
   if (!lead) notFound();
   const tz = await companyTimeZone();
   const users = await prisma.user.findMany({ where: { id: { in: [lead.firstContactedById, ...lead.activities.map((a) => a.actorId)].filter((x): x is string => !!x) } }, select: { id: true, name: true } });
@@ -32,7 +32,7 @@ export default async function LeadDetail({ params }: { params: Promise<{ id: str
 
   return (
     <div className="space-y-5">
-      <PageHeader title={lead.name || lead.company || lead.email || lead.leadNumber} description={`${lead.leadNumber} · received ${formatInstant(lead.receivedAt, tz)}${lead.inbox ? ` · ${lead.inbox}` : ""}`} breadcrumbs={[{ label: "Leads", href: "/admin/leads" }, { label: lead.leadNumber }]} actions={<><LeadStatusSelect id={lead.id} status={lead.status} />{lead.organizationId ? <Button asChild size="sm" variant="secondary"><Link href={`/admin/customers/${lead.organizationId}`}>Open customer</Link></Button> : <Button asChild size="sm"><Link href={newCustomer}><UserPlus /> Make customer</Link></Button>}</>} />
+      <PageHeader title={lead.name || lead.company || lead.email || lead.leadNumber} description={`${lead.leadNumber} · received ${formatInstant(lead.receivedAt, tz)}${lead.inbox ? ` · ${lead.inbox}` : ""}`} breadcrumbs={[{ label: "Leads", href: "/admin/leads" }, { label: lead.leadNumber }]} actions={<><LeadStatusSelect id={lead.id} status={lead.status} />{lead.websiteChat && <Button asChild size="sm" variant="secondary"><Link href={`/admin/website-chats/${lead.websiteChat.id}`}>Read Pumpy chat ({lead.websiteChat.messageCount})</Link></Button>}{lead.organizationId ? <Button asChild size="sm" variant="secondary"><Link href={`/admin/customers/${lead.organizationId}`}>Open customer</Link></Button> : <Button asChild size="sm"><Link href={newCustomer}><UserPlus /> Make customer</Link></Button>}</>} />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-5">
           <Card>

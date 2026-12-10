@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
-import { Breadcrumbs, CallBtn, Container, RequestBtn } from "./ui";
+import { Breadcrumbs, CallBtn, TextBtn, Container, RequestBtn } from "./ui";
 
 /** Header band for inner pages: navy with the page photo fading in from the right. */
 export function PageHero({
@@ -43,6 +43,7 @@ export function PageHero({
           {actions && (
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <CallBtn />
+              <TextBtn variant="outline-light" />
               <RequestBtn variant="white" />
             </div>
           )}

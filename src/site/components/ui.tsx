@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, Check, ChevronDown, Phone, CalendarCheck } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Phone, CalendarCheck, MessageSquareText } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { company, telHref, abs } from "@/site/config";
+import { company, telHref, smsHref, abs } from "@/site/config";
 import type { Faq } from "@/site/content";
 
 export function Container({ className, children }: { className?: string; children: React.ReactNode }) {
@@ -18,7 +18,7 @@ const btnStyles: Record<NonNullable<BtnProps["variant"]>, string> = {
 };
 export function Btn({ href, className, children, variant = "lime" }: BtnProps) {
   const cls = cn(
-    "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-[15px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-lime focus-visible:ring-offset-2",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-5 py-3 text-[15px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-lime focus-visible:ring-offset-2",
     btnStyles[variant],
     className,
   );
@@ -30,6 +30,14 @@ export function CallBtn({ variant = "lime", className, label }: { variant?: BtnP
   return (
     <Btn href={telHref} variant={variant} className={className}>
       <Phone className="size-4" aria-hidden /> {label ?? `Call ${company.phoneDisplay}`}
+    </Btn>
+  );
+}
+
+export function TextBtn({ variant = "navy", className, label = "Text Us" }: { variant?: BtnProps["variant"]; className?: string; label?: string }) {
+  return (
+    <Btn href={smsHref} variant={variant} className={className}>
+      <MessageSquareText className="size-4" aria-hidden /> {label}
     </Btn>
   );
 }

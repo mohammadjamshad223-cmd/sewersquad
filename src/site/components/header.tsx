@@ -4,9 +4,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRight, ChevronDown, Menu, Phone, UserRound, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, MessageSquareText, Phone, UserRound, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { PORTAL_LOGIN, company, telHref } from "@/site/config";
+import { PORTAL_LOGIN, company, smsHref, telHref } from "@/site/config";
 
 export type NavGroup = { label: string; href: string; all: string; wide?: boolean; items: { label: string; href: string }[] };
 
@@ -31,7 +31,7 @@ export function SiteHeader({ nav }: { nav: NavGroup[] }) {
             <div key={g.label} className="group relative">
               <Link
                 href={g.href}
-                className="flex items-center gap-1 rounded-lg whitespace-nowrap px-3 py-2 text-[15px] font-semibold text-site-ink transition-colors hover:text-site-green group-focus-within:text-site-green"
+                className="flex items-center gap-1 rounded-lg whitespace-nowrap px-2.5 py-2 text-[15px] font-semibold text-site-ink transition-colors hover:text-site-green group-focus-within:text-site-green"
               >
                 {g.label}
                 <ChevronDown className="size-4 transition-transform group-hover:rotate-180" aria-hidden />
@@ -56,14 +56,17 @@ export function SiteHeader({ nav }: { nav: NavGroup[] }) {
           <a href={telHref} className="hidden items-center gap-2 rounded-lg bg-site-navy px-3.5 py-2 text-sm whitespace-nowrap font-bold text-white hover:bg-site-deep md:inline-flex" aria-label={`Call now ${company.phoneDisplay}`}>
             <Phone className="size-4 text-site-lime" aria-hidden /> <span className="xl:hidden">Call Now</span><span className="hidden xl:inline">{company.phoneDisplay}</span>
           </a>
-          <a href={PORTAL_LOGIN} className="hidden items-center gap-2 rounded-lg border border-site-navy/25 px-4 py-2 text-sm font-semibold text-site-navy whitespace-nowrap hover:bg-site-mist 2xl:inline-flex">
-            <UserRound className="size-4" aria-hidden /> Client Portal
+          <a href={smsHref} className="hidden items-center gap-2 whitespace-nowrap rounded-lg bg-site-navy px-3.5 py-2 text-sm font-bold text-white hover:bg-site-deep md:inline-flex" aria-label={`Text us at ${company.phoneDisplay}`}>
+            <MessageSquareText className="size-4 text-site-lime" aria-hidden /> <span className="xl:hidden">Text Now</span><span className="hidden xl:inline">Text</span>
           </a>
           <Link href="/contact" className="hidden items-center gap-2 rounded-lg bg-site-lime px-4 py-2 text-sm whitespace-nowrap font-bold text-site-deep hover:bg-site-lime-hover md:inline-flex">
             Request Service <ArrowRight className="size-4" aria-hidden />
           </Link>
           <a href={telHref} className="grid size-11 place-items-center rounded-lg bg-site-lime text-site-deep md:hidden" aria-label={`Call ${company.phoneDisplay}`}>
             <Phone className="size-5" aria-hidden />
+          </a>
+          <a href={smsHref} className="grid size-11 place-items-center rounded-lg bg-site-lime text-site-deep md:hidden" aria-label={`Text us at ${company.phoneDisplay}`}>
+            <MessageSquareText className="size-5" aria-hidden />
           </a>
           <button
             type="button"
@@ -97,6 +100,7 @@ export function SiteHeader({ nav }: { nav: NavGroup[] }) {
           <div className="mt-6 grid gap-3">
             <Link href="/contact" className="flex items-center justify-center gap-2 rounded-xl bg-site-lime py-3.5 font-bold text-site-deep">Request Service <ArrowRight className="size-4" aria-hidden /></Link>
             <a href={telHref} className="flex items-center justify-center gap-2 rounded-xl border border-white/30 py-3.5 font-bold"><Phone className="size-4" aria-hidden /> Call {company.phoneDisplay}</a>
+            <a href={smsHref} className="flex items-center justify-center gap-2 rounded-xl border border-white/30 py-3.5 font-bold"><MessageSquareText className="size-4" aria-hidden /> Text {company.phoneDisplay}</a>
             <a href={PORTAL_LOGIN} className="flex items-center justify-center gap-2 rounded-xl border border-white/30 py-3.5 font-bold"><UserRound className="size-4" aria-hidden /> Client Portal</a>
           </div>
         </div>

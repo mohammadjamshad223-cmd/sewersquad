@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CheckCircle2, Phone } from "lucide-react";
-import { CallBtn, CheckList, Container, Kicker } from "@/site/components/ui";
+import { CallBtn, TextBtn, CheckList, Container, Kicker } from "@/site/components/ui";
 import { QuoteForm } from "@/site/components/quote-form";
 import { CtaBanner } from "@/site/components/cta-banner";
 import { company, telHref } from "@/site/config";
@@ -99,6 +99,7 @@ export default async function AdLandingPage({ params }: { params: Promise<{ slug
             {mid.sub && <p className="mt-1 text-white/80">{mid.sub}</p>}
           </div>
           <CallBtn />
+          <TextBtn />
         </Container>
       </section>
 

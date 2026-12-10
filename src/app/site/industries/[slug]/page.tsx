@@ -7,6 +7,7 @@ import { Blocks } from "@/site/components/blocks";
 import { CtaBanner } from "@/site/components/cta-banner";
 import { findIndustry, industries } from "@/site/content";
 import { breadcrumbSchema, pageMeta, serviceSchema } from "@/site/schema";
+import { PortalBand } from "@/site/components/portal-promo";
 
 // Unknown slugs fall through to notFound(), which renders the website 404 page.
 export const dynamicParams = true;
@@ -50,6 +51,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           <SideQuote location={`industry:${s.slug}`} />
         </Container>
       </section>
+      <PortalBand />
       <CtaBanner />
     </>
   );

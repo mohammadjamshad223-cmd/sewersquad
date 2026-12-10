@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
-import { CheckCircle2, Gift, Loader2, X } from "lucide-react";
-import { company, telHref } from "@/site/config";
+import { CheckCircle2, Gift, Loader2, UserRound, X } from "lucide-react";
+import { PORTAL_LOGIN, company, telHref } from "@/site/config";
 import { SmsConsent } from "./quote-form";
 
 const OPEN_EVENT = "ss-offer-open";
@@ -30,15 +30,25 @@ function remember(state: "closed" | "claimed") {
   }
 }
 
-/** Slim strip above the header on every page. */
+/** Slim bar above the header on every page: the new customer offer, plus call/text and the Client Portal on wider screens. */
 export function OfferStrip() {
   return (
     <div className="bg-site-deep text-white">
-      <button type="button" onClick={openOffer} className="mx-auto flex w-full max-w-[1280px] items-center justify-center gap-2 px-4 py-2 text-[13px] font-semibold sm:text-sm">
-        <Gift className="size-4 shrink-0 text-site-lime" aria-hidden />
-        <span><span className="hidden sm:inline">New customers: </span>{OFFER}</span>
-        <span className="whitespace-nowrap font-bold text-site-lime underline-offset-2 hover:underline">Claim it →</span>
-      </button>
+      <div className="mx-auto flex max-w-[1280px] items-center justify-center gap-4 px-4 text-[13px] sm:px-6 sm:text-sm md:justify-between">
+        <button type="button" onClick={openOffer} className="flex items-center gap-2 py-2 font-semibold">
+          <Gift className="size-4 shrink-0 text-site-lime" aria-hidden />
+          <span><span className="hidden sm:inline">New customers: </span>{OFFER}</span>
+          <span className="whitespace-nowrap font-bold text-site-lime underline-offset-2 hover:underline">Claim it →</span>
+        </button>
+        <div className="hidden items-center gap-5 font-semibold md:flex">
+          <span className="text-white/85">
+            Call or text <a href={telHref} className="font-bold text-white hover:text-site-lime">{company.phoneDisplay}</a> · 24/7
+          </span>
+          <a href={PORTAL_LOGIN} className="inline-flex items-center gap-1.5 rounded-md border border-white/30 px-2.5 py-1 font-bold hover:border-site-lime hover:text-site-lime">
+            <UserRound className="size-3.5" aria-hidden /> Client Portal
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

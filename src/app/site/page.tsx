@@ -9,6 +9,7 @@ import { coreServices } from "@/site/nav";
 import { PORTAL_LOGIN, company } from "@/site/config";
 import { cities, homeDocs, homeProcess, homeWhy, industries, serviceOptions, testimonials } from "@/site/content";
 import { localBusiness, pageMeta } from "@/site/schema";
+import { PortalShowcase } from "@/site/components/portal-promo";
 
 export const metadata = pageMeta({
   title: "Commercial Grease Trap Cleaning Houston | Sewer Squad",
@@ -93,6 +94,9 @@ export default function HomePage() {
           </div>
         </Container>
       </section>
+
+      {/* Client portal */}
+      <PortalShowcase />
 
       {/* Testimonials */}
       <section className="pb-6">
