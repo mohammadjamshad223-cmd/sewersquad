@@ -2075,3 +2075,32 @@ model WebsiteChat {
 
   @@index([lastMessageAt])
 }
+
+/// A page published on the public website from the admin or by an SEO bot through the API.
+/// Lives at /resources/<slug> next to the built-in guides and is listed in the sitemap.
+model SitePage {
+  id              String    @id @default(uuid()) @db.Uuid
+  slug            String    @unique
+  /// The page's headline (H1).
+  title           String
+  /// The <title> tag Google shows. Falls back to the headline.
+  metaTitle       String?
+  metaDescription String
+  /// Body in simple Markdown: ## headings, paragraphs, - lists, [links](/path).
+  body            String
+  /// [{ q, a }]
+  faqs            Json      @default("[]")
+  heroImage       String?
+  /// Closing call to action shown in the green box.
+  cta             String?
+  published       Boolean   @default(true)
+  publishedAt     DateTime?
+  /// "api" (a bot) or "admin".
+  source          String    @default("admin")
+  createdById     String?   @db.Uuid
+  updatedById     String?   @db.Uuid
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([published, publishedAt])
+}

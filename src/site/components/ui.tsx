@@ -72,12 +72,19 @@ export function Rich({ text }: { text: string }) {
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) {
     if (m.index > last) parts.push(text.slice(last, m.index));
-    const external = /^https?:/.test(m[2]!);
+    const href = m[2]!;
+    const external = /^(https?:|tel:|sms:|mailto:)/i.test(href);
+    // Only site paths and ordinary web, phone, text and email links; anything else stays plain text.
+    if (!external && !(href.startsWith("/") && !href.startsWith("//"))) {
+      parts.push(m[1]);
+      last = m.index + m[0].length;
+      continue;
+    }
     parts.push(
       external ? (
-        <a key={m.index} href={m[2]} target="_blank" rel="noopener" className="font-semibold text-site-green underline underline-offset-2 hover:text-site-navy">{m[1]}</a>
+        <a key={m.index} href={href} {...(/^https?:/i.test(href) ? { target: "_blank", rel: "noopener" } : {})} className="font-semibold text-site-green underline underline-offset-2 hover:text-site-navy">{m[1]}</a>
       ) : (
-        <Link key={m.index} href={m[2]!} className="font-semibold text-site-green underline underline-offset-2 hover:text-site-navy">{m[1]}</Link>
+        <Link key={m.index} href={href} className="font-semibold text-site-green underline underline-offset-2 hover:text-site-navy">{m[1]}</Link>
       ),
     );
     last = m.index + m[0].length;

@@ -26,6 +26,17 @@ const contact = obj({
   sms_opt_in: bool("Only when the person agreed to texts."), sms_opt_in_source: s("How they agreed, e.g. \"Verbal, on the phone 12/9\". Required with sms_opt_in."),
 }, ["name"]);
 const business = obj({ name: s("Business name"), contact_name: s(), phone: s(), email: s(), address: s(), website: s(), notes: s("Why they're a good prospect.") }, ["name"]);
+const sitePage = (required: string[]) => obj({
+  title: s("The headline (H1), 5-140 characters."),
+  slug: s("lowercase-words-with-dashes, max 90. Defaults to the title. Becomes /resources/<slug>."),
+  meta_title: s("Google title, max 70. Defaults to \"<title> | Sewer Squad\"."),
+  meta_description: s("Google description, 50-170 characters."),
+  body: s("The article in simple Markdown, 200-60000 characters: '## ' and '### ' headings, '- ' or '1. ' lists, blank lines between paragraphs, [text](/path) links. Other formatting is removed."),
+  faqs: { type: "array", maxItems: 15, items: obj({ q: s(), a: s() }, ["q", "a"]), description: "Shown on the page and marked up for Google." },
+  hero_image: e(["/jobs/team-and-fleet.webp", "/jobs/hose-into-interceptor.webp", "/jobs/interceptor-pump-topdown.webp", "/jobs/open-trap-lid-off.webp", "/jobs/scraping-open-trap.webp", "/jobs/grease-trap-interior-detail.webp", "/jobs/hose-across-lot.webp", "/jobs/night-emergency-service.webp", "/svc_grease_trap_hero.webp", "/svc_grit_trap_hero.webp", "/svc_lint_trap_hero.webp", "/svc_septic_hero.webp", "/svc_hydro_jetting_hero.webp", "/svc_maintenance_hero.webp", "/svc_pipe_camera_hero.webp"], "Header photo. Defaults to the team and fleet photo."),
+  cta: s("Closing call-to-action sentence, max 300."),
+  published: bool("Default true. false saves it hidden."),
+}, required);
 const customerFields = { name: s(), type: e(["restaurant_group", "restaurant", "hotel", "hospital", "school", "grocery", "institutional", "other"]), email: s(), phone: s(), website: s(), notes: s() };
 
 const listParams = [
@@ -46,8 +57,8 @@ export async function GET() {
     openapi: "3.1.0",
     info: {
       title: "Sewer Squad agent API",
-      version: "1.1",
-      description: "Read business data and add or change customers, locations, contacts, jobs, leads and daily lead (call) lists. Money is in US dollars. Writes need a \"Read & write\" key from Settings → Integrations. Nothing can be deleted, and invoices and payments are read-only.",
+      version: "1.2",
+      description: "Read business data and add or change customers, locations, contacts, jobs, leads, daily lead (call) lists and pages on the public website. Money is in US dollars. Writes need a \"Read & write\" key from Settings → Integrations. Nothing can be deleted (website pages can be unpublished), and invoices and payments are read-only.",
     },
     servers: [{ url: `${env().APP_URL.replace(/\/$/, "")}/api/v1` }],
     components: { securitySchemes: { key: { type: "http", scheme: "bearer" } } },
@@ -77,6 +88,11 @@ export async function GET() {
         post: write("Add today's list of businesses to call. Duplicates (same phone or name) are skipped.", obj({ name: s("e.g. \"Heights restaurants – Dec 9\""), notes: s(), businesses: { type: "array", maxItems: 500, items: business } }, ["name", "businesses"])),
       },
       "/lead-lists/{id}/businesses": { post: write("Add more businesses to an existing lead list.", obj({ businesses: { type: "array", maxItems: 500, items: business } }, ["businesses"]), idParam) },
+      "/site-pages": {
+        get: { summary: "List the pages added to the public website (newest first), with their ids and live URLs.", parameters: listParams.filter((p) => p.name === "page" || p.name === "limit"), responses: { 200: ok("A page: {data, page, limit, total, has_more}"), ...errors } },
+        post: write("Publish a new page on the website at https://www.sewersquadservices.com/resources/<slug>. Needs a read & write key whose creator may publish website pages. It appears in the sitemap and the guides list right away.", sitePage(["title", "meta_description", "body"])),
+      },
+      "/site-pages/{id}": { patch: write("Change a website page. Send only the fields to change; published:false takes it off the website.", sitePage([]), idParam) },
       "/invoices": list("List invoices (read-only)"),
       "/payments": list("List payments (read-only)"),
     },
