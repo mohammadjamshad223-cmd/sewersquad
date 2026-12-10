@@ -40,6 +40,30 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
 
+/**
+ * The public website (www host, see src/middleware.ts) also loads Google Tag Manager for ad
+ * conversion tracking, so it gets its own policy. The portal keeps the strict one above; a
+ * website preview on the portal host runs without tracking.
+ */
+const SITE_HOST_PATTERN = (process.env.SITE_HOSTS ?? "www.sewersquadservices.com")
+  .split(",").map((h) => h.trim().replace(/\./g, "\\.")).filter(Boolean).join("|");
+const gtm = "https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://www.google.com";
+const siteCsp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${gtm}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  `connect-src 'self'${isDev ? " ws:" : ""} ${gtm}`,
+  `frame-src ${gtm}`,
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+const siteHeaders = securityHeaders.map((h) => (h.key === "Content-Security-Policy" ? { ...h, value: siteCsp } : h));
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["@node-rs/argon2", "@prisma/client"],
@@ -47,7 +71,10 @@ const nextConfig: NextConfig = {
     serverActions: { bodySizeLimit: "25mb" },
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", missing: [{ type: "host", value: `(${SITE_HOST_PATTERN})` }], headers: securityHeaders },
+      { source: "/:path*", has: [{ type: "host", value: `(${SITE_HOST_PATTERN})` }], headers: siteHeaders },
+    ];
   },
 };
 

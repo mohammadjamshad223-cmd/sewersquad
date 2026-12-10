@@ -1,0 +1,366 @@
+[
+ {
+  "slug": "car-wash-services-houston",
+  "name": "Car Washes",
+  "metaTitle": "Car Wash Grit Trap & Bay Cleaning Houston | Sewer Squad",
+  "metaDesc": "Grit trap, pit & reclaim tank cleaning for Houston car washes. Keep bays open and inspections passing. Scheduled service available.",
+  "h1": "Grit Trap & Bay Cleaning for Houston Car Washes",
+  "heroImg": "/industry-bg/car-washes.webp",
+  "ctaImg": "/jobs/team-and-fleet.webp",
+  "gallery": [
+   "/jobs/open-trap-lid-off.webp",
+   "/jobs/truck-parked-onsite.webp",
+   "/jobs/hose-across-lot.webp"
+  ],
+  "blocks": [
+   {
+    "type": "para",
+    "text": "Every car you wash leaves its dirt behind — in your pits, traps, and reclaim tanks. Sewer Squad keeps self-serve, in-bay automatic, and tunnel washes across greater Houston draining, flowing, and open for business."
+   },
+   {
+    "type": "heading",
+    "text": "What we handle for car washes"
+   },
+   {
+    "type": "list",
+    "items": [
+     "Grit trap and mud sump pumping",
+     "Wash bay pit and trench drain cleaning",
+     "Reclaim and settling tank service",
+     "Hydro jetting for sand-clogged lines",
+     "Repairs to trap baffles, lids, and drains"
+    ]
+   },
+   {
+    "type": "para",
+    "text": "Flooded bays turn customers around at the entrance, and grit that escapes to the sewer draws city attention fast. High-volume sites typically need service every 60–90 days — more often after Houston's storm seasons wash extra sand and mud onto your lot. We'll assess your volume and build a schedule that keeps every bay earning. Multi-site operators get one contact, one invoice, and identical documentation across every location."
+   }
+  ],
+  "cta": "Free site assessment for wash operators — call today."
+ },
+ {
+  "slug": "restaurant-grease-trap-cleaning-houston",
+  "name": "Restaurants",
+  "metaTitle": "Restaurant Grease Trap Cleaning Houston | Sewer Squad",
+  "metaDesc": "Grease trap cleaning built for restaurants: off-hours service, compliance documentation & 24/7 emergency response across Houston.",
+  "h1": "Grease Trap Cleaning for Houston Restaurants",
+  "heroImg": "/industry-bg/restaurants.webp",
+  "ctaImg": "/jobs/night-emergency-service.webp",
+  "gallery": [
+   "/jobs/hose-into-interceptor.webp",
+   "/jobs/interceptor-pump-topdown.webp",
+   "/jobs/grease-trap-interior-detail.webp"
+  ],
+  "blocks": [
+   {
+    "type": "para",
+    "text": "Your kitchen runs on tight margins and tighter schedules — a grease backup during dinner service is a disaster you can't afford. Sewer Squad services restaurant grease traps across Houston with the two things chefs and owners actually care about: showing up when we say we will, and keeping you compliant without you thinking about it."
+   },
+   {
+    "type": "heading",
+    "text": "Built around restaurant operations"
+   },
+   {
+    "type": "list",
+    "items": [
+     "Service scheduled around your prep and service hours — early morning and off-hours available",
+     "Complete pump-outs, never partial skims that fail early",
+     "Manifests and documentation filed and ready for any inspection",
+     "Hydro jetting for grease-hardened kitchen lines",
+     "24/7 emergency response when something goes wrong anyway"
+    ]
+   },
+   {
+    "type": "para",
+    "text": "From food trucks and taquerias to full-service kitchens and banquet halls, we service traps of every size — indoor under-sink units to 3,000-gallon exterior interceptors. Ask about maintenance plans: most restaurants are fully covered, documented, and compliant for less than the cost of a single emergency."
+   }
+  ],
+  "cta": "Get a free quote — and never think about your grease trap again."
+ },
+ {
+  "slug": "gas-station-trap-cleaning-houston",
+  "name": "Gas Stations & Convenience Stores",
+  "metaTitle": "Gas Station & C-Store Trap Cleaning Houston | Sewer Squad",
+  "metaDesc": "Grease & grit trap service for gas stations and c-stores in Houston. Food service traps, fuel island drains & multi-site scheduling.",
+  "h1": "Trap Cleaning for Gas Stations & Convenience Stores in Houston",
+  "heroImg": "/industry-bg/gas-stations.webp",
+  "ctaImg": "/jobs/team-and-fleet.webp",
+  "gallery": [
+   "/jobs/scraping-open-trap.webp",
+   "/jobs/truck-controls-onsite.webp",
+   "/jobs/hose-across-lot.webp"
+  ],
+  "blocks": [
+   {
+    "type": "para",
+    "text": "Today's c-store is half restaurant — fried chicken, taquitos, kolaches — and that means grease traps that fill up just like any kitchen's. Add fuel island drains and car wash bays, and a single station can have three different traps with three different compliance requirements. Sewer Squad handles all of them in one visit."
+   },
+   {
+    "type": "heading",
+    "text": "One-stop service for stations"
+   },
+   {
+    "type": "list",
+    "items": [
+     "Kitchen grease trap pumping and cleaning",
+     "Grit trap and oil/water separator service",
+     "Car wash pit cleaning (for sites with washes)",
+     "Storm drain and catch basin cleaning",
+     "Full documentation for every unit, every visit"
+    ]
+   },
+   {
+    "type": "para",
+    "text": "Multi-site operators are our specialty: one point of contact, consistent service across every location, and consolidated records so your compliance file is always complete. Whether you run one corner store or a regional chain across Texas, we scale with you."
+   }
+  ],
+  "cta": "Ask about multi-location pricing — call for a free quote."
+ },
+ {
+  "slug": "hotel-grease-trap-services-houston",
+  "name": "Hotels & Hospitality",
+  "metaTitle": "Hotel Grease Trap Services Houston | Sewer Squad",
+  "metaDesc": "Grease trap, lint trap & drain services for Houston hotels. Discreet, scheduled, documented. Keep kitchens and laundries running.",
+  "h1": "Grease Trap & Lint Trap Services for Houston Hotels",
+  "heroImg": "/industry-bg/hotels.webp",
+  "ctaImg": "/jobs/night-emergency-service.webp",
+  "gallery": [
+   "/jobs/interceptor-pump-topdown.webp",
+   "/jobs/hose-into-interceptor.webp",
+   "/jobs/truck-parked-onsite.webp"
+  ],
+  "blocks": [
+   {
+    "type": "para",
+    "text": "A hotel never closes — which means its kitchen, laundry, and drains never get a day off either. Sewer Squad services hospitality properties across Houston with discreet, scheduled maintenance that guests never notice and engineers never worry about."
+   },
+   {
+    "type": "heading",
+    "text": "What we service in hotels"
+   },
+   {
+    "type": "list",
+    "items": [
+     "Kitchen grease traps and exterior interceptors",
+     "Laundry lint traps and interceptors",
+     "Floor drains and trench drains",
+     "Hydro jetting for kitchen and laundry lines",
+     "24/7 emergency response"
+    ]
+   },
+   {
+    "type": "para",
+    "text": "Banquet weekends, conference seasons, and holiday buffets all push extra grease into your traps — we build schedules around your occupancy patterns, not a generic calendar. Service happens at the hours you choose, our crews work clean and quiet, and every visit is documented for your engineering records and health inspections."
+   },
+   {
+    "type": "para",
+    "text": "One property or a whole portfolio: one vendor, one standard, zero surprises."
+   }
+  ],
+  "cta": "Talk to us about a property maintenance plan — free assessment for chief engineers and GMs."
+ },
+ {
+  "slug": "residential-septic-services-houston",
+  "name": "Residential Homes",
+  "metaTitle": "Residential Septic Tank Pumping Houston | Sewer Squad",
+  "metaDesc": "Honest residential septic pumping & repair around Houston. Straight answers, fair prices, licensed disposal. Schedule your pump-out today.",
+  "h1": "Residential Septic Tank Pumping & Cleaning Around Houston",
+  "heroImg": "/industry-bg/residential-septic.webp",
+  "ctaImg": "/jobs/team-and-fleet.webp",
+  "gallery": [
+   "/jobs/truck-parked-onsite.webp",
+   "/jobs/hose-across-lot.webp",
+   "/jobs/truck-controls-onsite.webp"
+  ],
+  "aiGenerated": true,
+  "blocks": [
+   {
+    "type": "para",
+    "text": "If your home runs on a septic system, regular pumping is the difference between a system that lasts decades and a five-figure drain field replacement. Sewer Squad brings the same licensed, documented service we deliver to commercial customers to homeowners across the greater Houston area."
+   },
+   {
+    "type": "heading",
+    "text": "What homeowners get"
+   },
+   {
+    "type": "list",
+    "items": [
+     "Complete tank pump-out — solids and sludge, not just the easy liquid",
+     "Honest condition report with photos of your tank",
+     "Baffle, tee, and lid repairs done on the spot when possible",
+     "Tank locating for homes where nobody remembers where it is",
+     "Friendly reminders when your next service is due"
+    ]
+   },
+   {
+    "type": "para",
+    "text": "No scare tactics, no invented problems, no surprise charges. We tell you exactly what your tank needs — and just as importantly, what it doesn't. Most homes need pumping every 3 to 5 years; big households, garbage disposals, and home businesses shorten that."
+   }
+  ],
+  "cta": "Been more than three years? Schedule your pump-out today."
+ },
+ {
+  "slug": "school-cafeteria-grease-trap-houston",
+  "name": "Schools & Universities",
+  "metaTitle": "School Cafeteria Grease Trap Service Houston | Sewer Squad",
+  "metaDesc": "Grease trap service for school & campus cafeterias in Houston. Background-checked crews, summer deep cleans, district-wide scheduling.",
+  "h1": "Cafeteria Grease Trap Services for Houston Schools & Universities",
+  "heroImg": "/industry-bg/schools.webp",
+  "ctaImg": "/jobs/team-and-fleet.webp",
+  "gallery": [
+   "/jobs/scraping-open-trap.webp",
+   "/jobs/interceptor-pump-topdown.webp",
+   "/jobs/hose-into-interceptor.webp"
+  ],
+  "blocks": [
+   {
+    "type": "para",
+    "text": "A cafeteria that feeds hundreds of students a day produces restaurant-level grease on an institutional budget. Sewer Squad services school kitchens across the Houston area with scheduling, documentation, and crews built for educational environments."
+   },
+   {
+    "type": "heading",
+    "text": "Built for campuses"
+   },
+   {
+    "type": "list",
+    "items": [
+     "Service scheduled outside of school hours and around the academic calendar",
+     "Summer break deep cleans — traps, lines, and floor drains while kitchens are empty",
+     "District-wide scheduling: every campus on one coordinated plan",
+     "Complete compliance documentation for district records",
+     "Hydro jetting for aging campus drain lines"
+    ]
+   },
+   {
+    "type": "para",
+    "text": "We work with facility directors and child nutrition departments to keep every kitchen compliant without disrupting a single lunch period. Purchase orders, vendor onboarding, insurance certificates — we know the drill and make procurement easy."
+   }
+  ],
+  "cta": "Facility directors: request a district-wide service quote today."
+ },
+ {
+  "slug": "daycare-grease-trap-cleaning-houston",
+  "name": "Daycares & Childcare Facilities",
+  "metaTitle": "Daycare Grease Trap Cleaning Houston | Sewer Squad",
+  "metaDesc": "Grease trap cleaning for daycares & childcare centers in Houston. Off-hours service, safe clean crews, licensing-ready documentation.",
+  "h1": "Grease Trap Cleaning for Houston Daycares & Childcare Centers",
+  "heroImg": "/industry-bg/daycare.webp",
+  "ctaImg": "/jobs/team-and-fleet.webp",
+  "gallery": [
+   "/jobs/hose-into-interceptor.webp",
+   "/jobs/grease-trap-interior-detail.webp",
+   "/jobs/truck-parked-onsite.webp"
+  ],
+  "aiGenerated": true,
+  "blocks": [
+   {
+    "type": "para",
+    "text": "Daycare kitchens are small, but the standards they're held to are not. Between health inspections and childcare licensing visits, your facility's records need to be spotless — including proof that your grease trap is professionally maintained."
+   },
+   {
+    "type": "heading",
+    "text": "Why childcare centers choose Sewer Squad"
+   },
+   {
+    "type": "list",
+    "items": [
+     "Service scheduled before drop-off or after pickup — never during care hours",
+     "Clean, professional, background-checked crews",
+     "Complete documentation ready for health and licensing inspections",
+     "Right-sized service for smaller kitchen traps — you're not overpaying for a restaurant-scale visit",
+     "Odor problems solved fast, because parents notice"
+    ]
+   },
+   {
+    "type": "para",
+    "text": "Many centers don't realize their under-sink trap needs professional service until an inspection flags it. If you're not sure what you have or when it was last cleaned, we'll take a look, tell you honestly, and set up a simple schedule that keeps you covered."
+   }
+  ],
+  "cta": "Get inspection-ready — call for a free trap assessment."
+ },
+ {
+  "slug": "laundromat-lint-trap-cleaning-houston",
+  "name": "Laundromats",
+  "metaTitle": "Laundromat Lint Trap Cleaning Houston | Sewer Squad",
+  "metaDesc": "Lint trap & interceptor cleaning for Houston laundromats. Prevent floods, keep machines draining & stay compliant. Scheduled service.",
+  "h1": "Lint Trap Cleaning for Houston Laundromats",
+  "heroImg": "/industry-bg/laundromats.webp",
+  "ctaImg": "/jobs/team-and-fleet.webp",
+  "gallery": [
+   "/jobs/open-trap-lid-off.webp",
+   "/jobs/hose-across-lot.webp",
+   "/jobs/truck-controls-onsite.webp"
+  ],
+  "aiGenerated": true,
+  "blocks": [
+   {
+    "type": "para",
+    "text": "Forty machines draining all day push an astonishing amount of lint, hair, and detergent sludge into your interceptor. When it clogs, water comes up through the floor drains — in the middle of your busiest Saturday, in front of every customer."
+   },
+   {
+    "type": "heading",
+    "text": "Laundromat services"
+   },
+   {
+    "type": "list",
+    "items": [
+     "Lint trap and interceptor pump-outs",
+     "Pressure washing of trap interiors",
+     "Floor drain and trench drain cleaning",
+     "Hydro jetting for sludge-lined drain lines",
+     "Baffle, tee, and lid repairs"
+    ]
+   },
+   {
+    "type": "para",
+    "text": "Lint sludge is dense, matted, and beyond what a mop-sink snake can handle — it takes vacuum equipment and crews who service these traps every week. We schedule around your hours (early mornings before open work great), get in, get it done, and leave your floor dry and your paperwork complete."
+   },
+   {
+    "type": "para",
+    "text": "Most laundromats do best on a 30–90 day cycle depending on machine count. We'll recommend the right interval for your volume — honestly."
+   }
+  ],
+  "cta": "Don't wait for the Saturday flood. Schedule your lint trap service today."
+ },
+ {
+  "slug": "commercial-kitchen-grease-trap-houston",
+  "name": "Commercial Kitchens (catch-all)",
+  "metaTitle": "Commercial Kitchen Grease Traps Houston | Sewer Squad",
+  "metaDesc": "Grease trap service for every commercial kitchen: catering, food halls, ghost kitchens, senior living & hospitals across Houston.",
+  "h1": "Grease Trap Services for Every Commercial Kitchen in Houston",
+  "heroImg": "/industry-bg/commercial-kitchen.webp",
+  "ctaImg": "/jobs/night-emergency-service.webp",
+  "gallery": [
+   "/jobs/interceptor-pump-topdown.webp",
+   "/jobs/grease-trap-interior-detail.webp",
+   "/jobs/scraping-open-trap.webp"
+  ],
+  "aiGenerated": true,
+  "blocks": [
+   {
+    "type": "para",
+    "text": "If it has a commercial kitchen, it has a grease trap — and that trap is our business. Beyond restaurants, Sewer Squad services the full spectrum of Houston food operations:"
+   },
+   {
+    "type": "list",
+    "items": [
+     "Catering companies & commissaries — high-volume prep with traps that fill fast",
+     "Food halls & ghost kitchens — shared traps with shared responsibility; we help sort out who owes what",
+     "Senior living & assisted care — three meals a day, every day, with residents who can't tolerate downtime",
+     "Hospitals & medical facilities — institutional kitchens with institutional compliance standards",
+     "Churches, event venues & country clubs — feast-or-famine volume that needs smart scheduling",
+     "Corporate cafeterias & employers — facility managers love our documentation"
+    ]
+   },
+   {
+    "type": "heading",
+    "text": "One standard for every kitchen"
+   },
+   {
+    "type": "para",
+    "text": "Whatever the operation, the service is the same: complete pump-outs, honest condition reports, licensed disposal, and paperwork that satisfies any inspector in Texas. If your kitchen type isn't listed anywhere on our site, call anyway — if it involves fats, oils, and grease, we've almost certainly serviced one like it."
+   }
+  ],
+  "cta": "Every kitchen is different. Every trap gets the same complete service. Call for a quote."
+ }
+]

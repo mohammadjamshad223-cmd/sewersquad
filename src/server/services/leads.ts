@@ -183,6 +183,68 @@ export async function ingestInboundEmail(emailId: string) {
   return { kind: "lead" as const, leadId: lead.id };
 }
 
+export const websiteLeadSchema = z.object({
+  name: z.string().trim().min(1, "Enter your name.").max(200),
+  phone: z.string().trim().min(7, "Enter a phone number.").max(40).regex(/^[\d\s()+.\-x]+$/i, "Enter a valid phone number."),
+  business: z.string().trim().max(200).optional().default(""),
+  zip: z.string().trim().max(12).optional().default(""),
+  service: z.string().trim().max(120).optional().default(""),
+  message: z.string().trim().max(5000).optional().default(""),
+  smsService: z.boolean().optional().default(false),
+  smsMarketing: z.boolean().optional().default(false),
+  /** Which form on which page (e.g. "contact", "lp:grit-trap-cleaning-houston"). */
+  location: z.string().trim().max(200).optional().default(""),
+  page: z.string().trim().max(500).optional().default(""),
+  /** Ad attribution (gclid, utm_*) captured from the landing URL. */
+  attribution: z.record(z.string().max(60), z.string().max(300)).optional().default({}),
+});
+
+/**
+ * A quote request from the public website: becomes a NEW lead (source "website") and alerts staff.
+ * SMS consent is recorded with time, IP and page, as the text-message program requires.
+ */
+export async function createWebsiteLead(input: z.infer<typeof websiteLeadSchema>, meta: { ip: string; userAgent: string }) {
+  const at = new Date();
+  const consent = [
+    input.smsService ? "service-related texts" : null,
+    input.smsMarketing ? "marketing texts" : null,
+  ].filter(Boolean);
+  const attribution = Object.entries(input.attribution).filter(([k]) => /^(gclid|gbraid|wbraid|fbclid|utm_[a-z]+)$/.test(k));
+  const message = [
+    input.service && `Service: ${input.service}`,
+    input.zip && `ZIP: ${input.zip}`,
+    input.message,
+    consent.length ? `SMS consent: agreed to ${consent.join(" and ")} on ${at.toISOString()} from IP ${meta.ip} on ${input.page || "the website"}.` : "SMS consent: not given.",
+    attribution.length ? `Source: ${attribution.map(([k, v]) => `${k}=${v}`).join(", ")}` : null,
+  ].filter(Boolean).join("\n\n");
+
+  const lead = await prisma.$transaction(async (tx) => {
+    const created = await tx.lead.create({
+      data: {
+        leadNumber: await numbers.lead(tx),
+        source: "website",
+        name: input.name,
+        company: input.business || null,
+        phone: input.phone,
+        subject: input.service ? `Website quote: ${input.service}`.slice(0, 300) : "Website quote request",
+        message,
+        receivedAt: at,
+        activities: { create: { kind: "note", body: `Quote request from the website${input.location ? ` (${input.location})` : ""}.\n\n${message}`, occurredAt: at } },
+      },
+    });
+    await audit(tx, {
+      actorId: null,
+      action: "lead.create_from_website",
+      entityType: "Lead",
+      entityId: created.id,
+      after: { service: input.service, location: input.location, page: input.page, smsService: input.smsService, smsMarketing: input.smsMarketing, ip: meta.ip, userAgent: meta.userAgent.slice(0, 300) },
+    });
+    return created;
+  });
+  await notifyStaff(`New website lead: ${lead.name ?? lead.phone ?? "unknown"}`, `${input.service || "Quote request"}${input.business ? ` · ${input.business}` : ""} · ${input.phone}`, `/admin/leads/${lead.id}`, `lead:${lead.id}`);
+  return lead;
+}
+
 async function notifyStaff(title: string, body: string, link: string, dedupeKey: string) {
   const userIds = await staffWithPermission(prisma, "support.manage");
   if (!userIds.length) return;

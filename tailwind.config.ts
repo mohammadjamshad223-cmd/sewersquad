@@ -38,11 +38,25 @@ const config: Config = {
         warning: { DEFAULT: "hsl(var(--warning))", soft: "hsl(var(--warning-soft))" },
         success: { DEFAULT: "hsl(var(--success))", soft: "hsl(var(--success-soft))" },
         info: { DEFAULT: "hsl(var(--info))", soft: "hsl(var(--info-soft))" },
+        // Public website (src/app/site): fixed colors, not the portal's light/dark tokens.
+        site: {
+          navy: "#002957",
+          deep: "#001D3F",
+          ink: "#0B1F3A",
+          lime: "#7DC242",
+          "lime-hover": "#6DB232",
+          green: "#3F7A12",
+          mint: "#F1F8EA",
+          mist: "#F4F7FB",
+          line: "#E3E8EF",
+          text: "#3D4B5F",
+        },
       },
       borderRadius: { lg: "10px", md: "8px", sm: "6px" },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        display: ["var(--font-display)", "var(--font-sans)", "ui-sans-serif", "sans-serif"],
       },
       boxShadow: {
         card: "0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.04)",

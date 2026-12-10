@@ -1,0 +1,688 @@
+[
+ {
+  "slug": "grease-trap-pumping-katy",
+  "title": "Grease Trap Pumping in Katy, TX",
+  "metaTitle": "Grease Trap Pumping Katy TX | Sewer Squad",
+  "metaDesc": "Grease trap pumping for Katy, TX restaurants and commercial kitchens. Full pump-outs with a manifest every visit. Call 346-244-5579. Available 24/7.",
+  "heroImg": "/service-grease-trap-maintenance-action.webp",
+  "heroAlt": "Hose pumping out a commercial kitchen grease trap, Sewer Squad grease trap pumping in Katy, TX",
+  "city": "Katy",
+  "back": {
+   "to": "/service-areas/katy",
+   "label": "← Katy, TX service area"
+  },
+  "crumbs": [
+   {
+    "name": "Home",
+    "path": "/"
+   },
+   {
+    "name": "Service Areas",
+    "path": "/service-areas"
+   },
+   {
+    "name": "Katy",
+    "path": "/service-areas/katy"
+   },
+   {
+    "name": "Grease Trap Pumping in Katy, TX",
+    "path": "/services/grease-trap-pumping-katy"
+   }
+  ],
+  "heroHeadline": "Grease Trap Pumping in Katy, TX",
+  "heroSub": "Full grease trap and interceptor pump-outs for Katy restaurants, commercial kitchens and food service businesses in Harris, Fort Bend and Waller County.",
+  "badges": [
+   "24/7 service",
+   "Manifest every visit",
+   "Licensed & permitted"
+  ],
+  "intro": [
+   "Sewer Squad pumps grease traps and interceptors for Katy, TX restaurants and commercial kitchens. Every pump-out is a full evacuation, with a manifest for your files. Katy sits in Harris, Fort Bend and Waller County, so the rules can differ by address. Call 346-244-5579, 24/7, to book.",
+   "Katy is not one set of rules. Your address decides which city, county or water district oversees your kitchen and your grease trap. Give us the address when you call, and we will schedule the pump-out and recommend an interval after we see how fast your trap fills."
+  ],
+  "includedTitle": "What a Katy pump-out includes",
+  "included": [
+   "Full evacuation of the grease cap, the water layer and the solids on the bottom",
+   "Hardened grease broken up and removed, not skimmed off the top",
+   "A look at baffles, tees and lids while the trap is empty",
+   "A waste manifest for your compliance file after every visit",
+   "Transport and disposal at a licensed facility",
+   "One-time pump-outs or a recurring schedule for your kitchen"
+  ],
+  "whyTitle": "What to know in Katy",
+  "whyMatters": [
+   "Katy straddles three counties, and the paperwork changes with the address. The City of Katy says food establishments need plans approved by the Harris County Health Department before city inspectors review them, and restaurants must submit a Harris County pre-opening package and final report to Code Enforcement (see the [City of Katy certificate of occupancy application](https://www.cityofkaty.com/home/showpublisheddocument/5677/638848163190370000)).",
+   "In unincorporated Fort Bend County, the [County opening guide for food establishments](https://www.fortbendcountytx.gov/sites/default/files/document-central/document-central/environmental-health-documents/permitting/Food-Establishment-General-Requirements---Final-08-19-26.pdf) says grease traps must be outside the building with an outside clean-out, and that the local water utility or MUD has its own grease interceptor requirements. In unincorporated Harris County, the [County food establishment rules](https://www.cclerk.hctx.net/commctagenda/2024/12-10-2024/Items/0222_1_1210_PHS_Rules%20of%20Food%20Establishments.pdf) say grease traps, interceptors and sample wells go outside the food establishment after plan review.",
+   "How often to pump depends on who sets the rule for your address. The City of Houston rule, full evacuation at least quarterly and sooner at 25% of the wetted height, applies inside Houston city limits (see our [Houston grease trap regulations guide](/resources/houston-grease-trap-regulations)). The [TCEQ model grease standards](https://www.tceq.texas.gov/assistance/water/wastewater/fog/modelstandards.html), which Texas cities may adopt, use the same 90-day and 25% marks. We cannot tell from here whether your sewer provider has adopted them, so check your city, MUD or lease. Our [pumping interval guide](/resources/how-often-pump-grease-trap-texas) explains the 25% rule.",
+   "The City of Katy explains the reason in its own [Cease the Grease notice](https://www.cityofkaty.com/Home/Components/News/News/712/158?arch=1): fats, oils and grease harden in the drain, clog sewer pipes and can cause sanitary sewer overflows. A trap that is pumped fully and on time keeps that grease out of the line.",
+   "Katy food service runs along the I-10 corridor and around Katy Mills and LaCenterra. That means fryer-heavy restaurants, hotel and event kitchens, grocery delis and bakeries, and shopping-center interceptors that serve several tenants at once. A shared interceptor fills faster than any one tenant expects, so tell us who authorizes service when you call.",
+   "Licensed and permitted: Sewer Squad is a City of Houston permitted transporter (#2164) and is registered with TCEQ (#26967). New customers get 25% off their first grease trap service through Dec 31, 2026."
+  ],
+  "whoNeeds": [
+   {
+    "type": "Restaurants & Cafes",
+    "desc": "Fryer and grill kitchens along I-10 and in Katy shopping centers."
+   },
+   {
+    "type": "Hotels & Event Venues",
+    "desc": "Banquet and breakfast kitchens that push grease into the trap on busy weekends."
+   },
+   {
+    "type": "Grocery Delis & Bakeries",
+    "desc": "Prep areas and delis that feed one shared trap."
+   },
+   {
+    "type": "Shopping-Center Tenants & Landlords",
+    "desc": "Shared interceptors serving several tenants, with service set by the property."
+   },
+   {
+    "type": "Schools & Daycares",
+    "desc": "Cafeteria and daycare kitchens with a trap that fills steadily."
+   }
+  ],
+  "process": [
+   {
+    "step": "01",
+    "title": "Call With the Address",
+    "desc": "Call 346-244-5579 with your business name, your Katy-area address and, if you know it, the trap size and location."
+   },
+   {
+    "step": "02",
+    "title": "Pick a Time",
+    "desc": "We schedule around your prep and service hours, one time or on a recurring schedule."
+   },
+   {
+    "step": "03",
+    "title": "Full Pump-Out",
+    "desc": "We vacuum out the grease cap, the water and the bottom solids, then look over baffles, tees and lids."
+   },
+   {
+    "step": "04",
+    "title": "Manifest and Interval",
+    "desc": "You get the manifest, and we recommend an interval based on what we found in your trap."
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Do you pump grease traps in Katy, TX?",
+    "a": "Yes. Sewer Squad pumps grease traps and interceptors for restaurants and commercial kitchens in Katy and nearby areas of Harris, Fort Bend and Waller County. Call 346-244-5579 any time, 24/7."
+   },
+   {
+    "q": "Does the Houston 90-day rule apply to my Katy restaurant?",
+    "a": "The City of Houston rule applies inside Houston city limits. A Katy address may be in another city or unincorporated, and your city, county or MUD sets the rule there. TCEQ model standards use 90 days and 25% of wetted height. Check with your provider or lease, and we can suggest an interval after seeing your trap."
+   },
+   {
+    "q": "Where does my grease trap have to be located?",
+    "a": "It depends on the county. Fort Bend County requires traps outside the building with an outside clean-out, and Harris County rules for unincorporated areas place traps, interceptors and sample wells outside the food establishment. Your water district or MUD may also have a say, so check before you build or remodel."
+   },
+   {
+    "q": "How often should a Katy restaurant pump its grease trap?",
+    "a": "It depends on your kitchen and your address. Busy kitchens commonly need pumping every 30 to 60 days, and no trap should be left past 25% of its wetted height. We recommend an interval after seeing how fast your trap fills."
+   },
+   {
+    "q": "Do I get a manifest after the pump-out?",
+    "a": "Yes. Every pump-out comes with a waste manifest showing what was removed and where it went, which is what inspectors and landlords ask to see."
+   },
+   {
+    "q": "How do I book grease trap pumping in Katy?",
+    "a": "Call 346-244-5579 or use the request-service form. Give us the address and we will set a time. New customers get 25% off their first grease trap service through Dec 31, 2026."
+   }
+  ],
+  "related": {
+   "kicker": "Related",
+   "title": "More for Katy businesses",
+   "items": [
+    {
+     "to": "/service-areas/katy",
+     "k": "Area",
+     "t": "Katy, TX Service Area",
+     "d": "Everything we do in Katy and the surrounding area."
+    },
+    {
+     "to": "/services/grease-trap-pumping-houston",
+     "k": "Service",
+     "t": "Grease Trap Pumping",
+     "d": "How a full pump-out works."
+    },
+    {
+     "to": "/services/grease-trap-maintenance-plans",
+     "k": "Service",
+     "t": "Maintenance Plans",
+     "d": "Scheduled pumping so you never miss a date."
+    },
+    {
+     "to": "/services/emergency-grease-trap-cleaning-houston",
+     "k": "Service",
+     "t": "Emergency Grease Trap Cleaning",
+     "d": "For a trap that is backing up now."
+    },
+    {
+     "to": "/services/hydro-jetting-houston",
+     "k": "Service",
+     "t": "Hydro Jetting",
+     "d": "Clear the grease lines after the trap."
+    },
+    {
+     "to": "/services/pipe-camera-inspection-houston",
+     "k": "Service",
+     "t": "Pipe Camera Inspection",
+     "d": "See inside a line that keeps backing up."
+    },
+    {
+     "to": "/industries/restaurant-grease-trap-cleaning-houston",
+     "k": "Industry",
+     "t": "Restaurants",
+     "d": "Grease trap service for restaurants."
+    },
+    {
+     "to": "/industries/hotel-grease-trap-services-houston",
+     "k": "Industry",
+     "t": "Hotels",
+     "d": "Kitchen service for hotels."
+    },
+    {
+     "to": "/resources/how-often-pump-grease-trap-texas",
+     "k": "Guide",
+     "t": "How Often to Pump a Grease Trap in Texas",
+     "d": "The 25% rule and typical intervals."
+    },
+    {
+     "to": "/resources/houston-grease-trap-regulations",
+     "k": "Guide",
+     "t": "Houston Grease Trap Regulations",
+     "d": "The Houston rule, and what inspectors check."
+    },
+    {
+     "to": "/resources/signs-grease-trap-needs-cleaning",
+     "k": "Guide",
+     "t": "Signs Your Trap Needs Cleaning",
+     "d": "Odors, slow drains and other warning signs."
+    },
+    {
+     "to": "/service-areas/cypress",
+     "k": "Area",
+     "t": "Cypress",
+     "d": "Our Cypress service area."
+    },
+    {
+     "to": "/service-areas/sugar-land",
+     "k": "Area",
+     "t": "Sugar Land",
+     "d": "Our Sugar Land service area."
+    },
+    {
+     "to": "/service-areas/fulshear",
+     "k": "Area",
+     "t": "Fulshear",
+     "d": "Our Fulshear service area."
+    }
+   ]
+  },
+  "ctaHeadline": "Schedule Grease Trap Pumping in Katy",
+  "ctaSub": "Call 346-244-5579. We are available 24/7. New customers: 25% off your first grease trap service through Dec 31, 2026.",
+  "ctaBtn": "Get A Free Quote",
+  "ctaFoot": [
+   "Licensed & permitted: TCEQ #26967 · City of Houston transporter #2164",
+   "5718 Westheimer Rd, Houston, TX 77057"
+  ]
+ },
+ {
+  "slug": "grease-trap-pumping-sugar-land",
+  "title": "Grease Trap Pumping in Sugar Land, TX",
+  "metaTitle": "Grease Trap Pumping Sugar Land TX | Sewer Squad",
+  "metaDesc": "Grease trap pumping for Sugar Land, TX restaurants and commercial kitchens. Full pump-outs and a manifest to keep on site. Call 346-244-5579, 24/7.",
+  "heroImg": "/commercial-grease-trap-cleaning-before-houston.webp",
+  "heroAlt": "Commercial grease trap with a thick layer of grease and solids before a full pump-out",
+  "city": "Sugar Land",
+  "back": {
+   "to": "/service-areas/sugar-land",
+   "label": "← Sugar Land, TX service area"
+  },
+  "crumbs": [
+   {
+    "name": "Home",
+    "path": "/"
+   },
+   {
+    "name": "Service Areas",
+    "path": "/service-areas"
+   },
+   {
+    "name": "Sugar Land",
+    "path": "/service-areas/sugar-land"
+   },
+   {
+    "name": "Grease Trap Pumping in Sugar Land, TX",
+    "path": "/services/grease-trap-pumping-sugar-land"
+   }
+  ],
+  "heroHeadline": "Grease Trap Pumping in Sugar Land, TX",
+  "heroSub": "Full grease trap and interceptor pump-outs for Sugar Land restaurants, hotel kitchens and food service businesses in Fort Bend County, with the waste manifest the City asks you to keep on site.",
+  "badges": [
+   "24/7 service",
+   "Manifest every visit",
+   "No additives, full pump-out"
+  ],
+  "intro": [
+   "Sewer Squad pumps grease traps and interceptors for restaurants and commercial kitchens in Sugar Land, TX. Every visit is a full pump-out, and you get a waste manifest, which Sugar Land requires food establishments to keep on site for inspectors. Call 346-244-5579, 24/7, or [request a quote](/contact).",
+   "Sugar Land is in Fort Bend County, and the City runs its own grease trap inspection program for commercial customers. Tell us your address and, if you know it, the trap size. We schedule around your service hours and recommend an interval once we see how fast your trap fills."
+  ],
+  "includedTitle": "What a Sugar Land pump-out includes",
+  "included": [
+   "Full evacuation of the floating grease, the water layer and the settled solids",
+   "Hardened grease broken loose and removed, with no skimming",
+   "No chemical or biological additives, which Sugar Land does not allow",
+   "A check of baffles, tees and lids while the trap is open and empty",
+   "A waste manifest, so the latest copy is on site when the inspector asks",
+   "Transport to a licensed disposal facility",
+   "One-time service or a recurring schedule"
+  ],
+  "whyTitle": "What to know in Sugar Land",
+  "whyMatters": [
+   "Sugar Land inspects grease traps. The City's [grease trap inspection program](https://www.sugarlandtx.gov/628/Grease-Trap-Inspections) covers food service establishments, hotels, schools, car washes, commercial laundries and auto repair shops. The City says each site is inspected one to four times a year, depending on the type of business and its compliance history, and traps that fail a routine inspection can be re-inspected.",
+   "Keep the latest manifest on site. Sugar Land's food rules say a grease trap must be cleaned and serviced regularly under City guidelines, and that the most current waste manifest must be kept at the food establishment and shown on request (see the City's [food inspection pre-opening requirements](https://www.sugarlandtx.gov/DocumentCenter/View/26923/Pre-Opening-New-Construction-Remodel-and-Change-of-Ownership-Requirements)). We leave a manifest after every pump-out.",
+   "Taking over an existing kitchen? The same City document lists a waste manifest or grease trap service receipt among the documents that may go with a food permit application after a change of ownership. It says new establishments, and those closed more than 90 days, do not need one at application. A pump-out before you take the keys gives you a current manifest and an empty trap.",
+   "Skip the enzymes. The City prohibits chemical or biological additives in grease traps and in the plumbing lines that feed them. Products poured down the drain do not replace pumping. A full pump-out does the job.",
+   "Building out or remodeling? Sugar Land requires a grease trap, if one is used, to sit outside the food preparation area, with access outside that area that is easy to reach for cleaning and maintenance. Plan the location with service in mind.",
+   "How often to pump: the City says \"regularly, in accordance with City guidelines,\" and the City pages we checked do not list a fixed interval. A common benchmark is the TCEQ model grease standard: a full pump-out at least every 90 days, or sooner when grease and solids reach 25% of the trap's wetted height. Our [pumping interval guide](/resources/how-often-pump-grease-trap-texas) explains the 25% rule, and the [Houston grease trap regulations guide](/resources/houston-grease-trap-regulations) covers the rule inside Houston city limits.",
+   "Much of Sugar Land's food service sits around the junction of US 59 (I-69) and Highway 6, including Sugar Land Town Square, which combines restaurant space with a full-service hotel and conference center. A banquet kitchen, a strip-center interceptor and a neighborhood cafe all fill at different rates, so we set the schedule by the trap, not by the calendar.",
+   "Licensed and permitted: Sewer Squad is a City of Houston permitted transporter (#2164) and is registered with TCEQ (#26967). New customers get 25% off their first grease trap service through Dec 31, 2026."
+  ],
+  "whoNeeds": [
+   {
+    "type": "Restaurants & Cafes",
+    "desc": "Fryer, grill and wok kitchens around Town Square and along Highway 6 and US 59."
+   },
+   {
+    "type": "Hotels & Conference Kitchens",
+    "desc": "Banquet, breakfast and room-service kitchens that load the trap on event days."
+   },
+   {
+    "type": "Shopping-Center Tenants & Landlords",
+    "desc": "One interceptor shared by several tenants, with service arranged by the property."
+   },
+   {
+    "type": "Schools & Daycares",
+    "desc": "Cafeteria kitchens, which the City lists among the dischargers its program covers."
+   },
+   {
+    "type": "Grocery Delis & Bakeries",
+    "desc": "Prep areas, hot cases and bakeries that send grease to one trap."
+   }
+  ],
+  "process": [
+   {
+    "step": "01",
+    "title": "Call or Request a Quote",
+    "desc": "Call 346-244-5579 or use the request-service form with your Sugar Land address and trap size, if you know it."
+   },
+   {
+    "step": "02",
+    "title": "Set a Time",
+    "desc": "We book around your prep and service hours, as a one-time visit or a recurring schedule."
+   },
+   {
+    "step": "03",
+    "title": "Pump It Empty",
+    "desc": "Grease, water and bottom solids all come out. Nothing is skimmed, and nothing is added to the trap."
+   },
+   {
+    "step": "04",
+    "title": "Manifest for Your File",
+    "desc": "You get the manifest to keep on site, and we suggest an interval based on what we pulled out."
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Do you pump grease traps in Sugar Land, TX?",
+    "a": "Yes. Sewer Squad pumps grease traps and interceptors for restaurants, hotels and commercial kitchens in Sugar Land and nearby Fort Bend County. Call 346-244-5579 any time, 24/7."
+   },
+   {
+    "q": "Does the City of Sugar Land inspect grease traps?",
+    "a": "Yes. The City runs a grease trap inspection program for commercial customers. It says inspections happen one to four times a year, depending on the type of business and its compliance history, with re-inspections for traps that do not pass."
+   },
+   {
+    "q": "What paperwork do I need to keep in Sugar Land?",
+    "a": "Sugar Land requires food establishments to keep the most current waste manifest on site and show it on request. We give you a manifest after every pump-out."
+   },
+   {
+    "q": "Can I use enzymes or additives instead of pumping?",
+    "a": "No. The City of Sugar Land prohibits chemical or biological additives in grease traps and in the lines that feed them. The trap has to be pumped out."
+   },
+   {
+    "q": "How often should a Sugar Land restaurant pump its grease trap?",
+    "a": "The City says traps must be serviced regularly under City guidelines. A common benchmark is the TCEQ model standard: at least every 90 days, or sooner when grease and solids reach 25% of the wetted height. We recommend an interval after seeing how fast your trap fills."
+   },
+   {
+    "q": "How do I book grease trap pumping in Sugar Land?",
+    "a": "Call 346-244-5579 or use the request-service form. Give us the address and the trap size if you know it. New customers get 25% off their first grease trap service through Dec 31, 2026."
+   }
+  ],
+  "related": {
+   "kicker": "Related",
+   "title": "More for Sugar Land businesses",
+   "items": [
+    {
+     "to": "/service-areas/sugar-land",
+     "k": "Area",
+     "t": "Sugar Land, TX Service Area",
+     "d": "Everything we do in Sugar Land."
+    },
+    {
+     "to": "/services/grease-trap-pumping-houston",
+     "k": "Service",
+     "t": "Grease Trap Pumping in Houston",
+     "d": "How a full pump-out works."
+    },
+    {
+     "to": "/services/grease-trap-pumping-katy",
+     "k": "Local page",
+     "t": "Grease Trap Pumping in Katy, TX",
+     "d": "Our Katy page, with county-by-county rules."
+    },
+    {
+     "to": "/services/grease-trap-pumping-pasadena",
+     "k": "Local page",
+     "t": "Grease Trap Pumping in Pasadena, TX",
+     "d": "Full pump-outs under Pasadena's no-skimming rule."
+    },
+    {
+     "to": "/services/grease-trap-maintenance-plans",
+     "k": "Service",
+     "t": "Maintenance Plans",
+     "d": "A recurring schedule so a pump-out is never missed."
+    },
+    {
+     "to": "/services/emergency-grease-trap-cleaning-houston",
+     "k": "Service",
+     "t": "Emergency Grease Trap Cleaning",
+     "d": "For a trap that is backing up now."
+    },
+    {
+     "to": "/services/grit-trap-cleaning-houston",
+     "k": "Service",
+     "t": "Grit Trap Cleaning",
+     "d": "For car washes and shops, which Sugar Land also inspects."
+    },
+    {
+     "to": "/resources/how-often-pump-grease-trap-texas",
+     "k": "Guide",
+     "t": "How Often to Pump a Grease Trap in Texas",
+     "d": "The 25% rule and typical intervals."
+    },
+    {
+     "to": "/resources/failed-grease-trap-inspection-houston",
+     "k": "Guide",
+     "t": "Failed a Grease Trap Inspection?",
+     "d": "What to do next."
+    },
+    {
+     "to": "/resources/houston-grease-trap-regulations",
+     "k": "Guide",
+     "t": "Houston Grease Trap Regulations",
+     "d": "The rule inside Houston city limits."
+    },
+    {
+     "to": "/service-areas/stafford",
+     "k": "Area",
+     "t": "Stafford",
+     "d": "Our Stafford service area."
+    },
+    {
+     "to": "/service-areas/missouri-city",
+     "k": "Area",
+     "t": "Missouri City",
+     "d": "Our Missouri City service area."
+    },
+    {
+     "to": "/service-areas/richmond-rosenberg",
+     "k": "Area",
+     "t": "Richmond & Rosenberg",
+     "d": "Our Richmond and Rosenberg service area."
+    },
+    {
+     "to": "/contact",
+     "k": "Contact",
+     "t": "Request Service",
+     "d": "Send your address and we will set a time."
+    }
+   ]
+  },
+  "ctaHeadline": "Schedule Grease Trap Pumping in Sugar Land",
+  "ctaSub": "Call 346-244-5579. We are available 24/7. New customers get 25% off their first grease trap service through Dec 31, 2026.",
+  "ctaBtn": "Get A Free Quote",
+  "ctaFoot": [
+   "Licensed & permitted: TCEQ #26967 · City of Houston transporter #2164",
+   "5718 Westheimer Rd, Houston, TX 77057"
+  ]
+ },
+ {
+  "slug": "grease-trap-pumping-pasadena",
+  "title": "Grease Trap Pumping in Pasadena, TX",
+  "metaTitle": "Grease Trap Pumping Pasadena TX | Sewer Squad",
+  "metaDesc": "Grease trap pumping for Pasadena, TX restaurants and commercial kitchens. Entire contents removed, never skimmed, with a manifest. Call 346-244-5579, 24/7.",
+  "heroImg": "/commercial-grease-trap-cleaning-after-houston.webp",
+  "heroAlt": "Empty commercial grease trap with baffles visible after a full pump-out",
+  "city": "Pasadena",
+  "back": {
+   "to": "/service-areas/pasadena",
+   "label": "← Pasadena, TX service area"
+  },
+  "crumbs": [
+   {
+    "name": "Home",
+    "path": "/"
+   },
+   {
+    "name": "Service Areas",
+    "path": "/service-areas"
+   },
+   {
+    "name": "Pasadena",
+    "path": "/service-areas/pasadena"
+   },
+   {
+    "name": "Grease Trap Pumping in Pasadena, TX",
+    "path": "/services/grease-trap-pumping-pasadena"
+   }
+  ],
+  "heroHeadline": "Grease Trap Pumping in Pasadena, TX",
+  "heroSub": "Full grease trap and interceptor pump-outs for Pasadena restaurants and commercial kitchens in Harris County. The whole trap comes out, never just the top layer.",
+  "badges": [
+   "24/7 service",
+   "Entire contents removed",
+   "Manifest every visit"
+  ],
+  "intro": [
+   "Sewer Squad pumps grease traps and interceptors for restaurants and commercial kitchens in Pasadena, TX. Every visit removes the entire contents of the trap, which Pasadena's city code requires, and you sign and keep a copy of the manifest. Call 346-244-5579, 24/7, or [request a quote](/contact).",
+   "Pasadena is a Harris County city with its own liquid waste rules in Chapter 37 of its code of ordinances. Give us the address and the trap size when you call, and we will set a time that works around your kitchen."
+  ],
+  "includedTitle": "What a Pasadena pump-out includes",
+  "included": [
+   "The entire contents of the trap removed: grease cap, water and bottom solids",
+   "Hardened grease and sludge broken up so nothing is left behind",
+   "A look at baffles, tees and lids while the trap is empty",
+   "A manifest you sign at pickup, with a copy for your records",
+   "Transport to a licensed disposal facility",
+   "Shared interceptors for strip centers, with service set up through the property",
+   "One-time pump-outs or a recurring schedule"
+  ],
+  "whyTitle": "What to know in Pasadena",
+  "whyMatters": [
+   "No skimming, by code. Pasadena's rules for liquid waste transporters say anyone servicing a grease trap must remove the entire contents. Skimming the surface layer, partial cleaning, or any method that does not empty the trap is prohibited (see [Pasadena Code Sec. 37-248, as amended in 2022](https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/10137/1367608/pdf)). A visit that only takes the grease cap off the top does not meet the rule.",
+   "The trip ticket. The same section sets up a five-part trip ticket to track liquid waste generated in the city. The hauler fills out one ticket for each location, the hauler and the business both sign it at pickup, and the business keeps a copy. Another completed copy goes to the business after the load is disposed of. Keep yours with your kitchen records.",
+   "Grease that gets past a trap cools and hardens in the line between your kitchen and the street, where it catches food solids and narrows the pipe. A trap that is pumped all the way out, on time, keeps that grease where it can be removed. If your drains are already slow after a pump-out, [hydro jetting](/services/hydro-jetting-houston) cleans the line itself.",
+   "How often to pump: the Pasadena pages we checked do not list a fixed interval, so confirm the rule for your address with the City or your lease. A common benchmark is the TCEQ model grease standard: a full pump-out at least every 90 days, or sooner when grease and solids reach 25% of the wetted height. Our [pumping interval guide](/resources/how-often-pump-grease-trap-texas) walks through the 25% rule. Next door in Houston, the city rule is in our [Houston grease trap regulations guide](/resources/houston-grease-trap-regulations).",
+   "Check your hauler. TCEQ guidance tells businesses to ask a grease trap hauler for a copy of its TCEQ Notice of Registration and to look for an unexpired TCEQ registration sticker on the truck door. Our TCEQ registration number is 26967.",
+   "Whether your kitchen is on Spencer Highway, Fairmont Parkway, Red Bluff Road or a side street, tell us where the trap or interceptor sits and who signs off on service. Strip centers often run several tenants into one interceptor, and that trap usually needs a shorter interval than any single kitchen would.",
+   "Licensed and permitted: Sewer Squad is a City of Houston permitted transporter (#2164) and is registered with TCEQ (#26967). New customers get 25% off their first grease trap service through Dec 31, 2026."
+  ],
+  "whoNeeds": [
+   {
+    "type": "Restaurants & Cafes",
+    "desc": "Fryer and grill kitchens along Spencer Highway, Fairmont Parkway and Red Bluff Road."
+   },
+   {
+    "type": "Strip-Center Tenants & Owners",
+    "desc": "Interceptors shared by several kitchens, where one missed pump-out affects every tenant."
+   },
+   {
+    "type": "Hotels & Banquet Kitchens",
+    "desc": "Breakfast and event kitchens that load the trap fast on busy days."
+   },
+   {
+    "type": "Grocery Stores & Meat Markets",
+    "desc": "Butcher counters, delis and hot food lines draining to one trap."
+   },
+   {
+    "type": "Schools & Daycares",
+    "desc": "Cafeteria kitchens with a steady, predictable fill rate."
+   }
+  ],
+  "process": [
+   {
+    "step": "01",
+    "title": "Tell Us Where",
+    "desc": "Call 346-244-5579 or send the request-service form with your Pasadena address and where the trap is."
+   },
+   {
+    "step": "02",
+    "title": "Book the Visit",
+    "desc": "We pick a time outside your rush, one time or on a recurring schedule."
+   },
+   {
+    "step": "03",
+    "title": "Empty the Whole Trap",
+    "desc": "The grease cap, the water and the solids on the bottom all come out. No skimming."
+   },
+   {
+    "step": "04",
+    "title": "Sign and Keep Your Copy",
+    "desc": "You sign the manifest at pickup and keep a copy, and we suggest an interval for your kitchen."
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Do you pump grease traps in Pasadena, TX?",
+    "a": "Yes. Sewer Squad pumps grease traps and interceptors for restaurants and commercial kitchens in Pasadena and nearby Harris County. Call 346-244-5579 any time, 24/7."
+   },
+   {
+    "q": "Can a hauler just skim the grease off the top in Pasadena?",
+    "a": "No. Pasadena's code requires anyone servicing a grease trap to remove its entire contents. Skimming, partial cleaning or any method that leaves waste in the trap is prohibited. Every Sewer Squad pump-out empties the trap."
+   },
+   {
+    "q": "What is a trip ticket, and do I keep a copy?",
+    "a": "A trip ticket is the manifest that tracks grease trap waste from your kitchen to disposal. Under Pasadena's code, the hauler and the business sign it at pickup and the business keeps a copy. Another completed copy goes to the business after disposal."
+   },
+   {
+    "q": "How often should a Pasadena restaurant pump its grease trap?",
+    "a": "Confirm the rule for your address with the City or your lease. A common benchmark is the TCEQ model standard: at least every 90 days, or sooner when grease and solids reach 25% of the wetted height. We recommend an interval after seeing how fast your trap fills."
+   },
+   {
+    "q": "How can I check that a grease trap hauler is registered with TCEQ?",
+    "a": "TCEQ guidance says to ask for a copy of the hauler's Notice of Registration and to look for an unexpired TCEQ registration sticker on the truck door. Sewer Squad's TCEQ registration number is 26967."
+   },
+   {
+    "q": "How do I book grease trap pumping in Pasadena?",
+    "a": "Call 346-244-5579 or use the request-service form. Give us the address and where the trap is. New customers get 25% off their first grease trap service through Dec 31, 2026."
+   }
+  ],
+  "related": {
+   "kicker": "Related",
+   "title": "More for Pasadena businesses",
+   "items": [
+    {
+     "to": "/service-areas/pasadena",
+     "k": "Area",
+     "t": "Pasadena, TX Service Area",
+     "d": "Everything we do in Pasadena."
+    },
+    {
+     "to": "/services/grease-trap-pumping-houston",
+     "k": "Service",
+     "t": "Grease Trap Pumping in Houston",
+     "d": "How a full pump-out works."
+    },
+    {
+     "to": "/services/grease-trap-pumping-katy",
+     "k": "Local page",
+     "t": "Grease Trap Pumping in Katy, TX",
+     "d": "Our Katy page, with county-by-county rules."
+    },
+    {
+     "to": "/services/grease-trap-pumping-sugar-land",
+     "k": "Local page",
+     "t": "Grease Trap Pumping in Sugar Land, TX",
+     "d": "Sugar Land inspections and manifests."
+    },
+    {
+     "to": "/services/grease-trap-maintenance-plans",
+     "k": "Service",
+     "t": "Maintenance Plans",
+     "d": "A recurring schedule so a pump-out is never missed."
+    },
+    {
+     "to": "/services/emergency-grease-trap-cleaning-houston",
+     "k": "Service",
+     "t": "Emergency Grease Trap Cleaning",
+     "d": "For a trap that is backing up now."
+    },
+    {
+     "to": "/services/hydro-jetting-houston",
+     "k": "Service",
+     "t": "Hydro Jetting",
+     "d": "Clean the grease line after the trap."
+    },
+    {
+     "to": "/resources/grease-trap-vs-grease-interceptor",
+     "k": "Guide",
+     "t": "Grease Trap vs. Grease Interceptor",
+     "d": "Which one your kitchen has."
+    },
+    {
+     "to": "/resources/how-often-pump-grease-trap-texas",
+     "k": "Guide",
+     "t": "How Often to Pump a Grease Trap in Texas",
+     "d": "The 25% rule and typical intervals."
+    },
+    {
+     "to": "/resources/signs-grease-trap-needs-cleaning",
+     "k": "Guide",
+     "t": "Signs Your Trap Needs Cleaning",
+     "d": "Odors, slow drains and other warning signs."
+    },
+    {
+     "to": "/service-areas/deer-park",
+     "k": "Area",
+     "t": "Deer Park",
+     "d": "Our Deer Park service area."
+    },
+    {
+     "to": "/service-areas/la-porte",
+     "k": "Area",
+     "t": "La Porte",
+     "d": "Our La Porte service area."
+    },
+    {
+     "to": "/service-areas/webster-clear-lake",
+     "k": "Area",
+     "t": "Webster & Clear Lake",
+     "d": "Our Webster and Clear Lake service area."
+    },
+    {
+     "to": "/contact",
+     "k": "Contact",
+     "t": "Request Service",
+     "d": "Send your address and we will set a time."
+    }
+   ]
+  },
+  "ctaHeadline": "Schedule Grease Trap Pumping in Pasadena",
+  "ctaSub": "Call 346-244-5579. We are available 24/7. New customers get 25% off their first grease trap service through Dec 31, 2026.",
+  "ctaBtn": "Get A Free Quote",
+  "ctaFoot": [
+   "Licensed & permitted: TCEQ #26967 · City of Houston transporter #2164",
+   "5718 Westheimer Rd, Houston, TX 77057"
+  ]
+ }
+]
