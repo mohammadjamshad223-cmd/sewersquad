@@ -38,8 +38,8 @@ export default function HomePage() {
               Available 24/7
             </span>
             <h1 className="mt-5 font-display text-[2.6rem] font-black leading-[1.02] tracking-tight text-site-ink sm:text-6xl">
-              Grease Traps Pumped.
-              <span className="block text-[#5DA328]">Paperwork Handled.</span>
+              Liquid Waste Management.
+              <span className="block text-[#5DA328]">Made Simple.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-site-text">
               Grease trap cleaning & pumping, grit trap, lint trap, septic and hydro jetting services for commercial businesses across Greater Houston.
