@@ -14,11 +14,11 @@
   "icon": "calendar",
   "badge": "Flexible",
   "index": "02",
-  "title": "Open 24 Hours Every Day",
-  "text": "Sun-Sat open 24 hours, so service can be scheduled without disrupting your staff or customers.",
+  "title": "Open 24 Hours, 7 Days",
+  "text": "We can come before you open or after you close, so the work stays out of the way of staff and customers.",
   "list": [
-   "Sun-Sat open 24 hours",
-   "Flexible service scheduling"
+   "Early morning and overnight slots",
+   "Weekends included"
   ]
  },
  {
@@ -26,9 +26,9 @@
   "badge": "Emergency",
   "index": "03",
   "title": "Emergency Response",
-  "text": "Overflow, severe backup, or pre-inspection panic? Emergency dispatch is available to get your kitchen back in operation fast.",
+  "text": "Overflow, backup, or an inspection tomorrow? Call at any hour and we send a truck.",
   "list": [
-   "Fast on-site response",
+   "Trucks dispatched day or night",
    "No long-term contract required"
   ]
  },
@@ -37,7 +37,7 @@
   "badge": "Compliant",
   "index": "04",
   "title": "FOG Compliance Support",
-  "text": "We help you build a cleaning schedule based on your kitchen size, cooking volume, and local FOG regulations so you stay ahead of inspections year-round.",
+  "text": "We help you build a cleaning schedule based on your kitchen size, cooking volume, and local FOG regulations, then remind you before each service is due.",
   "list": [
    "Schedule matched to your volume",
    "Maintenance reminders included"

@@ -21,13 +21,13 @@ export default function WhoWeServePage() {
       <PageHero
         kicker="Who We Serve"
         title="Grease Trap Service for Every Houston Facility"
-        sub="From single-location restaurants to multi-site hotel chains - we build service schedules around your needs."
+        sub="Single restaurants, multi-site chains, hotels, schools and car washes. We set each site's schedule by how fast its trap fills."
         image="/industry-bg/restaurants.webp"
         crumbs={crumbs}
       />
       <section className="py-14 sm:py-16">
         <Container>
-          <SectionHead title="Every type of commercial facility" sub="We service 13 industry types across the Greater Houston area. If your business produces grease, grit, or wastewater - we have a plan for you." />
+          <SectionHead title="Every type of commercial facility" sub="We service 13 industry types across the Greater Houston area. If your business produces grease, grit or wastewater, we can service it." />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {whoWeServe.map((w) => (
               <Link key={w.id} href={w.href} className="group overflow-hidden rounded-3xl border border-site-line bg-white transition hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgba(0,29,63,0.5)]">

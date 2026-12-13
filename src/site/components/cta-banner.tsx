@@ -1,7 +1,7 @@
 import { CalendarCheck } from "lucide-react";
 import { CallBtn, TextBtn, Container, RequestBtn } from "./ui";
 
-export function CtaBanner({ title = "Ready to Get Started?", sub = "Request service, get an estimate or speak with our team today." }: { title?: string; sub?: string }) {
+export function CtaBanner({ title = "Need a Pump-Out or a Quote?", sub = "Request service, get an estimate, or call and talk to our team, 24/7." }: { title?: string; sub?: string }) {
   return (
     <section className="py-12 sm:py-16">
       <Container>

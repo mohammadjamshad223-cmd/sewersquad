@@ -6,7 +6,7 @@
   "metaDesc": "Grease trap overflowing or backing up? 24/7 emergency grease trap pumping across Houston, on-site in 2–4 hours, with compliance records after every job.",
   "heroImg": "/svc_grease_trap_hero.webp",
   "heroHeadline": "24/7 Emergency Grease Trap Cleaning in Houston",
-  "heroSub": "Keep your kitchen running, your drains flowing, and your business compliant.",
+  "heroSub": "Pumped out, cleaned and documented, day or night.",
   "badges": [
    "24/7 service",
    "Licensed & insured",
@@ -14,7 +14,7 @@
   ],
   "intro": [
    "Grease traps fill up fast in busy commercial kitchens. Fats, oils, grease, food solids, and sludge build inside the trap and restrict flow. If the trap is not cleaned on schedule, it can cause odors, slow drains, backups, failed inspections, and business interruptions.",
-   "Sewer Squad provides professional grease trap cleaning across Greater Houston for restaurants, hotels, schools, grocery stores, food trucks, and commercial kitchens. We pump, clean, inspect, and document the service so your operation stays clean, compliant, and open."
+   "Sewer Squad cleans grease traps across Greater Houston for restaurants, hotels, schools, grocery stores, food trucks and commercial kitchens. We pump the trap, clean it, inspect it and leave you the service record."
   ],
   "includedTitle": "Complete Grease Trap Cleaning Service",
   "included": [
@@ -26,9 +26,9 @@
    "Optional recurring maintenance schedule based on kitchen volume"
   ],
   "whyMatters": [
-   "A dirty grease trap is more than a bad smell. It can slow down sinks, clog sewer lines, attract pests, and create unsafe working conditions for your staff.",
+   "A dirty grease trap smells, and it can also slow down sinks, clog sewer lines, attract pests, and create unsafe working conditions for your staff.",
    "In Houston, commercial kitchens are expected to manage fats, oils, and grease properly. Missing service records or allowing grease to enter the sewer system can lead to citations, emergency plumbing costs, and potential downtime.",
-   "Routine grease trap cleaning keeps your kitchen moving. It protects your plumbing, supports health code compliance, and helps prevent the kind of backup that shuts down service during peak hours."
+   "Routine cleaning protects your plumbing, keeps you within the health code, and heads off the backup that shuts down service at peak hours."
   ],
   "whoNeeds": [
    {
@@ -49,7 +49,7 @@
    },
    {
     "type": "Food Trucks",
-    "desc": "Compact systems fill quickly and need dependable cleaning schedules."
+    "desc": "Compact systems fill quickly and need frequent cleaning."
    }
   ],
   "process": [
@@ -61,7 +61,7 @@
    {
     "step": "02",
     "title": "Pump & Clean",
-    "desc": "Our technicians remove grease, sludge, solids, and wastewater using professional vacuum equipment."
+    "desc": "Our technicians remove grease, sludge, solids, and wastewater using vacuum trucks."
    },
    {
     "step": "03",
@@ -89,11 +89,11 @@
    },
    {
     "q": "Can you clean both indoor and outdoor grease traps?",
-    "a": "Yes. We service indoor grease traps, outdoor grease interceptors, and larger commercial grease systems. Our team brings the right equipment based on access, size, and waste volume."
+    "a": "Yes. We service indoor grease traps, outdoor grease interceptors, and larger commercial grease systems. We bring equipment sized for the trap's access, size and waste volume."
    },
    {
     "q": "Do you offer recurring grease trap maintenance?",
-    "a": "Yes. We can set up a maintenance plan based on your business type, trap size, and grease load. This helps prevent missed cleanings, surprise backups, and compliance issues."
+    "a": "Yes. We can set up a maintenance plan based on your business type, trap size, and grease load. Each pump-out is booked ahead, so none is missed."
    }
   ],
   "ctaHeadline": "Schedule Grease Trap Cleaning Today",
@@ -104,7 +104,7 @@
   "slug": "grit-trap-cleaning-houston",
   "title": "Grit Trap Cleaning",
   "metaTitle": "Grit Trap Cleaning Houston | Sewer Squad",
-  "metaDesc": "Professional grit trap cleaning in Houston for car washes, shops, garages, and commercial properties. 24/7 service available.",
+  "metaDesc": "Grit trap cleaning in Houston for car washes, shops, garages and commercial properties. 24/7 service available.",
   "heroImg": "/svc_grit_trap_hero.webp",
   "heroHeadline": "Remove Grit Before It Backs Up",
   "heroSub": "Keep sand, sludge, oil, and debris from damaging your drainage system.",
@@ -115,7 +115,7 @@
   ],
   "intro": [
    "Grit traps collect sand, dirt, sediment, oil, sludge, and debris before they enter your drainage system. Over time, that material hardens, reduces capacity, and blocks water flow. For car washes, garages, gas stations, and commercial facilities, a full grit trap can quickly turn into a drainage problem.",
-   "Sewer Squad provides professional grit trap cleaning throughout Greater Houston. We remove built-up solids, pump wastewater, clean the trap, and provide clear documentation after the job."
+   "Sewer Squad cleans grit traps throughout Greater Houston. We remove the built-up solids, pump the wastewater, clean the trap and leave a service record."
   ],
   "includedTitle": "Full Grit Trap Cleaning Service",
   "included": [
@@ -198,17 +198,17 @@
    }
   ],
   "ctaHeadline": "Keep Your Grit Trap Clear",
-  "ctaSub": "Fast grit trap cleaning for Houston commercial properties.",
+  "ctaSub": "Grit trap cleaning for Houston commercial properties, 24/7.",
   "ctaBtn": "Schedule Grit Trap Service"
  },
  {
   "slug": "septic-tank-pumping-houston",
   "title": "Septic Tank Pumping",
   "metaTitle": "Septic Tank Pumping Houston | Sewer Squad",
-  "metaDesc": "Commercial septic tank pumping in Greater Houston with fast response, clean service, transparent pricing, and proper waste handling.",
+  "metaDesc": "Commercial and residential septic tank pumping in Greater Houston, with licensed disposal and records after every visit. 24/7 response.",
   "heroImg": "/svc_septic_hero.webp",
-  "heroHeadline": "Septic Pumping Without Downtime",
-  "heroSub": "Reliable septic tank pumping for commercial properties across Greater Houston.",
+  "heroHeadline": "Septic Tank Pumping",
+  "heroSub": "Septic pumping for commercial properties and homes across Greater Houston.",
   "badges": [
    "Emergency service",
    "Licensed & insured",
@@ -218,7 +218,7 @@
    "A full septic tank can cause slow drains, sewage odors, backups, wet spots, and serious sanitation concerns. For commercial properties, septic problems can interrupt business operations and create an unsafe environment for employees, tenants, customers, and guests.",
    "Sewer Squad provides commercial septic tank pumping for businesses across Greater Houston and surrounding areas. Our technicians remove waste, inspect accessible components, and help keep your system operating safely."
   ],
-  "includedTitle": "Professional Septic Pumping Service",
+  "includedTitle": "What a Septic Pumping Visit Includes",
   "included": [
    "Pumping and removal of septic tank waste and sludge",
    "Inspection of accessible lids, risers, inlet, outlet, and visible tank condition",
@@ -243,7 +243,7 @@
    },
    {
     "type": "Schools & Daycares",
-    "desc": "Restrooms and cafeterias require dependable wastewater handling."
+    "desc": "Restrooms and cafeterias put heavy daily use on a septic system."
    },
    {
     "type": "Commercial Buildings",
@@ -294,12 +294,12 @@
     "a": "Yes. Regular pumping helps keep solids inside the tank from reaching the drain field. Once solids enter the drain field, repairs can become more complex and costly."
    },
    {
-    "q": "Do you service commercial septic systems only?",
-    "a": "Sewer Squad focuses on commercial septic pumping and drainage-related services. We serve businesses, institutions, and commercial properties throughout the Houston area."
+    "q": "Do you pump residential septic tanks too?",
+    "a": "Yes. Most of our septic work is for businesses and institutions, and we also pump tanks for homes across the Houston area."
    }
   ],
   "ctaHeadline": "Need Septic Pumping Fast?",
-  "ctaSub": "Call Sewer Squad for reliable commercial septic service.",
+  "ctaSub": "Call Sewer Squad to schedule a septic pump-out.",
   "ctaBtn": "Request Septic Service"
  },
  {
@@ -331,7 +331,7 @@
   "whyMatters": [
    "Lint buildup can restrict drainage and place stress on plumbing lines. If ignored, it can lead to standing water, foul odors, overflows, and laundry downtime.",
    "For hotels, laundromats, gyms, and healthcare facilities, laundry disruption creates immediate operational problems. Clean linens, towels, uniforms, and washable materials are part of daily business.",
-   "Routine lint trap cleaning helps keep laundry systems running efficiently. It also reduces the chance of emergency drain service and protects the plumbing connected to your washers."
+   "Routine lint trap cleaning keeps washers draining, cuts down on emergency drain calls and protects the plumbing connected to your washers."
   ],
   "whoNeeds": [
    {
@@ -340,7 +340,7 @@
    },
    {
     "type": "Hotels",
-    "desc": "Laundry rooms need reliable drainage to keep linens moving."
+    "desc": "Laundry rooms run washers around the clock."
    },
    {
     "type": "Gyms & Spas",
@@ -352,7 +352,7 @@
    },
    {
     "type": "Healthcare Facilities",
-    "desc": "Clean laundry flow is essential for daily operations."
+    "desc": "Patient linens and scrubs are washed daily."
    }
   ],
   "process": [
@@ -400,7 +400,7 @@
    }
   ],
   "ctaHeadline": "Keep Laundry Drains Moving",
-  "ctaSub": "Fast lint trap cleaning for Houston commercial facilities.",
+  "ctaSub": "Lint trap cleaning for Houston commercial facilities, 24/7.",
   "ctaBtn": "Book Lint Trap Cleaning"
  },
  {
@@ -409,7 +409,7 @@
   "metaTitle": "Hydro Jetting Houston | Line Clearing Service",
   "metaDesc": "Commercial hydro jetting and line clearing in Houston for grease, sludge, roots, debris, and recurring drain blockages.",
   "heroImg": "/svc_hydro_jetting_hero.webp",
-  "heroHeadline": "Clear Lines. Restore Flow.",
+  "heroHeadline": "Hydro Jetting for Commercial Drain Lines",
   "heroSub": "High-pressure line clearing for commercial drains, grease lines, and sewer systems.",
   "badges": [
    "Sun-Sat open 24 hours",
@@ -418,7 +418,7 @@
   ],
   "intro": [
    "Commercial drain lines take heavy abuse. Grease, sludge, food solids, sediment, soap residue, roots, and debris can build inside pipes until water cannot move freely. Snaking may open a small path, but it does not always clean the pipe walls.",
-   "Sewer Squad provides hydro jetting and line clearing for commercial properties across Greater Houston. We use high-pressure water to break down buildup, flush the line, and restore proper flow with minimal disruption to your business."
+   "Sewer Squad provides hydro jetting and line clearing for commercial properties across Greater Houston. We use high-pressure water to break down buildup, flush the line, and restore flow, scheduled around your business hours."
   ],
   "includedTitle": "Hydro Jetting & Drain Line Clearing",
   "included": [
@@ -430,9 +430,9 @@
    "Emergency response for active backups and slow drains"
   ],
   "whyMatters": [
-   "A clogged commercial drain can stop operations fast. Kitchen sinks back up. Floor drains overflow. Restrooms become unusable. Customers notice immediately.",
-   "Hydro jetting helps remove buildup inside the pipe instead of only punching through the blockage. This makes it a stronger option for recurring grease clogs and commercial drain problems.",
-   "For Houston restaurants, grocery stores, hotels, car washes, and commercial kitchens, clean drain lines are part of staying open. Preventive jetting can reduce emergency calls and keep water moving where it should."
+   "A clogged commercial drain can stop operations fast. Kitchen sinks back up. Floor drains overflow. Restrooms become unusable.",
+   "Hydro jetting helps remove buildup inside the pipe instead of only punching through the blockage. That makes it the better fix for grease clogs that keep coming back.",
+   "For Houston restaurants, grocery stores, hotels, car washes, and commercial kitchens, clean drain lines keep the doors open. Preventive jetting cuts down on emergency calls."
   ],
   "whoNeeds": [
    {
@@ -453,7 +453,7 @@
    },
    {
     "type": "Commercial Buildings",
-    "desc": "Main lines and floor drains need reliable flow."
+    "desc": "Main lines and floor drains collect sludge and sediment."
    }
   ],
   "process": [
@@ -497,7 +497,7 @@
    },
    {
     "q": "How do I know if my business needs hydro jetting?",
-    "a": "If you have recurring clogs, slow floor drains, foul odors, or repeated backups, hydro jetting may be needed. Sewer Squad can assess the issue and recommend the right service."
+    "a": "If you have recurring clogs, slow floor drains, foul odors, or repeated backups, hydro jetting may be needed. Sewer Squad can look at the line and tell you whether it needs jetting."
    }
   ],
   "ctaHeadline": "Get Drains Flowing Again",
@@ -519,9 +519,9 @@
   ],
   "intro": [
    "Most drainage emergencies are preventable. Grease traps, grit traps, lint traps, septic tanks, and commercial drain lines all need routine service. When maintenance is missed, buildup turns into backups, odors, failed inspections, and expensive emergency calls.",
-   "Sewer Squad builds custom maintenance plans for commercial properties across Greater Houston. We schedule service around your business, provide clear documentation, and help keep your operation running without surprise interruptions."
+   "Sewer Squad sets up maintenance plans for commercial properties across Greater Houston. We schedule service around your business hours and send records after every visit."
   ],
-  "includedTitle": "Custom Commercial Maintenance Plans",
+  "includedTitle": "What a Maintenance Plan Can Cover",
   "included": [
    "Scheduled grease trap cleaning and pumping",
    "Grit trap, sand trap, and car wash pit cleaning",
@@ -531,9 +531,9 @@
    "Service reminders, records, and compliance documentation"
   ],
   "whyMatters": [
-   "Waiting for a backup is not a maintenance strategy. Emergency service costs more, creates stress, and can disrupt customers, staff, and daily operations.",
-   "A maintenance plan keeps critical systems on schedule. It helps prevent heavy buildup, reduces odor complaints, and keeps records organized for inspections.",
-   "For busy Houston businesses, the goal is simple: no surprises. Sewer Squad helps you stay ready, clean, and compliant without having to remember every service date yourself."
+   "Waiting for a backup is not a maintenance strategy. Emergency service costs more and can shut down your kitchen in the middle of service.",
+   "A maintenance plan keeps each trap, tank and line on schedule, so buildup never gets heavy and your records are in one place for inspections.",
+   "You don't have to remember service dates: we book each visit and remind you before we arrive."
   ],
   "whoNeeds": [
    {
@@ -542,11 +542,11 @@
    },
    {
     "type": "Hotels & Event Venues",
-    "desc": "High guest volume requires reliable drainage."
+    "desc": "Kitchens, laundry and guest rooms all drain to traps and lines that need regular service."
    },
    {
     "type": "Schools & Churches",
-    "desc": "Scheduled service helps avoid interruptions during busy days."
+    "desc": "Scheduled service keeps backups away from your busiest days."
    },
    {
     "type": "Car Washes & Auto Shops",
@@ -554,7 +554,7 @@
    },
    {
     "type": "Property Managers",
-    "desc": "Multiple tenants and facilities benefit from planned maintenance."
+    "desc": "Several tenants often share one trap, so one schedule covers them all."
    }
   ],
   "process": [
@@ -571,7 +571,7 @@
    {
     "step": "03",
     "title": "Service On Time",
-    "desc": "Our technicians perform scheduled cleanings with minimal disruption to operations."
+    "desc": "We perform scheduled cleanings at hours that suit your operation."
    },
    {
     "step": "04",
@@ -594,22 +594,22 @@
    },
    {
     "q": "Do maintenance plans include emergency service?",
-    "a": "Maintenance plan customers receive priority support. Sun-Sat open 24 hours when urgent issues happen."
+    "a": "Maintenance plan customers get priority when an emergency comes up. We answer 24 hours a day, 7 days a week."
    },
    {
     "q": "Will I get documentation after each visit?",
     "a": "Yes. Sewer Squad provides documentation after every completed service. This helps with compliance, inspections, and internal maintenance records."
    }
   ],
-  "ctaHeadline": "Put Maintenance On Autopilot",
-  "ctaSub": "Build a custom service plan for your Houston commercial property.",
+  "ctaHeadline": "Set Up a Maintenance Plan",
+  "ctaSub": "Tell us your traps and tanks, and we'll propose a schedule.",
   "ctaBtn": "Get A Maintenance Plan"
  },
  {
   "slug": "grease-trap-cleaning-houston",
   "title": "Grease Trap Cleaning & Repair",
   "metaTitle": "Grease Trap Cleaning & Repair Houston TX | Sewer Squad",
-  "metaDesc": "Professional grease trap cleaning, pumping & repair in Houston. Licensed, compliant, documented. 24/7 emergency service. Get a free quote today.",
+  "metaDesc": "Grease trap cleaning, pumping & repair in Houston. City-permitted hauler, a manifest every visit, 24/7 emergency service. Get a free quote.",
   "heroImg": "/svc_grease_trap_hero.webp",
   "heroHeadline": "Grease Trap Cleaning & Repair in Houston, TX",
   "heroSub": "Complete pump-outs, on-the-spot repairs, and the paperwork inspectors ask for.",
@@ -620,11 +620,11 @@
   ],
   "intro": [
    "Your grease trap is the one piece of equipment that can shut your kitchen down overnight. When fats, oils, and grease (FOG) build up past capacity, you get backups, foul odors, failed inspections, and fines.",
-   "Sewer Squad keeps Houston businesses flowing with complete grease trap pumping, cleaning, and repair — fully documented and disposed of at licensed facilities."
+   "Sewer Squad keeps Houston businesses flowing with complete grease trap pumping, cleaning and repair. Every load is documented and disposed of at a licensed facility."
   ],
   "includedTitle": "What's included in every service",
   "included": [
-   "Complete pump-out of all FOG, solids, and wastewater — never a partial \"skim\"",
+   "Complete pump-out of all FOG, solids and wastewater, never a partial \"skim\"",
    "Scraping and washing of trap walls, baffles, and lids",
    "Inspection of inlet and outlet tees, baffles, and lid seals",
    "Manifest and service documentation for city and TCEQ compliance",
@@ -633,8 +633,8 @@
   ],
   "whyMatters": [
    "Cracked lids, broken baffles, corroded tees, and failing seals let grease escape into your lines and odors escape into your dining room. Our technicians repair or replace damaged components on the spot whenever possible, so one visit solves the problem.",
-   "The City of Houston requires grease traps inside city limits to be fully evacuated at least quarterly unless a waiver is approved — and sooner than that if floating materials, sediment, oil, or grease reach 25% of the trap’s wetted height. Whichever comes first is the deadline that applies to you.",
-   "For busy kitchens, that 25% threshold usually arrives well before day 90 — commonly every 30 to 60 days for heavy fryer operations. Waiting until the trap \"seems full\" almost always means you have been out of compliance for weeks."
+   "The City of Houston requires grease traps inside city limits to be fully evacuated at least quarterly unless a waiver is approved, and sooner than that if floating materials, sediment, oil, or grease reach 25% of the trap’s wetted height. Whichever comes first is the deadline that applies to you.",
+   "For busy kitchens, that 25% threshold usually arrives well before day 90: commonly every 30 to 60 days for heavy fryer operations. Waiting until the trap \"seems full\" almost always means you have been out of compliance for weeks."
   ],
   "whoNeeds": [
    {
@@ -655,7 +655,7 @@
    },
    {
     "type": "Food Trucks",
-    "desc": "Compact traps fill quickly and need a dependable schedule."
+    "desc": "Compact traps fill quickly and need frequent pumping."
    }
   ],
   "process": [
@@ -677,7 +677,7 @@
    {
     "step": "04",
     "title": "Document & Schedule",
-    "desc": "You get a manifest and service record, plus an honest recommendation on how often your trap actually needs service."
+    "desc": "You get a manifest and service record, plus a recommended interval based on how full your trap was."
    }
   ],
   "faqs": [
@@ -687,7 +687,7 @@
    },
    {
     "q": "What is the 25% rule?",
-    "a": "It is the accumulation threshold that can override the calendar. Once FOG and solids reach 25% of your trap’s wetted height, the trap stops separating grease effectively and starts passing it into the sewer — which is exactly what inspectors check for. High-volume fryer kitchens often hit it in 30 to 60 days."
+    "a": "It is the accumulation threshold that can override the calendar. Once FOG and solids reach 25% of your trap’s wetted height, the trap stops separating grease effectively and starts passing it into the sewer, which is what inspectors check for. High-volume fryer kitchens often hit it in 30 to 60 days."
    },
    {
     "q": "Do you repair grease traps as well as clean them?",
@@ -699,15 +699,15 @@
    },
    {
     "q": "Can you service the trap without shutting down my kitchen?",
-    "a": "In most cases, yes. We schedule around prep and service hours — early mornings and off-hours are available — so the work happens when your line is not running."
+    "a": "In most cases, yes. We schedule around prep and service hours (early mornings and off-hours are available), so the work happens when your line is not running."
    },
    {
     "q": "What happens if my grease trap overflows?",
-    "a": "Call us. An overflowing trap pushes wastewater and odors back into your kitchen and can close you down. We offer 24/7 emergency grease trap service across Greater Houston, pump the trap completely, clear the immediate blockage, and tell you honestly what caused it."
+    "a": "Call us. An overflowing trap pushes wastewater and odors back into your kitchen and can close you down. We offer 24/7 emergency grease trap service across Greater Houston, pump the trap completely, clear the immediate blockage, and tell you what caused it."
    }
   ],
   "ctaHeadline": "Schedule Grease Trap Cleaning Today",
-  "ctaSub": "24/7 service available across Greater Houston — ask about maintenance plans that keep you compliant automatically.",
+  "ctaSub": "24/7 service across Greater Houston. Ask about maintenance plans, which schedule every pump-out for you.",
   "ctaBtn": "Get A Free Quote"
  },
  {
@@ -724,7 +724,7 @@
    "Recurring schedules"
   ],
   "intro": [
-   "Standing water in your bays is lost revenue. Sewer Squad specializes in complete car wash pit and bay cleaning — self-serve wands, in-bay automatics, tunnels, and detail shops across the Houston area and beyond.",
+   "Standing water in your bays is lost revenue. Sewer Squad cleans car wash pits and bays completely: self-serve wands, in-bay automatics, tunnels and detail shops across the Houston area.",
    "Our crews vacuum out sand, mud, oil, trash, and sludge; pressure-wash the pits and trenches; and confirm everything drains before we leave."
   ],
   "includedTitle": "What we clean",
@@ -738,8 +738,8 @@
   ],
   "whyMatters": [
    "A flooded bay turns customers away at the entrance and sours reviews before anyone reaches the wand. Grit that escapes to the sewer draws city attention fast.",
-   "Grit is heavier and more abrasive than grease. It compacts on the bottom, so it takes the right trucks, the right pumps, and crews who break up the packed layer instead of skimming the surface and calling it done.",
-   "Most busy washes stay ahead of it with service every 30 to 90 days depending on traffic and weather — Houston storms wash a lot of extra grit onto your lot and into your pits."
+   "Grit is heavier and more abrasive than grease. It compacts on the bottom, so it takes vacuum trucks, heavy pumps and crews who break up the packed layer instead of skimming the surface and calling it done.",
+   "Most busy washes stay ahead of it with service every 30 to 90 days depending on traffic and weather. Houston storms wash a lot of extra grit onto your lot and into your pits."
   ],
   "whoNeeds": [
    {
@@ -772,7 +772,7 @@
    {
     "step": "02",
     "title": "Vacuum Everything Out",
-    "desc": "Sand, mud, oil, trash, and compacted sludge come out — including the packed bottom layer."
+    "desc": "Sand, mud, oil, trash and compacted sludge come out, including the packed bottom layer."
    },
    {
     "step": "03",
@@ -815,7 +815,7 @@
   "slug": "commercial-kitchen-plumbing-houston",
   "title": "Commercial Kitchen Plumbing",
   "metaTitle": "Commercial Kitchen Plumbing Services Houston | Sewer Squad",
-  "metaDesc": "Complete commercial kitchen wastewater services in Houston: grease traps, hydro jetting, drain lines & maintenance plans. One call covers it all.",
+  "metaDesc": "Complete commercial kitchen wastewater services in Houston: grease traps, hydro jetting, drain lines & maintenance plans from one Houston crew.",
   "heroImg": "/Industrial%20kitchen%20in%20cool%20ambiance.webp",
   "heroHeadline": "Commercial Kitchen Plumbing & Wastewater Services in Houston",
   "heroSub": "Everything below your kitchen floor is our specialty.",
@@ -825,22 +825,22 @@
    "Compliance handled"
   ],
   "intro": [
-   "Everything below your kitchen floor is our specialty. Sewer Squad is the one call Houston restaurants, cafeterias, and food-service facilities make to keep wastewater moving: grease traps, drain lines, floor drains, and the compliance paperwork that comes with all of it.",
-   "From a single food truck commissary to a hotel banquet kitchen, if it involves fats, oils, grease, and drains, we handle it — cleanly, on schedule, and fully documented."
+   "Everything below your kitchen floor is our specialty. Houston restaurants, cafeterias and food-service facilities call Sewer Squad to keep wastewater moving: grease traps, drain lines, floor drains, and the compliance paperwork that comes with all of it.",
+   "We service food truck commissaries, hotel banquet kitchens and everything in between: if it involves fats, oils, grease and drains, we pump it, clean it and document it on schedule."
   ],
   "includedTitle": "One vendor for the whole system",
   "included": [
-   "Grease trap cleaning & repair — the heart of your kitchen’s wastewater system",
-   "Hydro jetting — for the lines your trap cannot protect",
+   "Grease trap cleaning & repair",
+   "Hydro jetting for the lines past your trap",
    "Floor drain and trench drain cleaning",
-   "Emergency response — 24/7, because kitchens do not fail at convenient times",
-   "Maintenance plans — scheduled service and automatic documentation",
+   "Emergency response, 24/7",
+   "Maintenance plans: scheduled service with records after every visit",
    "Manifests and records kept on file for inspections"
   ],
   "whyMatters": [
-   "Most plumbing companies treat grease work as a side job. For us, it IS the job. Our crews work in commercial kitchens every day — they know how to service a trap during prep hours without disrupting your line.",
+   "Most plumbing companies treat grease work as a side job. For us it is the whole job. Our crews work in commercial kitchens every day and know how to service a trap during prep hours without stopping your line.",
    "A trap catches what reaches it. Grease that already escaped into your lines needs jetting, which is why recurring backups come back weeks after a snaking. Snaking pokes a hole through the blockage; jetting scours the pipe wall clean.",
-   "They also know exactly what Houston-area inspectors want to see in your records — and missing manifests are one of the most common violations, even in kitchens with clean traps."
+   "They also know what Houston-area inspectors want to see in your records. Missing manifests are one of the most common violations, even in kitchens with clean traps."
   ],
   "whoNeeds": [
    {
@@ -853,7 +853,7 @@
    },
    {
     "type": "Food Halls",
-    "desc": "Shared traps and shared responsibility — we help sort out who owes what."
+    "desc": "Shared traps mean shared responsibility. We help sort out who owes what."
    },
    {
     "type": "Ghost Kitchens",
@@ -893,11 +893,11 @@
    },
    {
     "q": "What is the difference between snaking and hydro jetting?",
-    "a": "Snaking punches a hole through a blockage so flow returns temporarily. Hydro jetting scours the grease and scale off the pipe wall with high-pressure water, restoring the full diameter of the line. If backups keep returning weeks after a snaking, jetting is what you actually needed."
+    "a": "Snaking punches a hole through a blockage so flow returns temporarily. Hydro jetting scours the grease and scale off the pipe wall with high-pressure water, restoring the full diameter of the line. If backups keep returning weeks after a snaking, the line needed jetting."
    },
    {
     "q": "Do you work around service hours?",
-    "a": "Yes. Early morning and off-hours scheduling is standard for us — our crews are in commercial kitchens daily and know how to work without shutting your line down."
+    "a": "Yes. Early morning and off-hours scheduling is standard for us, and our crews work without shutting your line down."
    },
    {
     "q": "Can you bundle trap service and jetting in one visit?",
@@ -905,11 +905,11 @@
    },
    {
     "q": "Do you handle multi-location groups?",
-    "a": "Yes. Whether you run one taqueria or forty franchise locations across Texas, you get one plan, every site, one point of contact, and consistent documentation."
+    "a": "Yes. From one taqueria to forty franchise locations, you get one plan covering every site, one point of contact and the same records everywhere."
    }
   ],
   "ctaHeadline": "Simplify Your Kitchen’s Wastewater",
-  "ctaSub": "One call, one vendor, zero compliance headaches.",
+  "ctaSub": "One vendor and one set of records for every location.",
   "ctaBtn": "Get A Free Quote"
  },
  {
@@ -919,19 +919,19 @@
   "metaDesc": "Complete grease trap pumping in Houston: every gallon of FOG, solids and wastewater removed, manifested and hauled to a licensed facility. Free quotes.",
   "heroImg": "/svc_grease_trap_hero.webp",
   "heroHeadline": "Grease Trap Pumping in Houston",
-  "heroSub": "Full pump-outs, never a skim — so your trap actually resets to empty.",
+  "heroSub": "Full pump-outs, never a skim, so your trap is empty when we leave.",
   "badges": [
    "Full pump-outs",
    "Manifest every visit",
    "Licensed disposal"
   ],
   "intro": [
-   "Pumping is the core of grease trap maintenance. A pump-out removes everything the trap has collected — the floating grease cap, the water layer, and the solids settled on the bottom — so the trap can separate grease properly again.",
+   "Pumping is the core of grease trap maintenance. A pump-out removes everything the trap has collected (the floating grease cap, the water layer and the solids settled on the bottom) so the trap can separate grease properly again.",
    "Sewer Squad pumps grease traps and interceptors of every size across Greater Houston, from small under-sink units to large in-ground interceptors. Every load is manifested and taken to a licensed disposal facility."
   ],
   "includedTitle": "What a Sewer Squad pump-out includes",
   "included": [
-   "Complete evacuation of grease, wastewater and settled solids — not just the top layer",
+   "Complete evacuation of grease, wastewater and settled solids, top to bottom",
    "Breaking up and removing the hardened grease cap and bottom sludge",
    "Visual check of baffles, inlet and outlet tees, and lids while the trap is empty",
    "Waste manifest for your compliance file after every visit",
@@ -994,7 +994,7 @@
    },
    {
     "q": "How often should my grease trap be pumped?",
-    "a": "Inside Houston city limits, at least quarterly — and sooner if grease and solids reach 25% of the trap’s wetted height. Busy kitchens commonly need pumping every 30 to 60 days. We recommend an interval after seeing how fast your trap fills."
+    "a": "Inside Houston city limits, at least quarterly, and sooner if grease and solids reach 25% of the trap’s wetted height. Busy kitchens commonly need pumping every 30 to 60 days. We recommend an interval after seeing how fast your trap fills."
    },
    {
     "q": "Do I get paperwork after a pump-out?",
@@ -1016,14 +1016,14 @@
   "metaDesc": "Fats, oils & grease (FOG) waste hauling in Houston. Manifested pickup and licensed disposal for restaurants and commercial kitchens. Free quotes.",
   "heroImg": "/Industrial%20kitchen%20in%20cool%20ambiance.webp",
   "heroHeadline": "FOG & Grease Waste Hauling in Houston",
-  "heroSub": "Grease waste picked up, manifested and disposed of properly — every load documented.",
+  "heroSub": "Grease waste picked up, manifested and disposed of at a licensed facility, with every load documented.",
   "badges": [
    "Manifested loads",
    "Licensed disposal",
    "Scheduled pickups"
   ],
   "intro": [
-   "FOG — fats, oils and grease — cannot go down the drain or into the dumpster. It has to be collected, transported by a registered hauler and disposed of at a licensed facility, with a paper trail that proves it.",
+   "FOG (fats, oils and grease) cannot go down the drain or into the dumpster. It has to be collected, transported by a registered hauler and disposed of at a licensed facility, with a paper trail that proves it.",
    "Sewer Squad hauls grease trap and interceptor waste for restaurants, commercial kitchens and facilities across Greater Houston, on a schedule that fits your volume."
   ],
   "includedTitle": "What our FOG hauling covers",
@@ -1076,7 +1076,7 @@
    {
     "step": "03",
     "title": "Licensed Disposal",
-    "desc": "Each load goes to a licensed facility — never a drain or landfill."
+    "desc": "Each load goes to a licensed facility, never a drain or landfill."
    },
    {
     "step": "04",
@@ -1121,7 +1121,7 @@
   ],
   "intro": [
    "Used cooking oil from fryers does not belong in the sink, the dumpster, or the grease trap. Sewer Squad picks up used cooking oil from restaurants and commercial kitchens across Greater Houston. Call 346-244-5579 to schedule a pickup. We are available 24/7.",
-   "Used cooking oil — sometimes called yellow grease or fryer oil — is the oil you drain from a fryer when you change it. It is not the same thing as the fats, oils, grease, and food solids that collect inside a grease trap or interceptor. Those are two different wastes, and they need two different kinds of service."
+   "Used cooking oil (also called yellow grease or fryer oil) is the oil you drain from a fryer when you change it. It is not the same thing as the fats, oils, grease, and food solids that collect inside a grease trap or interceptor. Those are two different wastes, and they need two different kinds of service."
   ],
   "includedTitle": "What our used cooking oil pickup covers",
   "included": [
@@ -1135,7 +1135,7 @@
    "If fryer oil is poured into a sink, mop sink, or floor drain, it cools, coats the pipes, and can help clog the line. Pouring a batch of hot oil into a grease trap can also overload a unit that was never meant to take it. The trap is designed to catch the grease that rinses off dishes and cookware during a normal shift, not a full dump of spent fryer oil.",
    "Inspectors look at how a kitchen handles grease. A trap used as an oil dump can fail an inspection even if you pump it later. Keeping fryer oil in a closed container, and keeping trap waste on a regular pumping schedule, gives you a cleaner kitchen and a clearer record if someone asks where the grease went.",
    "Sewer Squad already pumps grease traps and hauls trap and interceptor waste for Houston kitchens. Used cooking oil pickup is a separate service. Booking an oil pickup does not replace your grease trap schedule, and pumping the trap does not take care of the oil in your fryer. Most kitchens that fry food need both. If you want one company for both jobs, we can talk through that when you call.",
-   "What not to do: do not pour fryer oil down the sink, the mop sink, or a floor drain. Do not dump used oil into the grease trap or interceptor. Do not put large amounts of liquid oil in the dumpster, where it can leak. Let the oil cool before you move it, and use a closed, upright container that will not tip or leak. If you already have oil in a drain or in the trap, say so when you call — that may be a trap pumping or line-clearing job instead of, or in addition to, an oil pickup.",
+   "What not to do: do not pour fryer oil down the sink, the mop sink, or a floor drain. Do not dump used oil into the grease trap or interceptor. Do not put large amounts of liquid oil in the dumpster, where it can leak. Let the oil cool before you move it, and use a closed, upright container that will not tip or leak. If you already have oil in a drain or in the trap, say so when you call: that may be a trap pumping or line-clearing job instead of, or in addition to, an oil pickup.",
    "Licensed and permitted: Sewer Squad is a City of Houston permitted transporter (#2164) and is registered with TCEQ (#26967). Grease waste has to be handled by a registered hauler. If an inspector asks how you handle fryer oil and trap waste, you should be able to show who picked it up.",
    "We serve Greater Houston and surrounding communities, and we are available 24/7. For a backup, an overflow, or a pickup that cannot wait until the next business morning, call 346-244-5579."
   ],
@@ -1198,7 +1198,7 @@
    },
    {
     "q": "How do I schedule a pickup?",
-    "a": "Call 346-244-5579 or use the request-service form on this site. We will ask how you store the oil and set a time. Recurring pickups are available if you want a regular schedule. We quote after we know what you have — there is no published rate sheet."
+    "a": "Call 346-244-5579 or use the request-service form on this site. We will ask how you store the oil and set a time. Recurring pickups are available if you want a regular schedule. We quote after we know what you have. There is no published rate sheet."
    },
    {
     "q": "Are you licensed to haul this waste?",

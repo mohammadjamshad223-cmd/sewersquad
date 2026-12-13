@@ -22,7 +22,7 @@ export default function ServicesPage() {
       <PageHero
         kicker="Our Services"
         title="Grease Trap, Grit Trap & Septic Services in Houston"
-        sub="One-time clean, emergency response, or a full maintenance plan — we cover every FOG and drainage need for commercial kitchens."
+        sub="One-time cleaning, emergency response, or a maintenance plan for your kitchen's traps and drain lines."
         image="/jobs/team-and-fleet.webp"
         crumbs={crumbs}
       />

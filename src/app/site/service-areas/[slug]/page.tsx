@@ -92,7 +92,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           <SideQuote location={`area:${s.slug}`} />
         </Container>
       </section>
-      <CtaBanner title={`Serving ${s.city} 24/7 — call for a free quote today.`} />
+      <CtaBanner title={`Serving ${s.city} 24/7. Call for a free quote.`} />
     </>
   );
 }
