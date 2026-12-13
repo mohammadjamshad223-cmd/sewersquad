@@ -37,7 +37,7 @@ pg_dump --format=custom --no-owner --no-privileges "$DIRECT_DATABASE_URL" \
    The dump includes the immutability triggers, and `pg_restore` loads data before it creates
    them, so they do not block the restore.
 2. Restore the bucket to the same point in time, using object versions or the replica.
-3. Point `DATABASE_URL` at the restored database, deploy, and check `/api/health`.
+3. Point `DATABASE_URL` at the restored database, deploy, and check `/api/health?db=1`.
 4. Spot-check a recent manifest PDF, an invoice and a photo from the portal.
 5. Stripe stays the source of truth for payments. After a restore to an earlier point, compare
    recent payments with the Stripe dashboard. Re-send events from after the restore point with
