@@ -17,7 +17,9 @@ The app is a standard Next.js 15 server. Two supported shapes:
 
 Serverless hosts open many short-lived connections. Use your provider's **pooled** connection
 string for `DATABASE_URL` (Neon `-pooler` host, Supabase port 6543 with `?pgbouncer=true`). Run
-migrations with the **direct** (non-pooled) URL.
+migrations with the **direct** (non-pooled) URL. On Neon hosts the app adds `connect_timeout=15` to
+`DATABASE_URL` (unless you set one) so the first request after the database wakes from scale to zero
+doesn't time out.
 
 ## 2. Configure environment
 
@@ -88,7 +90,10 @@ Create the endpoint `https://<APP_URL>/api/stripe/webhook` with the events liste
 
 ## 6. Verify
 
-- `GET /api/health` returns `{"ok":true,"db":"up"}` (use for uptime monitoring).
+- `GET /api/health` returns `{"ok":true}` without touching the database (use for frequent uptime
+  monitoring: Neon suspends after 5 idle minutes, and a database check every few minutes would keep it
+  running all day). `GET /api/health?db=1` also checks the database and returns `{"ok":true,"db":"up"}`;
+  poll it rarely, e.g. hourly.
 - **Admin → Settings → Integrations** shows each provider's state.
 - Sign in as the Super Admin, enroll MFA, then invite a test customer and a test driver.
 - Run through the Stripe test-mode checklist before enabling live keys.

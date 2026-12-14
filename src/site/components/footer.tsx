@@ -15,7 +15,7 @@ export function SiteFooter() {
             <Image src="/site/logo.webp" alt={company.name} width={588} height={180} className="h-12 w-auto" />
           </span>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
-            Sewer Squad services grease traps, grit traps, lint traps, and septic tanks — for commercial kitchens, facilities, and homeowners who need it done right.
+            Sewer Squad pumps and cleans grease traps, grit traps, lint traps and septic tanks for commercial kitchens, facilities and homeowners across Greater Houston.
           </p>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/70">For emergency overflow, grease backup, or pre-inspection needs, call or text us directly for the fastest response.</p>
           <ul className="mt-5 grid gap-2.5 text-sm text-white/80">

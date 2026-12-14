@@ -11,7 +11,10 @@
 //   authorization scoping is a simple, indexable predicate.
 
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  // One SQL query per findX() with joins, instead of one query per included relation: each
+  // round trip to Neon costs network latency, and auth alone loads five nested relations.
+  previewFeatures = ["relationJoins"]
 }
 
 datasource db {

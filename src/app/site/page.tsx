@@ -18,9 +18,9 @@ export const metadata = pageMeta({
 });
 
 const features = [
-  { icon: ShieldCheck, title: "Compliance Expertise", text: "Stay aligned with city, county and state regulations. We know the requirements so you don't have to.", cta: "Check Compliance", href: "/resources/houston-grease-trap-regulations" },
-  { icon: Calculator, title: "Get a Rough Estimate", text: "Quick, no-pressure estimates for your service needs — from routine pumping to urgent cleanouts.", cta: "Get an Estimate", href: "/contact" },
-  { icon: MapPin, title: "Local & Reliable", text: "Proudly serving Houston and surrounding areas with fast, professional and dependable service.", cta: "Our Service Areas", href: "/service-areas" },
+  { icon: ShieldCheck, title: "Houston FOG Rules", text: "Houston requires a full pump-out at least every 90 days and a manifest on file. We track both for you.", cta: "Read the Rules", href: "/resources/houston-grease-trap-regulations" },
+  { icon: Calculator, title: "Get a Rough Estimate", text: "Tell us your trap size or send a photo, and we'll quote routine pumping or an urgent cleanout.", cta: "Get an Estimate", href: "/contact" },
+  { icon: MapPin, title: "30 Local Service Areas", text: "Our trucks cover Greater Houston every day, from Conroe to Galveston.", cta: "Our Service Areas", href: "/service-areas" },
 ];
 
 export default function HomePage() {
@@ -67,7 +67,7 @@ export default function HomePage() {
       {/* Services */}
       <section className="py-14 sm:py-20">
         <Container>
-          <SectionHead center kicker="Our Services" title="One Squad. Every Solution." sub="Complete liquid waste services to keep your business running, compliant and worry-free." />
+          <SectionHead center kicker="Our Services" title="What We Pump, Clean and Haul" sub="Traps, tanks and drain lines for commercial kitchens, car washes, laundries and homes." />
           <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
             {coreServices.map((s) => (
               <Link key={s.slug} href={`/services/${s.slug}`} className="group flex flex-col rounded-2xl border border-site-line bg-white p-5 shadow-[0_8px_24px_-18px_rgba(0,29,63,0.5)] transition hover:-translate-y-1 hover:border-site-lime hover:shadow-[0_18px_40px_-20px_rgba(0,29,63,0.45)]">
@@ -104,7 +104,7 @@ export default function HomePage() {
           <div>
             <Kicker>What our customers say</Kicker>
             <h2 className="mt-2 font-display text-4xl font-black leading-[1.05] tracking-tight text-site-ink">Trusted by<br />Local Businesses</h2>
-            <p className="mt-3 text-site-text">Commercial operators across Houston count on Sewer Squad for reliable service, clear communication and compliance peace of mind.</p>
+            <p className="mt-3 text-site-text">Restaurants, hotels and school kitchens across Houston use Sewer Squad for scheduled and emergency service.</p>
             <a href={company.reviewUrl} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-1.5 font-bold text-site-green hover:text-site-navy">Leave us a Google review <ArrowRight className="size-4" aria-hidden /></a>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
@@ -127,7 +127,7 @@ export default function HomePage() {
       {/* How it works */}
       <section className="bg-site-mist py-14 sm:py-20">
         <Container>
-          <SectionHead center kicker="How it works" title="Grease trap service in four simple steps" sub="A simple four-step experience designed to fit around your kitchen schedule with zero friction." />
+          <SectionHead center kicker="How it works" title="What happens on a grease trap visit" sub="Four steps, scheduled around your kitchen's hours, including early mornings and overnight." />
           <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {homeProcess.map((p) => (
               <li key={p.number} className="relative rounded-2xl bg-white p-6 shadow-sm">
@@ -143,7 +143,7 @@ export default function HomePage() {
       {/* What each service covers */}
       <section className="py-14 sm:py-20">
         <Container>
-          <SectionHead kicker="What we do" title="Commercial liquid waste services, start to finish" sub="One-time service, emergency help, or a recurring maintenance plan — designed for your specific needs and FOG compliance requirements." />
+          <SectionHead kicker="What we do" title="Commercial liquid waste services, start to finish" sub="One-time service, emergency help, or a recurring maintenance plan set to your trap size and the FOG rules where you are." />
           <div className="mt-8 grid gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
             {coreServices.map((s) => (
               <div key={s.slug} className="flex gap-4">
@@ -162,7 +162,7 @@ export default function HomePage() {
       <section className="bg-site-mist py-14 sm:py-20">
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
-            <SectionHead kicker="Why Sewer Squad" title="Complete service, done right every visit" sub="Every visit is built around reliable service, complete documentation, and a kitchen that stays compliant and clog-free." />
+            <SectionHead kicker="Why Sewer Squad" title="Full pump-outs and full paperwork" sub="We empty the whole trap, haul the waste to a licensed facility, and leave you the records an inspector asks for." />
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               {homeWhy.map((w) => (
                 <div key={w.title}>
@@ -175,7 +175,7 @@ export default function HomePage() {
           </div>
           <div className="rounded-3xl bg-site-navy p-6 text-white sm:p-8">
             <Kicker className="text-site-lime">Compliance, documented</Kicker>
-            <h2 className="mt-2 font-display text-3xl font-extrabold">Paperwork inspectors ask for — after every visit</h2>
+            <h2 className="mt-2 font-display text-3xl font-extrabold">The paperwork inspectors ask for, after every visit</h2>
             <div className="mt-6 grid gap-5">
               {homeDocs.map((d) => (
                 <div key={d.title} className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
@@ -196,7 +196,7 @@ export default function HomePage() {
       <section className="py-14 sm:py-20">
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
-            <SectionHead kicker="Who we serve" title="Built for commercial sites" sub="From single-location restaurants to multi-site hotel chains - we build service schedules around your needs." />
+            <SectionHead kicker="Who we serve" title="Built for commercial sites" sub="Single restaurants, multi-site chains, hotels, schools and car washes. We set each site's schedule by how fast its trap fills." />
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {industries.map((i) => {
                 const I = industryIcon(i.slug);
@@ -209,7 +209,7 @@ export default function HomePage() {
             </div>
           </div>
           <div>
-            <SectionHead kicker="Service areas" title="Across Greater Houston" sub="Our trucks run across the metro every day — from Conroe to Galveston." />
+            <SectionHead kicker="Service areas" title="Across Greater Houston" sub="Our trucks run every day from Conroe to Galveston." />
             <div className="mt-6 flex flex-wrap gap-2">
               {cities.map((c) => (
                 <Link key={c.slug} href={`/service-areas/${c.slug}`} className="rounded-full border border-site-line bg-white px-3.5 py-1.5 text-sm font-semibold text-site-ink hover:border-site-lime hover:text-site-green">{c.city}</Link>
@@ -223,7 +223,7 @@ export default function HomePage() {
       <section id="quote" className="bg-site-mist py-14 sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <SectionHead kicker="Free quote" title="Tell us what you need" sub="Whether it's a question about scheduling, a service request, or you just want to know what plan fits your business — fill out the form and we'll respond. For overflows and backups, call — we answer 24/7." />
+            <SectionHead kicker="Free quote" title="Tell us what you need" sub="Ask about scheduling, request service, or ask which plan fits your business, and we'll get back to you. For an overflow or backup, call instead: we answer 24/7." />
             <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-3xl lg:block">
               <Image src="/jobs/team-and-fleet.webp" alt="Sewer Squad technicians and vacuum truck fleet" fill sizes="40vw" className="object-cover" />
             </div>

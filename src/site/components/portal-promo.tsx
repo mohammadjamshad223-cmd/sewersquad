@@ -60,7 +60,7 @@ export function PortalShowcase({ heading = "h2", link = true }: { heading?: "h1"
         <div>
           <Kicker>Free with every service</Kicker>
           <H className="mt-2 font-display text-3xl font-extrabold tracking-tight text-site-ink sm:text-4xl">Your paperwork, handled. <span className="text-[#5DA328]">Always inspection-ready.</span></H>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-site-text">Every Sewer Squad customer gets an easy-to-use client portal. Your waste manifests are saved automatically after every pump-out, so you&apos;re never scrambling when the inspector walks in.</p>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-site-text">Every Sewer Squad customer gets a client portal. Your waste manifest is saved there after every pump-out, ready to show when an inspector walks in.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {portalFeatures.map((f) => (
               <div key={f.title} className="flex gap-3">
@@ -92,7 +92,7 @@ export function PortalBand() {
           <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-site-navy text-site-lime"><FileCheck2 className="size-7" aria-hidden /></div>
           <div className="flex-1">
             <p className="font-display text-xl font-extrabold text-site-ink sm:text-2xl">Every service includes your free client portal</p>
-            <p className="mt-1 text-[15px] leading-relaxed text-site-text">Manifests are saved automatically after each pump-out, so you&apos;re always ready for an inspection. You can also see your service history, invoices and reminders in one place.</p>
+            <p className="mt-1 text-[15px] leading-relaxed text-site-text">Manifests are saved automatically after each pump-out, ready for an inspection. You can also see your service history, invoices and reminders in one place.</p>
           </div>
           <Link href="/client-portal" className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-site-navy px-5 py-3 text-[15px] font-bold text-white hover:bg-site-deep">
             How it works <ArrowRight className="size-4" aria-hidden />

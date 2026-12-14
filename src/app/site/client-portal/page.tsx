@@ -35,14 +35,14 @@ export default function ClientPortalPage() {
       <PageHero
         kicker="Client Portal"
         title="Never Scramble for a Manifest Again"
-        sub="Every Sewer Squad service comes with a free, easy-to-use client portal. Your waste manifests are saved automatically, so you're always ready for an inspection."
+        sub="Every Sewer Squad service comes with a free client portal. Your waste manifest is saved there after every visit, ready for an inspection."
         image="/jobs/team-and-fleet.webp"
         badges={["Manifests saved automatically", "Works on any phone", "Free with service"]}
         crumbs={crumbs}
       />
       <section className="py-14 sm:py-16">
         <Container>
-          <SectionHead center kicker="How it works" title="Service done. Paperwork done." sub="You don't have to keep paper copies or search old emails. Here's what happens after every visit." />
+          <SectionHead center kicker="How it works" title="Service done. Paperwork done." sub="No paper copies, no searching old emails. This is what happens after every visit." />
           <ol className="mt-10 grid gap-5 md:grid-cols-3">
             {steps.map((s, i) => (
               <li key={s.title} className="rounded-3xl border border-site-line bg-white p-7">

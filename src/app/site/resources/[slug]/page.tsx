@@ -81,6 +81,6 @@ function toResource(p: Awaited<ReturnType<typeof publishedSitePage>>) {
     heroImg: p.heroImage,
     blocks: p.blocks,
     faqs: p.faqs,
-    cta: p.cta ?? "Need your grease trap pumped? Call or text Sewer Squad 24/7 for fast, compliant service anywhere in Greater Houston.",
+    cta: p.cta ?? "Need your grease trap pumped? Call or text Sewer Squad 24/7. We service traps anywhere in Greater Houston, with a manifest every visit.",
   };
 }
