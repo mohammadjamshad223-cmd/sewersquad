@@ -42,19 +42,23 @@ const securityHeaders = [
 
 /**
  * The public website (www host, see src/middleware.ts) also loads Google Tag Manager for ad
- * conversion tracking, so it gets its own policy. The portal keeps the strict one above; a
- * website preview on the portal host runs without tracking.
+ * conversion tracking and analytics, so it gets its own policy. The portal keeps the strict one
+ * above; a website preview on the portal host runs without tracking.
  */
 const SITE_HOST_PATTERN = (process.env.SITE_HOSTS ?? "www.sewersquadservices.com")
   .split(",").map((h) => h.trim().replace(/\./g, "\\.")).filter(Boolean).join("|");
-const gtm = "https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://www.google.com";
+// A wildcard does not match the bare domain: GA4 sends hits to analytics.google.com itself.
+const gtm = "https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://www.google.com";
+// Microsoft Clarity, loaded through GTM: its tag and script come from *.clarity.ms and it
+// reports to *.clarity.ms and c.bing.com (Microsoft's documented CSP requirements).
+const clarity = "https://*.clarity.ms https://c.bing.com";
 const siteCsp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${gtm}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${gtm} ${clarity}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self'${isDev ? " ws:" : ""} ${gtm}`,
+  `connect-src 'self'${isDev ? " ws:" : ""} ${gtm} ${clarity}`,
   `frame-src ${gtm}`,
   "frame-ancestors 'none'",
   "object-src 'none'",
