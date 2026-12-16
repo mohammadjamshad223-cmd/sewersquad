@@ -68,8 +68,56 @@ describe("Tracki truck tracking", () => {
     expect(await customerTruckForJob([other.locations[0]!.id], (await job(A.locations[0]!.id)).id)).toEqual({ active: false });
   });
 
+  it("renews once and retries when Tracki ends the access token early", async () => {
+    queue = [json({ message: "Unauthorized" }, 401), json({ access_token: "at-3", refresh_token: "rt-3", expires_in: 3600 }), json(fix(29.81, -95.31))];
+    await pollTracki(true);
+    expect(calls.map((c) => c.url)).toEqual([
+      "https://app.trackimo.com/api/v4/accounts/77/locations?limit=50",
+      "https://app.trackimo.com/api/v3/oauth2/token/refresh",
+      "https://app.trackimo.com/api/v4/accounts/77/locations?limit=50",
+    ]);
+    expect(JSON.parse(String(calls[1]!.init?.body))).toMatchObject({ refresh_token: "rt-2" });
+    expect(calls[2]!.init?.headers).toMatchObject({ Authorization: "Bearer at-3" });
+    expect(await prisma.vehicle.findUniqueOrThrow({ where: { id: truckId } })).toMatchObject({ lastLat: 29.81 });
+  });
+
+  it("renews only once when several pages poll at the same time, and keeps the new token", async () => {
+    const row = await prisma.companySetting.findUniqueOrThrow({ where: { key: "integration.tracki" } });
+    await prisma.companySetting.update({ where: { key: "integration.tracki" }, data: { value: { ...(row.value as object), expiresAt: Date.now() - 1000 } } });
+    const { truckPositions: tp } = await import("@/server/integrations/tracki");
+    const refreshes: string[] = [];
+    let valid = "rt-3", n = 3;
+    vi.mocked(fetch).mockImplementation(async (url: string | URL | Request, init?: RequestInit) => {
+      const u = String(url);
+      calls.push({ url: u, init });
+      if (u.endsWith("/token/refresh")) {
+        const rt = JSON.parse(String(init?.body)).refresh_token as string;
+        refreshes.push(rt);
+        // A refresh token works once, like Tracki's.
+        if (rt !== valid) return json({ code: "401", message: "User is not authorized" }, 401);
+        n += 1;
+        valid = `rt-${n}`;
+        return json({ access_token: `at-${n}`, refresh_token: valid, expires_in: 3600 });
+      }
+      return json(fix(29.82, -95.32));
+    });
+    try {
+      await Promise.all([pollTracki(true), pollTracki(true), pollTracki(true)]);
+      expect(refreshes).toEqual(["rt-3"]);
+      const stored = (await prisma.companySetting.findUniqueOrThrow({ where: { key: "integration.tracki" } })).value as { error: string | null };
+      expect(stored.error ?? null).toBeNull();
+      // The renewed token survives: the next renewal uses rt-4 and works.
+      await prisma.companySetting.update({ where: { key: "integration.tracki" }, data: { value: { ...(stored as object), expiresAt: Date.now() - 1000 } } });
+      await pollTracki(true);
+      expect(refreshes).toEqual(["rt-3", "rt-4"]);
+      await tp();
+    } finally {
+      vi.mocked(fetch).mockImplementation(async (url: string | URL | Request, init?: RequestInit) => { calls.push({ url: String(url), init }); return queue.shift() ?? json({ error: "unexpected" }, 500); });
+    }
+  });
+
   it("records a sign-out from Tracki for Settings instead of failing the page", async () => {
-    queue = [json({ message: "Unauthorized" }, 401)];
+    queue = [json({ message: "Unauthorized" }, 401), json({ code: "401", message: "User is not authorized" }, 401)];
     await pollTracki(true);
     const row = await prisma.companySetting.findUniqueOrThrow({ where: { key: "integration.tracki" } });
     expect((row.value as { error: string }).error).toMatch(/Sign in to Tracki again/);

@@ -32,12 +32,23 @@ async function save(v: Stored, updatedById?: string) {
   await prisma.companySetting.upsert({ where: { key: KEY }, create: { key: KEY, value: v, updatedById }, update: { value: v, ...(updatedById ? { updatedById } : {}) } });
 }
 
+/**
+ * Change only the given fields of the stored connection. Several pages poll at once, so writing a
+ * whole copy that was read earlier could put back tokens another request had already renewed.
+ */
+async function patch(fields: Partial<Pick<Stored, "polledAt" | "error">>) {
+  await prisma.$executeRaw`UPDATE "CompanySetting" SET value = value || ${JSON.stringify(fields)}::jsonb, "updatedAt" = now() WHERE key = ${KEY}`;
+}
+
+/** Postgres advisory-lock id for renewing Tracki tokens, so only one request renews at a time. */
+const REFRESH_LOCK = 7_211_401;
+
 type TokenResponse = { access_token?: string; refresh_token?: string; expires_in?: string | number };
 
 async function tokenRequest(path: string, body: Record<string, string>): Promise<TokenResponse> {
   const res = await fetch(`${BASE}${path}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(15_000) });
   const text = await res.text();
-  if (!res.ok) throw new Error(`Tracki ${res.status}: ${text.slice(0, 200)}`);
+  if (!res.ok) throw Object.assign(new Error(`Tracki ${res.status}: ${text.slice(0, 200)}`), { status: res.status });
   return JSON.parse(text) as TokenResponse;
 }
 
@@ -98,14 +109,33 @@ async function api<T>(token: string, path: string): Promise<T> {
   return JSON.parse(text) as T;
 }
 
-async function accessToken(s: Stored): Promise<string> {
-  if (s.expiresAt > Date.now() + 60_000 || !s.refresh) return decryptString(s.access);
-  const e = env();
-  const t = await tokenRequest("/api/v3/oauth2/token/refresh", { client_id: e.TRACKI_CLIENT_ID!, client_secret: e.TRACKI_CLIENT_SECRET!, refresh_token: decryptString(s.refresh), grant_type: "refresh_token" });
-  if (!t.access_token) throw new Error("Tracki didn't renew the access token.");
-  Object.assign(s, { access: encryptString(t.access_token), refresh: t.refresh_token ? encryptString(t.refresh_token) : s.refresh, expiresAt: expiry(t) });
-  await save(s);
-  return t.access_token;
+async function accessToken(s: Stored, force = false): Promise<string> {
+  if (!s.refresh || (!force && s.expiresAt > Date.now() + 60_000)) return decryptString(s.access);
+  const staleAccess = s.access;
+  // One renewal at a time: Tracki's refresh token works once, so a second request renewing with
+  // the same one would be refused and could leave the portal signed out.
+  return prisma.$transaction(
+    async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(${REFRESH_LOCK})`;
+      const row = await tx.companySetting.findUnique({ where: { key: KEY } });
+      const cur = row?.value as Stored | undefined;
+      if (!cur) throw new Error("Tracki was disconnected.");
+      // Another request renewed while this one waited: use its token.
+      if (cur.access !== staleAccess && cur.expiresAt > Date.now() + 60_000) {
+        Object.assign(s, cur);
+        return decryptString(cur.access);
+      }
+      if (!cur.refresh) return decryptString(cur.access);
+      const e = env();
+      const t = await tokenRequest("/api/v3/oauth2/token/refresh", { client_id: e.TRACKI_CLIENT_ID!, client_secret: e.TRACKI_CLIENT_SECRET!, refresh_token: decryptString(cur.refresh), grant_type: "refresh_token" });
+      if (!t.access_token) throw new Error("Tracki didn't renew the access token.");
+      const next: Stored = { ...cur, access: encryptString(t.access_token), refresh: t.refresh_token ? encryptString(t.refresh_token) : cur.refresh, expiresAt: expiry(t) };
+      await tx.companySetting.update({ where: { key: KEY }, data: { value: next } });
+      Object.assign(s, next);
+      return t.access_token;
+    },
+    { timeout: 30_000, maxWait: 30_000 },
+  );
 }
 
 type TrackiLocation = { device_id: number; lat: number; lng: number; time: number; speed?: number; speed_unit?: string; battery?: number };
@@ -122,10 +152,18 @@ export async function pollTracki(force = false) {
   const s = await load();
   if (!s || (!force && s.polledAt && Date.now() - s.polledAt < POLL_MS)) return;
   s.polledAt = Date.now();
-  await save(s);
+  await patch({ polledAt: s.polledAt });
   try {
+    const path = `/api/v4/accounts/${s.accountId}/locations?limit=50`;
     const token = await accessToken(s);
-    const fixes = await api<TrackiLocation[]>(token, `/api/v4/accounts/${s.accountId}/locations?limit=50`);
+    let fixes: TrackiLocation[];
+    try {
+      fixes = await api<TrackiLocation[]>(token, path);
+    } catch (err) {
+      // Tracki can end an access token early: renew once and try again before giving up.
+      if ((err as { status?: number }).status !== 401 || !s.refresh) throw err;
+      fixes = await api<TrackiLocation[]>(await accessToken(s, true), path);
+    }
     const vehicles = await prisma.vehicle.findMany({ where: { status: { not: "OUT_OF_SERVICE" } }, select: { id: true, trackiDeviceId: true } });
     // One tracker and one truck: link them without asking.
     if (fixes.length === 1 && vehicles.length === 1 && !vehicles[0]!.trackiDeviceId) {
@@ -135,11 +173,12 @@ export async function pollTracki(force = false) {
       if (typeof f.lat !== "number" || typeof f.lng !== "number" || (f.lat === 0 && f.lng === 0)) continue;
       await prisma.vehicle.updateMany({ where: { trackiDeviceId: String(f.device_id) }, data: { lastLat: f.lat, lastLng: f.lng, lastFixAt: toDate(f.time), lastSpeedMph: toMph(f.speed, f.speed_unit), lastBattery: f.battery ?? null } });
     }
-    if (s.error) await save({ ...s, error: null });
+    if (s.error) await patch({ error: null });
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
+    const status = (err as { status?: number }).status;
     logger.warn("tracki.poll_failed", { error: message });
-    await save({ ...s, error: (err as { status?: number }).status === 401 ? "Tracki signed the portal out. Sign in to Tracki again in Settings → Integrations." : message });
+    await patch({ error: status === 401 || status === 400 ? "Tracki signed the portal out. Sign in to Tracki again in Settings → Integrations." : message });
   }
 }
 
