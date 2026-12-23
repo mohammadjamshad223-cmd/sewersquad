@@ -52,7 +52,7 @@ export function GoalCard({ goal, canEditGoal }: { goal: Goal; canEditGoal: boole
   const withForecast = revenueCents + forecast.cents;
   const forecastShare = goalCents > 0 ? Math.max(0, Math.min(withForecast / goalCents, 1) - Math.min(share, 1)) : 0;
   return (
-    <section aria-label="Monthly revenue goal" className="grid items-center gap-5 rounded-2xl bg-surface p-5 shadow-card ring-1 ring-border/60 sm:col-span-2 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)_minmax(0,1fr)] md:gap-6">
+    <section aria-label="Monthly revenue goal" className="smoke-card grid items-center gap-5 rounded-2xl bg-surface p-5 shadow-card ring-1 ring-border/60 sm:col-span-2 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)_minmax(0,1fr)] md:gap-6">
       <div className="min-w-0">
         <p className="text-[14px] font-medium text-muted-foreground">Monthly revenue · {goal.monthLabel}</p>
         <p className="mt-2 text-[28px] font-semibold leading-none tracking-tight tabular-nums sm:text-[32px]">{formatCents(revenueCents)}</p>
@@ -83,7 +83,7 @@ export function GoalCard({ goal, canEditGoal }: { goal: Goal; canEditGoal: boole
             <div className="relative mt-3 h-2.5 rounded-full bg-subtle" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(Math.min(share, 1) * 100)} aria-label="Progress to monthly goal">
               <div className="flex h-full overflow-hidden rounded-full">
                 <div className="h-full bg-accent" style={{ width: `${Math.max(Math.min(share, 1) * 100, share > 0 ? 2 : 0)}%` }} title={`Revenue so far: ${formatCents(revenueCents)}`} />
-                {forecastShare > 0 && <div className="h-full border-l-2 border-surface bg-accent/35" style={{ width: `${forecastShare * 100}%` }} title={`Forecasted from recurring plans: ${formatCents(forecast.cents)}`} />}
+                {forecastShare > 0 && <div className="h-full border-l-2 border-surface bg-accent/35 dark:border-[#0a0a0b]" style={{ width: `${forecastShare * 100}%` }} title={`Forecasted from recurring plans: ${formatCents(forecast.cents)}`} />}
               </div>
               {share < 1 && goal.daysLeft > 0 && (
                 <span className="absolute -top-1 h-[18px] w-0.5 rounded-full bg-muted-foreground/70" style={{ left: `${evenPace * 100}%` }} title="Where you'd be at an even pace today" aria-hidden />
