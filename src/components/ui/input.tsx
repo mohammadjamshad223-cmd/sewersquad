@@ -19,7 +19,7 @@ export const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttrib
     ref={ref}
     className={cn(
       base,
-      "h-9 appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22 fill=%22%2364748b%22><path d=%22M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z%22/></svg>')] bg-[length:16px] bg-[right_8px_center] bg-no-repeat pr-8",
+      "select-chevron h-9 appearance-none pr-8",
       className,
     )}
     {...props}

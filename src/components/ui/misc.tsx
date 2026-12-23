@@ -84,7 +84,7 @@ export function Stat({
   const lg = size === "lg";
   const iconCls = { neutral: "text-muted-foreground", danger: "text-danger", warning: "text-warning", success: "text-success", brand: "text-brand" }[tone];
   const inner = (
-    <div className={cn("flex h-full flex-col bg-surface transition-colors", lg ? "smoke-card rounded-2xl p-5 shadow-card ring-1 ring-border/60" : "rounded-lg border p-4 shadow-card")}>
+    <div className={cn("flex h-full flex-col bg-surface transition-colors", lg ? "smoke-card rounded-2xl p-5 shadow-card ring-1 ring-border/60" : "smoke-card rounded-lg border p-4 shadow-card")}>
       <div className="flex items-center justify-between gap-2">
         <p className={cn("font-medium text-muted-foreground", lg ? "text-[14px]" : "text-[13px]")}>{label}</p>
         {Icon &&
