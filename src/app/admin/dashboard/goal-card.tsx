@@ -48,6 +48,9 @@ export function GoalCard({ goal, canEditGoal }: { goal: Goal; canEditGoal: boole
   const daysSoFar = goal.daily.length;
   const evenPace = goalCents > 0 ? daysSoFar / (daysSoFar + goal.daysLeft) : 0;
   const ahead = share >= evenPace;
+  const { forecast } = goal;
+  const withForecast = revenueCents + forecast.cents;
+  const forecastShare = goalCents > 0 ? Math.max(0, Math.min(withForecast / goalCents, 1) - Math.min(share, 1)) : 0;
   return (
     <section aria-label="Monthly revenue goal" className="grid items-center gap-5 rounded-2xl bg-surface p-5 shadow-card ring-1 ring-border/60 sm:col-span-2 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)_minmax(0,1fr)] md:gap-6">
       <div className="min-w-0">
@@ -56,6 +59,18 @@ export function GoalCard({ goal, canEditGoal }: { goal: Goal; canEditGoal: boole
         <p className="mt-2 text-[13px] text-muted-foreground">
           On pace for <span className="font-medium text-foreground tabular-nums">{formatCents(goal.projectedCents)}</span>
         </p>
+        <div className="mt-3 border-t border-border/60 pt-3">
+          <p className="flex items-baseline justify-between gap-2 text-[13px] text-muted-foreground">
+            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-accent/35 ring-1 ring-accent/60" aria-hidden />Forecasted revenue</span>
+            <span className="text-[15px] font-semibold text-foreground tabular-nums">{formatCents(forecast.cents)}</span>
+          </p>
+          <p className="mt-1 text-[12px] text-muted-foreground">
+            {forecast.visits === 0
+              ? "No recurring visits left this month."
+              : `${forecast.visits} recurring ${forecast.visits === 1 ? "visit" : "visits"} still scheduled this month`}
+            {forecast.unpriced > 0 && <span className="text-warning"> · {forecast.unpriced} without a plan price</span>}
+          </p>
+        </div>
       </div>
 
       <div className="min-w-0 md:border-l md:border-border/60 md:pl-6">
@@ -66,7 +81,10 @@ export function GoalCard({ goal, canEditGoal }: { goal: Goal; canEditGoal: boole
               {canEditGoal && <Link href="/admin/settings?tab=billing" className="text-[12px] text-brand hover:underline">Edit</Link>}
             </p>
             <div className="relative mt-3 h-2.5 rounded-full bg-subtle" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(Math.min(share, 1) * 100)} aria-label="Progress to monthly goal">
-              <div className="h-full rounded-full bg-accent" style={{ width: `${Math.max(Math.min(share, 1) * 100, share > 0 ? 2 : 0)}%` }} />
+              <div className="flex h-full overflow-hidden rounded-full">
+                <div className="h-full bg-accent" style={{ width: `${Math.max(Math.min(share, 1) * 100, share > 0 ? 2 : 0)}%` }} title={`Revenue so far: ${formatCents(revenueCents)}`} />
+                {forecastShare > 0 && <div className="h-full border-l-2 border-surface bg-accent/35" style={{ width: `${forecastShare * 100}%` }} title={`Forecasted from recurring plans: ${formatCents(forecast.cents)}`} />}
+              </div>
               {share < 1 && goal.daysLeft > 0 && (
                 <span className="absolute -top-1 h-[18px] w-0.5 rounded-full bg-muted-foreground/70" style={{ left: `${evenPace * 100}%` }} title="Where you'd be at an even pace today" aria-hidden />
               )}
@@ -81,6 +99,11 @@ export function GoalCard({ goal, canEditGoal }: { goal: Goal; canEditGoal: boole
                 </>
               )}
             </p>
+            {forecast.cents > 0 && (
+              <p className="mt-1 text-[12px] text-muted-foreground">
+                With forecast: <span className="font-medium text-foreground tabular-nums">{formatCents(withForecast)}</span> · {Math.round((withForecast / goalCents) * 100)}% of goal
+              </p>
+            )}
           </>
         ) : (
           <div className="text-[14px] text-muted-foreground">

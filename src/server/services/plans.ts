@@ -174,7 +174,25 @@ export async function updatePlan(actor: Actor, planId: string, input: z.infer<ty
       },
     });
     await audit(tx, { actorId: actor.userId, action: "plan.update", entityType: "ServicePlan", entityId: planId, organizationId: plan.organizationId, before, after: { rule, name: input.name }, reason: reason ?? null });
-    // The already-materialized upcoming job keeps its date; the new rule applies from the next advance.
+    // An upcoming job that already exists keeps its date; the new rule applies from the next advance.
+    // With no job yet, the next visit is worked out again so the calendar follows the new schedule.
+    const old = ruleFromRecord(plan.recurrenceRule);
+    const ruleChanged = JSON.stringify([old.unit, old.interval, old.anchor, old.anchorDate, old.specificDates]) !== JSON.stringify([rule.unit, rule.interval, rule.anchor, rule.anchorDate, rule.specificDates]);
+    const endChanged = (plan.endDate ? keyFromDate(plan.endDate) : null) !== (input.endDate ?? null);
+    if ((ruleChanged || endChanged) && plan.status === "ACTIVE" && !(await tx.job.findFirst({ where: { planId, status: { in: [...OPEN] } } }))) {
+      const tz = await companyTimeZone(tx);
+      const today = todayKey(tz);
+      const floor = compareKeys(input.startDate, today) > 0 ? input.startDate : today;
+      let next = !ruleChanged && plan.nextServiceDate ? keyFromDate(plan.nextServiceDate) : firstOccurrenceOnOrAfter(rule, floor);
+      if (ruleChanged && rule.anchor === "COMPLETION_DATE" && rule.unit !== "SPECIFIC_DATES" && plan.lastCompletedAt) {
+        const last = todayKey(tz, plan.lastCompletedAt);
+        const due = nextOccurrence(rule, last, last);
+        next = due && compareKeys(due, floor) > 0 ? due : floor;
+      }
+      const keep = next && (!input.endDate || compareKeys(next, input.endDate) <= 0) ? next : null;
+      await tx.servicePlan.update({ where: { id: planId }, data: { nextServiceDate: keep ? dateFromKey(keep) : null } });
+      if (keep) await materializePlan(tx, planId, actor.userId);
+    }
   });
 }
 
@@ -317,10 +335,11 @@ export const PROJECTION_DAYS = 365;
 export type ProjectedVisit = { planId: string; date: DateKey; locationId: string; locationName: string };
 
 /**
- * Upcoming visits each active plan will produce in [from, to], beyond the job that already exists.
+ * Upcoming visits each active plan will produce in [from, to], beyond the jobs that already exist.
  * Only the next visit becomes a real job (inside the scheduling horizon); later ones are worked out
- * from the plan's schedule so the calendar is never empty months ahead. Visits on plans that count
- * from the completion date assume on-time completion and move if a visit is done late.
+ * from the plan's schedule so the calendar is never empty months ahead. On plans that count from the
+ * completion date, the next visit is counted from when the open job is expected to be done: its
+ * scheduled date, or today if that date has passed. Later visits assume on-time completion.
  */
 export async function projectedVisits(from: DateKey, to: DateKey, today: DateKey): Promise<ProjectedVisit[]> {
   const limit = addDays(today, PROJECTION_DAYS);
@@ -328,17 +347,30 @@ export async function projectedVisits(from: DateKey, to: DateKey, today: DateKey
   if (compareKeys(end, from) < 0) return [];
   const plans = await prisma.servicePlan.findMany({
     where: { status: "ACTIVE", nextServiceDate: { not: null, lte: dateFromKey(end) }, location: { status: "ACTIVE", deletedAt: null } },
-    select: { id: true, nextServiceDate: true, endDate: true, recurrenceRule: true, location: { select: { id: true, name: true } }, jobs: { where: { occurrenceDate: { not: null } }, select: { occurrenceDate: true } } },
+    select: {
+      id: true,
+      nextServiceDate: true,
+      endDate: true,
+      recurrenceRule: true,
+      location: { select: { id: true, name: true } },
+      jobs: { where: { occurrenceDate: { not: null } }, select: { occurrenceDate: true, scheduledDate: true, status: true } },
+    },
   });
   const out: ProjectedVisit[] = [];
   for (const p of plans) {
     const rule = ruleFromRecord(p.recurrenceRule);
-    const taken = new Set(p.jobs.map((j) => keyFromDate(j.occurrenceDate!)));
+    const taken = new Map(p.jobs.map((j) => [keyFromDate(j.occurrenceDate!), j]));
     const stop = p.endDate && compareKeys(keyFromDate(p.endDate), end) < 0 ? keyFromDate(p.endDate) : end;
     let cur: DateKey | null = keyFromDate(p.nextServiceDate!);
     for (let guard = 0; cur && compareKeys(cur, stop) <= 0 && guard < 400; guard++) {
-      if (compareKeys(cur, from) >= 0 && !taken.has(cur)) out.push({ planId: p.id, date: cur, locationId: p.location.id, locationName: p.location.name });
-      cur = nextOccurrence(rule, cur, cur);
+      const job = taken.get(cur);
+      if (compareKeys(cur, from) >= 0 && !job) out.push({ planId: p.id, date: cur, locationId: p.location.id, locationName: p.location.name });
+      let done: DateKey = cur;
+      if (rule.anchor === "COMPLETION_DATE") {
+        const expected = job && OPEN.includes(job.status as (typeof OPEN)[number]) ? keyFromDate(job.scheduledDate) : cur;
+        done = compareKeys(expected, today) < 0 ? today : expected;
+      }
+      cur = nextOccurrence(rule, cur, done);
     }
   }
   return out;

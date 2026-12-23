@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { prisma, resetDb, seedRbac, staff, org, driver, job, expectCode, PNG, SIGNATURE, today } from "./helpers";
-import { createPlan, materializePlan, advancePlan, projectedVisits } from "@/server/services/plans";
+import { createPlan, materializePlan, advancePlan, projectedVisits, updatePlan } from "@/server/services/plans";
 import { cancelJob, rescheduleJob, driverTransition } from "@/server/services/jobs";
 import { saveServiceDraft, uploadJobPhoto, submitService, approveJob, rejectJob } from "@/server/services/field";
 import { correctManifest } from "@/server/services/manifests";
@@ -58,6 +58,37 @@ describe("recurring scheduling", () => {
     const next = await prisma.job.findFirst({ where: { planId: plan.id, status: { not: "CANCELLED" } } });
     // Next occurrence is 30 days after the skipped occurrence (fixed calendar) — outside horizon? default horizon 60 days.
     expect(next && keyFromDate(next.occurrenceDate!)).toBe(addDays(keyFromDate(j.occurrenceDate!), 30));
+  });
+
+  it("counts later visits on from-completion plans from when the open job will actually be done", async () => {
+    const plan = await createPlan(admin, { ...base(), name: "From completion", anchor: "COMPLETION_DATE" });
+    const j = await prisma.job.findFirstOrThrow({ where: { planId: plan.id } });
+    const mine = async () => (await projectedVisits(today(), addDays(today(), 75), today())).filter((v) => v.planId === plan.id).map((v) => v.date);
+    // Moved later: the next visit counts from the new date, not the original one.
+    await rescheduleJob(admin, j.id, { date: addDays(today(), 10), reason: "Customer asked" });
+    expect(await mine()).toEqual([addDays(today(), 40), addDays(today(), 70)]);
+    // Overdue and still open: it can't be done before today, so the next visit counts from today.
+    const past = addDays(today(), -12);
+    await prisma.job.update({ where: { id: j.id }, data: { scheduledDate: new Date(`${past}T00:00:00Z`), occurrenceDate: new Date(`${past}T00:00:00Z`) } });
+    await prisma.servicePlan.update({ where: { id: plan.id }, data: { nextServiceDate: new Date(`${past}T00:00:00Z`) } });
+    expect(await mine()).toEqual([addDays(today(), 30), addDays(today(), 60)]);
+  });
+
+  it("editing the schedule of a plan with no job yet moves its visits to the new dates", async () => {
+    const far = addDays(today(), 90); // past the 60-day horizon, so no job is made yet
+    const plan = await createPlan(admin, { ...base(), name: "Edit me", startDate: far });
+    expect(await prisma.job.count({ where: { planId: plan.id } })).toBe(0);
+    await updatePlan(admin, plan.id, { ...base(), name: "Edit me", startDate: addDays(today(), 100) });
+    let p = await prisma.servicePlan.findUniqueOrThrow({ where: { id: plan.id } });
+    expect(keyFromDate(p.nextServiceDate!)).toBe(addDays(today(), 100));
+    // A price-only change leaves the date alone.
+    await updatePlan(admin, plan.id, { ...base(), name: "Edit me", startDate: addDays(today(), 100), perGallonPrice: "0.35" });
+    p = await prisma.servicePlan.findUniqueOrThrow({ where: { id: plan.id } });
+    expect(keyFromDate(p.nextServiceDate!)).toBe(addDays(today(), 100));
+    // Moving the start inside the horizon creates the job.
+    await updatePlan(admin, plan.id, { ...base(), name: "Edit me", startDate: addDays(today(), 20) });
+    const jobs = await prisma.job.findMany({ where: { planId: plan.id } });
+    expect(jobs.map((x) => keyFromDate(x.scheduledDate))).toEqual([addDays(today(), 20)]);
   });
 
   it("rejects rescheduling into the past and requires a reason", async () => {
