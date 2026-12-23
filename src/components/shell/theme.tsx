@@ -15,7 +15,7 @@ function readMode(): ThemeMode {
 function apply(mode: ThemeMode) {
   const dark = isDark(mode, window.matchMedia("(prefers-color-scheme: dark)").matches, new Date().getHours());
   document.documentElement.classList.toggle("dark", dark);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0f141b" : "#002957");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0a0a0b" : "#002957");
 }
 
 const listeners = new Set<() => void>();
