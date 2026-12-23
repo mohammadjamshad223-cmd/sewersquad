@@ -5,6 +5,8 @@ import { addDays, addMonths, compareKeys, dateFromKey, startOfMonthKey, todayKey
 import { agingBucket } from "@/domain/invoice-math";
 import { SERVICE_TYPE_LABEL } from "@/lib/status";
 import { companyTimeZone, getSetting } from "./settings";
+import { projectedVisits } from "./plans";
+import { manifestFeeLine } from "./invoices";
 
 const OPEN_INVOICE = ["SENT", "VIEWED", "PARTIALLY_PAID", "OVERDUE"] as const;
 const REVENUE_INVOICE = ["SENT", "VIEWED", "PARTIALLY_PAID", "PAID", "OVERDUE"] as const;
@@ -447,12 +449,73 @@ export async function monthlyRevenueGoal() {
     running += byDay.get(day) ?? 0;
     daily.push({ day, totalCents: running });
   }
+  const forecast = await recurringForecast(today, addDays(addMonths(mStart, 1), -1), today);
   return {
     monthLabel: new Date(`${mStart}T12:00:00Z`).toLocaleString("en-US", { month: "long", timeZone: "UTC" }),
+    forecast,
     goalCents: billing.monthlyRevenueGoal * 100,
     revenueCents: running,
     projectedCents: Math.round((running / daysSoFar) * daysInMonth),
     daysLeft: daysInMonth - daysSoFar,
     daily,
   };
+}
+
+/** Jobs that are still to be done; finished and cancelled work is already in revenue or won't be. */
+const NOT_DONE = ["SCHEDULED", "ASSIGNED", "ACCEPTED", "EN_ROUTE", "ARRIVED", "IN_PROGRESS"] as const;
+
+type PlanPrice = { pricingModel: string; flatPriceCents: number | null; perGallonCents: Prisma.Decimal | null; minimumChargeCents: number | null };
+
+/**
+ * The plan's contracted price for one visit, the way the invoice will be built: flat rate, or
+ * per gallon on the expected gallons with the minimum charge, then the manifest fee. null when the
+ * plan has no price yet (the office prices those by hand, so they can't be forecast).
+ */
+function visitCents(plan: PlanPrice, gallons: number, quotedCents: number | null, manifestFee: string, manifestBps: number): number | null {
+  let base: number;
+  if (quotedCents !== null) base = quotedCents;
+  else if (plan.pricingModel === "FLAT_RATE" && plan.flatPriceCents !== null) base = plan.flatPriceCents;
+  else if (plan.pricingModel === "PER_GALLON" && plan.perGallonCents !== null) base = Math.max(Math.round(Number(plan.perGallonCents) * gallons), plan.minimumChargeCents ?? 0);
+  else return null;
+  const fee = manifestFeeLine(manifestFee, [{ kind: plan.pricingModel === "PER_GALLON" && quotedCents === null ? "PER_GALLON" : "FLAT_RATE", quantity: "1", unitPriceCents: String(base) }], manifestBps);
+  return base + (fee ? Number(fee.unitPriceCents) : 0);
+}
+
+/**
+ * Forecasted revenue from recurring plans for visits dated [from, to]: the plan jobs already on
+ * the schedule that aren't done yet, plus the later visits the plans will create. Each visit is
+ * priced from its plan (before tax, like revenue). Visits on plans with no price are counted apart.
+ */
+export async function recurringForecast(from: DateKey, to: DateKey, today: DateKey) {
+  const [billing, jobs, planned] = await Promise.all([
+    getSetting("billing"),
+    prisma.job.findMany({
+      where: { planId: { not: null }, status: { in: [...NOT_DONE] }, scheduledDate: { gte: dateFromKey(from), lte: dateFromKey(to) }, isDemo: false },
+      select: { estimatedGallons: true, quotedPriceCents: true, location: { select: { manifestFee: true } }, plan: { select: { pricingModel: true, flatPriceCents: true, perGallonCents: true, minimumChargeCents: true } } },
+    }),
+    projectedVisits(from, to, today),
+  ]);
+  const planIds = [...new Set(planned.map((v) => v.planId))];
+  const plans = planIds.length
+    ? await prisma.servicePlan.findMany({
+        where: { id: { in: planIds }, location: { isDemo: false } },
+        select: { id: true, pricingModel: true, flatPriceCents: true, perGallonCents: true, minimumChargeCents: true, location: { select: { manifestFee: true } }, assets: { select: { asset: { select: { capacityGallons: true } } } } },
+      })
+    : [];
+  const byId = new Map(plans.map((p) => [p.id, p]));
+  let cents = 0;
+  let visits = 0;
+  let unpriced = 0;
+  const add = (v: number | null) => {
+    visits++;
+    if (v === null) unpriced++;
+    else cents += v;
+  };
+  for (const j of jobs) add(j.plan ? visitCents(j.plan, j.estimatedGallons ?? 0, j.quotedPriceCents, j.location.manifestFee, billing.manifestFeeBps) : null);
+  for (const v of planned) {
+    const p = byId.get(v.planId);
+    if (!p) continue; // demo location
+    add(visitCents(p, p.assets.reduce((s, a) => s + a.asset.capacityGallons, 0), null, p.location.manifestFee, billing.manifestFeeBps));
+  }
+  return { cents, visits, unpriced };
 }
