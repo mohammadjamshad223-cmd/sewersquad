@@ -104,6 +104,14 @@
 @layer components {
   /* The logo's navy wordmark needs a light plate to stay readable in night mode. */
   .dark .logo-plate { @apply rounded-md bg-white px-2 py-1; }
+  /* Dashboard headline cards at night: near-black with a soft smoky grey glow in the middle. */
+  .dark .smoke-card {
+    background-color: #0a0a0b;
+    background-image:
+      radial-gradient(70% 80% at 50% 50%, rgb(150 150 155 / 0.22) 0%, rgb(110 110 115 / 0.1) 45%, rgb(0 0 0 / 0) 80%),
+      radial-gradient(40% 50% at 20% 15%, rgb(170 170 175 / 0.07) 0%, rgb(0 0 0 / 0) 70%);
+    --tw-ring-color: rgb(255 255 255 / 0.07);
+  }
   .tabular { font-variant-numeric: tabular-nums; }
   .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:shadow-pop; }
 }
