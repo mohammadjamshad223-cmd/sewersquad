@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { prisma } from "./helpers";
 import { drawManifest, wasteSources } from "@/server/pdf/manifest-pdf";
+import { getSetting } from "@/server/services/settings";
 import type { ManifestData } from "@/server/services/manifests";
 
 const data: ManifestData = {
@@ -22,9 +23,17 @@ describe("manifest PDF in the owner's form", () => {
     expect([...s.checked].sort()).toEqual(["Grease Trap", "Grit Trap"]);
     expect(s.other).toBe("Lint Trap");
   });
+  it("prints the City of Sugar Land permit by default", async () => {
+    expect((await getSetting("hauler")).sugarLandPermitNumber).toBe("LWOL-004225-2026");
+  });
   it("renders a one-page manifest", async () => {
+    // Full company details, so the footer is as long as it gets in real use.
+    const company = { ...(await getSetting("company")), name: "Sewer Squad", addressLine1: "5718 Westheimer Rd Suite 1000", city: "Houston", state: "TX", phone: "(346) 244-5579", email: "office@sewersquadservices.com" };
+    const hauler = { ...(await getSetting("hauler")), tceqNumber: "26967", cityOfHoustonNumber: "123456" };
+    for (const [key, value] of [["company", company], ["hauler", hauler]] as const) await prisma.companySetting.upsert({ where: { key }, create: { key, value }, update: { value } });
     const bytes = await drawManifest(prisma, { data, customerSignature: { name: "J. Smith", at: "2026-10-12T14:41:00Z", imageKey: null }, driverSignature: { name: "Sam Rivera", at: "2026-10-12T14:42:00Z", imageKey: null }, draft: false, integrity: "Manifest 194439 · v1" });
     expect(Buffer.from(bytes).subarray(0, 5).toString()).toBe("%PDF-");
     if (process.env.PDF_OUT) writeFileSync(`${process.env.PDF_OUT}/manifest.pdf`, bytes);
+    await prisma.companySetting.deleteMany({ where: { key: { in: ["company", "hauler"] } } });
   });
 });
