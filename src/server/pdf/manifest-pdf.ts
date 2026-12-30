@@ -230,17 +230,23 @@ export async function drawManifest(db: Db, r: ManifestRender): Promise<Uint8Arra
 
   // Footer.
   p.drawLine({ start: { x: L, y: 45 }, end: { x: R, y: 45 }, thickness: 1.2, color: ink.green });
-  const permits = [tceq && `TCEQ #${tceq}`, hauler.cityOfHoustonNumber && `COH FOG #${hauler.cityOfHoustonNumber}`].filter(Boolean);
-  const rest = [[company.addressLine1, [company.city, company.state].filter(Boolean).join(", ")].filter(Boolean).join(", "), company.phone, company.email, ...permits].filter(Boolean).join("   •   ");
+  const permits = [tceq && `TCEQ #${tceq}`, hauler.cityOfHoustonNumber && `COH FOG #${hauler.cityOfHoustonNumber}`, hauler.sugarLandPermitNumber && `City of Sugar Land #${hauler.sugarLandPermitNumber}`].filter(Boolean);
+  const rest = [[company.addressLine1, [company.city, company.state].filter(Boolean).join(", ")].filter(Boolean).join(", "), company.phone, company.email].filter(Boolean).join("   •   ");
   const name = "SEWER SQUAD";
   const nameW = [...name].reduce((w, ch) => w + f.bold.widthOfTextAtSize(ch, 7.5) + 1.8, 0);
-  const restT = pdfSafe(`   •   ${rest}`);
+  const restT = rest ? pdfSafe(`   •   ${rest}`) : "";
   const total = nameW + f.font.widthOfTextAtSize(restT, 6.5);
   const x0 = W / 2 - total / 2;
-  f.spaced(name, x0, 29, 7.5, f.bold, ink.navy, 1.8);
-  p.drawText(restT, { x: x0 + nameW, y: 29, size: 6.5, font: f.font, color: ink.muted });
+  const hasPermits = permits.length > 0;
+  f.spaced(name, x0, hasPermits ? 33 : 29, 7.5, f.bold, ink.navy, 1.8);
+  if (restT) p.drawText(restT, { x: x0 + nameW, y: hasPermits ? 33 : 29, size: 6.5, font: f.font, color: ink.muted });
+  // Permit numbers get their own line so the footer never runs off the page.
+  if (hasPermits) {
+    const permitT = pdfSafe(`Licensed & permitted:   ${permits.join("   •   ")}`);
+    p.drawText(permitT, { x: W / 2 - f.bold.widthOfTextAtSize(permitT, 6.5) / 2, y: 23, size: 6.5, font: f.bold, color: ink.navy });
+  }
   const copies = "White Copy – Customer      Yellow Copy – Office File      Pink Copy – Truck Driver";
-  p.drawText(pdfSafe(copies), { x: W / 2 - f.italic.widthOfTextAtSize(pdfSafe(copies), 6) / 2, y: 17, size: 6, font: f.italic, color: ink.muted });
+  p.drawText(pdfSafe(copies), { x: W / 2 - f.italic.widthOfTextAtSize(pdfSafe(copies), 6) / 2, y: hasPermits ? 13 : 17, size: 6, font: f.italic, color: ink.muted });
   if (r.integrity) p.drawText(pdfSafe(r.integrity), { x: R - f.font.widthOfTextAtSize(pdfSafe(r.integrity), 5), y: 8, size: 5, font: f.font, color: BORDER });
   return f.doc.save();
 }
