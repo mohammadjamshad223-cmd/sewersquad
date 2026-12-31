@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/server/db";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +14,11 @@ export async function GET(req: NextRequest) {
   try {
     await prisma.$queryRaw`SELECT 1`;
     return NextResponse.json({ ok: true, db: "up" });
-  } catch {
-    return NextResponse.json({ ok: false, db: "down" }, { status: 503 });
+  } catch (err) {
+    // Only the error's category goes out (never the message, which can hold connection details),
+    // so an outage can be diagnosed from outside: e.g. P1000 = login refused, P1001 = can't reach.
+    const code = err instanceof Prisma.PrismaClientInitializationError ? (err.errorCode ?? "init") : err instanceof Prisma.PrismaClientKnownRequestError ? err.code : "unknown";
+    const quota = err instanceof Error && /quota|exceeded|suspend|disabled/i.test(err.message) ? "limit" : undefined;
+    return NextResponse.json({ ok: false, db: "down", code, ...(quota ? { hint: quota } : {}) }, { status: 503 });
   }
 }
